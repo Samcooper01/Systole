@@ -1,0 +1,69 @@
+diff --git a/src/main/scala/gemmini/AccumulatorMem.scala b/src/main/scala/gemmini/AccumulatorMem.scala
+index a199aee..0502c0d 100644
+--- a/src/main/scala/gemmini/AccumulatorMem.scala
++++ b/src/main/scala/gemmini/AccumulatorMem.scala
+@@ -67,7 +67,7 @@ class AccPipe[T <: Data : Arithmetic](latency: Int, t: T)(implicit ev: Arithmeti
+     val sum = Output(t.cloneType)
+   })
+   import ev._
+-  io.sum := ShiftRegister(io.op1 + io.op2, latency)
++  io.sum := io.op1.addPipelined(io.op2, latency) // Systole (patch 0011): registers inside the adder
+ }
+ 
+ class AccPipeShared[T <: Data : Arithmetic](latency: Int, t: Vec[Vec[T]], banks: Int) extends Module {
+diff --git a/src/main/scala/gemmini/Arithmetic.scala b/src/main/scala/gemmini/Arithmetic.scala
+index de059df..6dd6aee 100644
+--- a/src/main/scala/gemmini/Arithmetic.scala
++++ b/src/main/scala/gemmini/Arithmetic.scala
+@@ -32,6 +32,10 @@ abstract class ArithmeticOps[T <: Data](self: T) {
+   def *(t: T): T
+   def mac(m1: T, m2: T): T // Returns (m1 * m2 + self)
+   def +(t: T): T
++  // Systole (patch 0011): self + t with `latency` register stages, placed INSIDE the adder where the
++  // type allows (the floating-point add is a full multiply-add in one cycle, the accumulator's wall).
++  // The default keeps the old behaviour: the registers follow the combinational sum.
++  def addPipelined(t: T, latency: Int): T = ShiftRegister(this + t, latency)
+   def -(t: T): T
+   def >>(u: UInt): T // This is a rounding shift! Rounds away from 0
+   def >(t: T): Bool
+@@ -428,6 +432,40 @@ object Arithmetic {
+         result
+       }
+ 
++      // Systole (patch 0011): the same add as `+` (t * 1 + self through hardfloat's multiply-add), but
++      // through patch 0008's pipelined MulAddRecFNPipe (up to three stages: carry-save multiply, add,
++      // round), the remaining stages as plain registers. Bit-identical to `+`: the pipe splits the same
++      // computation. The accumulator (AccPipe) uses it so its latency buys frequency instead of sitting
++      // behind a 2.7 ns combinational add.
++      override def addPipelined(t: Float, latency: Int): Float = {
++        require(self.getWidth >= t.getWidth)
++        val t_rec = if (t.isRecoded) t.bits else recFNFromFN(t.expWidth, t.sigWidth, t.bits)
++        val self_rec = if (self.isRecoded) self.bits else recFNFromFN(self.expWidth, self.sigWidth, self.bits)
++        val in_to_rec_fn = Module(new INToRecFN(1, self.expWidth, self.sigWidth))
++        in_to_rec_fn.io.signedIn := false.B
++        in_to_rec_fn.io.in := 1.U
++        in_to_rec_fn.io.roundingMode := consts.round_near_even
++        in_to_rec_fn.io.detectTininess := consts.tininess_afterRounding
++        val one_rec = in_to_rec_fn.io.out
++        val t_resizer = Module(new RecFNToRecFN(t.expWidth, t.sigWidth, self.expWidth, self.sigWidth))
++        t_resizer.io.in := t_rec
++        t_resizer.io.roundingMode := consts.round_near_even
++        t_resizer.io.detectTininess := consts.tininess_afterRounding
++        val t_rec_resized = t_resizer.io.out
++        val pipe_latency = latency min 3
++        val muladder = Module(new freechips.rocketchip.tile.MulAddRecFNPipe(pipe_latency, self.expWidth, self.sigWidth))
++        muladder.io.validin := true.B
++        muladder.io.op := 0.U
++        muladder.io.roundingMode := consts.round_near_even
++        muladder.io.detectTininess := consts.tininess_afterRounding
++        muladder.io.a := t_rec_resized
++        muladder.io.b := one_rec
++        muladder.io.c := self_rec
++        val result = Wire(Float(self.expWidth, self.sigWidth, self.isRecoded))
++        result.bits := (if (result.isRecoded) muladder.io.out else fNFromRecFN(self.expWidth, self.sigWidth, muladder.io.out))
++        ShiftRegister(result, latency - pipe_latency)
++      }
++
+       override def -(t: Float): Float = {
+         val t_sgn = t.bits(t.getWidth-1)
+         val neg_t = Cat(~t_sgn, t.bits(t.getWidth-2,0)).asTypeOf(t)

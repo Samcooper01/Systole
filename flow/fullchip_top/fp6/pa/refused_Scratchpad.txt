@@ -1,0 +1,4 @@
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw clock
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw io_acc_write_0_bits_data_0_26_bits[0]
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw io_acc_write_0_bits_data_0_30_bits[6]
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw io_acc_write_0_bits_data_1_0_bits[6]

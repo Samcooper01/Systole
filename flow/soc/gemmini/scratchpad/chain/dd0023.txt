@@ -1,0 +1,130 @@
+< +      val beat_q = regQueue2(beat_in)
+> +      val beat_q = regQueue2(beat_in, config.queue_free_capture)
+> +                                                                             // Systole (patch 0023, default off): wide queues capture into their free slot whenever
+> +                                                                             // they have room (data enable "not full" instead of the input valid)
+> +                                                                             queue_free_capture: Boolean = false,
+> -    val write_norm_q = Module(new Queue(new ScratchpadMemWriteRequest(local_addr_t, accType.getWidth, acc_scale_t_bits), spad_read_delay+2))
+> -    val write_scale_q = Module(new Queue(new ScratchpadMemWriteRequest(local_addr_t, accType.getWidth, acc_scale_t_bits), spad_read_delay+2))
+> +    // Systole (patch 0023): with queue_free_capture the wide non-flow queues on the write path are Util.RegQueue
+> +    // with free capture (data enable "not full" instead of the late input valid); instance names unchanged.
+> +    // (noPrefix: the instance keeps exactly its old name, so the boundary nets named after it do not move)
+> +    def mkWideQueue[T <: Data](gen: T, n: Int, name: String): QueueIO[T] = chisel3.experimental.noPrefix {
+> +      if (config.queue_free_capture) { val q = Module(new RegQueue(gen, n, freeCapture = true)); q.suggestName(name); q.io }
+> +      else { val q = Module(new Queue(gen, n)); q.suggestName(name); q.io }
+> +    }
+> +    val write_norm_q = mkWideQueue(new ScratchpadMemWriteRequest(local_addr_t, accType.getWidth, acc_scale_t_bits), spad_read_delay+2, "write_norm_q")
+> +    val write_scale_q = mkWideQueue(new ScratchpadMemWriteRequest(local_addr_t, accType.getWidth, acc_scale_t_bits), spad_read_delay+2, "write_scale_q")
+> -    write_norm_q.io.enq.valid := false.B
+> -    write_norm_q.io.enq.bits := write_dispatch_q.bits
+> -    write_norm_q.io.deq.ready := false.B
+> +    write_norm_q.enq.valid := false.B
+> +    write_norm_q.enq.bits := write_dispatch_q.bits
+> +    write_norm_q.deq.ready := false.B
+> -    write_scale_q.io.enq.valid := false.B
+> -    write_scale_q.io.enq.bits  := write_norm_q.io.deq.bits
+> -    write_scale_q.io.deq.ready := false.B
+> +    write_scale_q.enq.valid := false.B
+> +    write_scale_q.enq.bits  := write_norm_q.deq.bits
+> +    write_scale_q.deq.ready := false.B
+> -    write_issue_q.io.enq.bits := write_scale_q.io.deq.bits
+> +    write_issue_q.io.enq.bits := write_scale_q.deq.bits
+> -      write_norm_q.io.enq <> write_dispatch_q
+> +      write_norm_q.enq <> write_dispatch_q
+> -    when (write_norm_q.io.deq.bits.laddr.is_garbage() || !write_norm_q.io.deq.bits.laddr.is_acc_addr) {
+> -      write_scale_q.io.enq <> write_norm_q.io.deq
+> +    when (write_norm_q.deq.bits.laddr.is_garbage() || !write_norm_q.deq.bits.laddr.is_acc_addr) {
+> +      write_scale_q.enq <> write_norm_q.deq
+> -    when (write_scale_q.io.deq.bits.laddr.is_garbage() || !write_scale_q.io.deq.bits.laddr.is_acc_addr) {
+> -      write_issue_q.io.enq <> write_scale_q.io.deq
+> +    when (write_scale_q.deq.bits.laddr.is_garbage() || !write_scale_q.deq.bits.laddr.is_acc_addr) {
+> +      write_issue_q.io.enq <> write_scale_q.deq
+< +      val writer_req_q = Module(new Queue(chiselTypeOf(writer.module.io.req.bits), 2))
+< +      writer.module.io.req <> writer_req_q.io.deq
+< +      writer_req_q.io.enq
+> +      val writer_req_q = mkWideQueue(chiselTypeOf(writer.module.io.req.bits), 2, "writer_req_q")
+> +      writer.module.io.req <> writer_req_q.deq
+> +      writer_req_q.enq
+< +      if (config.spad_write_head_registered) headRegQueue2(x) else regQueue2(x)
+> +      if (config.spad_write_head_registered) headRegQueue2(x) else regQueue2(x, config.queue_free_capture)
+< +    val reader_resp = if (config.mvin_boundary_registered) regQueue2(reader.module.io.resp) else reader.module.io.resp
+< +    val mvin_scale_acc_out = if (config.mvin_boundary_registered && !mvin_scale_shared) regQueue2(mvin_scale_acc_out_vsm)
+> +    val reader_resp = if (config.mvin_boundary_registered) regQueue2(reader.module.io.resp, config.queue_free_capture) else reader.module.io.resp
+> +    val mvin_scale_acc_out = if (config.mvin_boundary_registered && !mvin_scale_shared) regQueue2(mvin_scale_acc_out_vsm, config.queue_free_capture)
+> -      write_issue_q.io.deq.valid || write_norm_q.io.deq.valid || write_scale_q.io.deq.valid || write_dispatch_q.valid
+> +      write_issue_q.io.deq.valid || write_norm_q.deq.valid || write_scale_q.deq.valid || write_dispatch_q.valid
+> -        val dmawrite = write_dispatch_q.valid && write_norm_q.io.enq.ready &&
+> +        val dmawrite = write_dispatch_q.valid && write_norm_q.enq.ready &&
+> -            write_norm_q.io.enq.valid := true.B
+> +            write_norm_q.enq.valid := true.B
+> -    acc_norm_unit_in.bits.len := write_norm_q.io.deq.bits.len
+> -    acc_norm_unit_in.bits.stats_id := write_norm_q.io.deq.bits.acc_norm_stats_id
+> -    acc_norm_unit_in.bits.cmd := write_norm_q.io.deq.bits.laddr.norm_cmd
+> +    acc_norm_unit_in.bits.len := write_norm_q.deq.bits.len
+> +    acc_norm_unit_in.bits.stats_id := write_norm_q.deq.bits.acc_norm_stats_id
+> +    acc_norm_unit_in.bits.cmd := write_norm_q.deq.bits.laddr.norm_cmd
+> -    val acc_waiting_to_be_scaled = write_scale_q.io.deq.valid &&
+> -      !write_scale_q.io.deq.bits.laddr.is_garbage() &&
+> -      write_scale_q.io.deq.bits.laddr.is_acc_addr &&
+> +    val acc_waiting_to_be_scaled = write_scale_q.deq.valid &&
+> +      !write_scale_q.deq.bits.laddr.is_garbage() &&
+> +      write_scale_q.deq.bits.laddr.is_acc_addr &&
+> -      write_issue_q.io.enq <> write_scale_q.io.deq
+> +      write_issue_q.io.enq <> write_scale_q.deq
+> -        val dmawrite = write_dispatch_q.valid && write_norm_q.io.enq.ready &&
+> +        val dmawrite = write_dispatch_q.valid && write_norm_q.enq.ready &&
+> -            write_norm_q.io.enq.valid := true.B
+> +            write_norm_q.enq.valid := true.B
+> -        when (write_norm_q.io.deq.valid &&
+> +        when (write_norm_q.deq.valid &&
+> -          write_scale_q.io.enq.ready &&
+> -          write_norm_q.io.deq.bits.laddr.is_acc_addr &&
+> -          !write_norm_q.io.deq.bits.laddr.is_garbage() &&
+> -          write_norm_q.io.deq.bits.laddr.acc_bank() === i.U)
+> +          write_scale_q.enq.ready &&
+> +          write_norm_q.deq.bits.laddr.is_acc_addr &&
+> +          !write_norm_q.deq.bits.laddr.is_garbage() &&
+> +          write_norm_q.deq.bits.laddr.acc_bank() === i.U)
+> -          write_norm_q.io.deq.ready := true.B
+> +          write_norm_q.deq.ready := true.B
+> -          write_scale_q.io.enq.valid := NormCmd.writes_to_main_memory(write_norm_q.io.deq.bits.laddr.norm_cmd)
+> +          write_scale_q.enq.valid := NormCmd.writes_to_main_memory(write_norm_q.deq.bits.laddr.norm_cmd)
+< +  def regQueue2[T <: Data](enq: DecoupledIO[T]): DecoupledIO[T] = {
+> +  // freeCapture (patch 0023): the free slot at the write pointer takes the input every cycle the queue has
+> +  // room, valid or not; the pointer advances only on an enqueue (see RegQueue).
+> +  def regQueue2[T <: Data](enq: DecoupledIO[T], freeCapture: Boolean = false): DecoupledIO[T] = {
+< +    when (enq.fire) { ram(enq_ptr) := enq.bits; enq_ptr := !enq_ptr }
+> +    when (if (freeCapture) enq.ready else enq.fire) { ram(enq_ptr) := enq.bits }
+> +    when (enq.fire) { enq_ptr := !enq_ptr }
+> +
+> +// Systole (patch 0023): an N-entry queue in registers with the interface and behaviour of chisel3.util.Queue (no
+> +// pipe, no flow-through; count as Queue computes it). With freeCapture the free slot at the write pointer takes the
+> +// input every cycle the queue has room, valid or not, and the pointer advances only on an enqueue: the slot is
+> +// free when the queue is not full, so nothing valid is overwritten. The data registers' load enable is then
+> +// "not full" (registers) instead of the input's valid, which on a wide payload is a late signal fanning out over
+> +// every data bit (the writer request queue, write_norm_q and the reader response queue in the Scratchpad shell).
+> +class RegQueue[T <: Data](gen: T, val entries: Int, freeCapture: Boolean) extends Module {
+> +  require(entries >= 2, "RegQueue: at least two entries")
+> +  val io = IO(new QueueIO(gen, entries))
+> +  val ram = Reg(Vec(entries, gen))
+> +  val enq_ptr = Counter(entries)
+> +  val deq_ptr = Counter(entries)
+> +  val maybe_full = RegInit(false.B)
+> +  val ptr_match = enq_ptr.value === deq_ptr.value
+> +  val empty = ptr_match && !maybe_full
+> +  val full = ptr_match && maybe_full
+> +  io.enq.ready := !full
+> +  io.deq.valid := !empty
+> +  io.deq.bits := ram(deq_ptr.value)
+> +  when (if (freeCapture) io.enq.ready else io.enq.fire) { ram(enq_ptr.value) := io.enq.bits }
+> +  when (io.enq.fire) { enq_ptr.inc() }
+> +  when (io.deq.fire) { deq_ptr.inc() }
+> +  when (io.enq.fire =/= io.deq.fire) { maybe_full := io.enq.fire }
+> +  val ptr_diff = enq_ptr.value - deq_ptr.value
+> +  if (isPow2(entries)) {
+> +    io.count := Mux(maybe_full && ptr_match, entries.U, 0.U) | ptr_diff
+> +  } else {
+> +    io.count := Mux(ptr_match, Mux(maybe_full, entries.asUInt, 0.U),
+> +      Mux(deq_ptr.value > enq_ptr.value, entries.asUInt + ptr_diff, ptr_diff))
+> +  }
+> +}
+> +

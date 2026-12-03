@@ -1,0 +1,15 @@
+# Systole: prefill. Run the whole prompt through the N blocks in one parallel pass.
+# Stage 3 of the inference loop.
+# render:  d2 prefill.d2 prefill.svg
+direction: down
+
+in: "token vectors from embed\n(all prompt tokens at once)" {shape: text}
+b1: "transformer block 1"
+mid: "... N identical blocks ..."
+bn: "transformer block N"
+out: "a context-rich vector per token"
+last: "last token's vector\nready to predict the next token" {shape: text}
+cache: "Key/Value cache\n(filled: one entry per block per token)" {shape: cylinder}
+
+in -> b1 -> mid -> bn -> out -> last
+bn -> cache: "Keys and Values stored"

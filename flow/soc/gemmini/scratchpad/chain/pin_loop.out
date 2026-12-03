@@ -1,0 +1,42 @@
+10-19_17:45 PIN LOOP START (rounds 1..5, alpha 0.5)
+10-19_18:45 r1: placement (timing-driven) done in 60 min 
+PLACE_R2R -8251.9 acc_subsystem/_acc_scale_unit_io_out_bits_fromDMA -> acc_subsystem/n8
+PLACE_R2R -7997.6 write_dispatch_q_q.wrap_1$_SDFFE_PP0P_/QN -> acc_subsystem/bank_ios_1_0_read_req_valid
+PLACE_R2R -6330.3 writer/xactBusy[5]$_SDFF_PP0_/QN -> writer/xactBusy[8]$_SDFF_PP0_/D
+PLACE_R2R -6329.0 writer/xactBusy[5]$_SDFF_PP0_/QN -> writer/xactBusy[13]$_SDFF_PP0_/D
+r1 derive: macro 689.2 x 689.2; pins per edge: {'L': 359, 'R': 1152, 'T': 3200, 'B': 6805} (capacity {'T': 7158, 'B': 7158, 'L': 7158, 'R': 7158})
+r1 derive: vs previous map: 0 ports changed edge; same-edge movement mean 8.5 um, max 187.9 um
+r1 derive:   group acc_scale_unit.io_out_bits_full_data_*_*_bits               2048 pins -> B at   488.4 um
+r1 derive:   group vsm_in_q.io_enq_bits_in_*_bits                              2048 pins -> T at   164.2 um
+r1 derive:   group vsm_1.io_resp_bits_out_*_bits                               2048 pins -> B at    44.8 um
+r1 derive:   group acc_mems_0.io_write_bits_data_*_*_bits                      2048 pins -> B at   241.4 um
+r1 derive:   group acc_scale_unit.io_out_bits_data_*_*_bits                    1024 pins -> T at   424.1 um
+r1 derive:   group vsm.io_resp_bits_out_*_bits                                 1024 pins -> R at     1.0 um
+r1 derive:   group vsm_in_q.io_enq_bits_tag_mask_*                              256 pins -> L at   227.4 um
+r1 derive:   group vsm_1.io_resp_bits_tag_mask_*                                256 pins -> B at   439.0 um
+r1 derive:   group acc_mems_0.io_write_bits_mask_*                              256 pins -> B at   463.6 um
+r1 derive:   group vsm.io_resp_bits_tag_mask_*                                  128 pins -> R at    99.3 um
+r1 derive:   group __hs__                                                       118 pins -> T at   379.9 um
+r1 derive:   group vsm_in_q.io_enq_bits_tag_len                                  16 pins -> L at   307.8 um
+r1 derive: handshake cluster: edge T at 379.9 um
+10-19_19:44 r2: placement (timing-driven) done in 58 min 
+PLACE_R2R -8195.1 write_dispatch_q_q.wrap_1$_SDFFE_PP0P_/QN -> acc_subsystem/bank_ios_1_0_read_req_valid
+PLACE_R2R -8019.5 acc_subsystem/_acc_scale_unit_io_out_bits_fromDMA -> acc_subsystem/n8
+PLACE_R2R -5905.5 writer/state[0]$_SDFFE_PP0P_/QN -> writer/tlb_q.ram[13]$_DFFE_PP_/D
+PLACE_R2R -5834.3 writer/state[0]$_SDFFE_PP0P_/QN -> writer/putPartial_buf[3]$_DFFE_PP_/D
+r2 derive: macro 689.2 x 689.2; pins per edge: {'L': 359, 'R': 1152, 'T': 3200, 'B': 6805} (capacity {'T': 7158, 'B': 7158, 'L': 7158, 'R': 7158})
+r2 derive: vs previous map: 0 ports changed edge; same-edge movement mean 2.0 um, max 50.1 um
+r2 derive:   group acc_scale_unit.io_out_bits_full_data_*_*_bits               2048 pins -> B at   488.4 um
+r2 derive:   group vsm_in_q.io_enq_bits_in_*_bits                              2048 pins -> T at   155.6 um
+r2 derive:   group vsm_1.io_resp_bits_out_*_bits                               2048 pins -> B at    44.8 um
+r2 derive:   group acc_mems_0.io_write_bits_data_*_*_bits                      2048 pins -> B at   241.4 um
+r2 derive:   group acc_scale_unit.io_out_bits_data_*_*_bits                    1024 pins -> T at   445.1 um
+r2 derive:   group vsm.io_resp_bits_out_*_bits                                 1024 pins -> R at     1.0 um
+r2 derive:   group vsm_in_q.io_enq_bits_tag_mask_*                              256 pins -> L at   227.9 um
+r2 derive:   group vsm_1.io_resp_bits_tag_mask_*                                256 pins -> B at   439.2 um
+r2 derive:   group acc_mems_0.io_write_bits_mask_*                              256 pins -> B at   463.8 um
+r2 derive:   group vsm.io_resp_bits_tag_mask_*                                  128 pins -> R at    99.3 um
+r2 derive:   group __hs__                                                       118 pins -> T at   380.1 um
+r2 derive:   group vsm_in_q.io_enq_bits_tag_len                                  16 pins -> L at   266.8 um
+r2 derive: handshake cluster: edge T at 380.1 um
+10-19_19:44 PIN LOOP STOP at r2: pins settled but the gate fails; the pins are not the limit (fences next)

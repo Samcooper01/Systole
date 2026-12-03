@@ -1,0 +1,18 @@
+# Systole: one transformer block. Two sublayers, each wrapped in normalize + residual add.
+# render:  d2 block.d2 block.svg
+direction: down
+
+inp: "residual stream in" {shape: text}
+n1: normalize
+att: "attention\n(mixes across tokens)"
+a1: "+" {shape: circle}
+n2: normalize
+ffn: "feed-forward network\n(per token)"
+a2: "+" {shape: circle}
+outp: "residual stream out" {shape: text}
+
+inp -> n1 -> att -> a1
+inp -> a1: "residual skip" {style.stroke-dash: 4}
+a1 -> n2 -> ffn -> a2
+a1 -> a2: "residual skip" {style.stroke-dash: 4}
+a2 -> outp

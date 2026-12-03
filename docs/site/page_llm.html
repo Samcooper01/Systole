@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a large language model runs - Systole</title>
+<meta name="description" content="A 128x128 systolic-array accelerator for large language model inference, taken from architecture to a routed 7 nm layout with open-source tools, one block at a time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How a large language model runs - Systole">
+<meta property="og:description" content="A 128x128 multiply-add array, a vector unit and a control core, built block by block on open-source tools. 26 blocks at 1 GHz typical; the full chip assembled and routed.">
+<meta property="og:url" content="https://samcooper01.github.io/Systole/">
+<meta property="og:image" content="https://samcooper01.github.io/Systole/preview.png">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="941">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b91c1c'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='5' height='5'/%3E%3Crect x='13.5' y='6' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='21' y='6' width='5' height='5' fill-opacity='.5'/%3E%3Crect x='6' y='13.5' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='13.5' y='13.5' width='5' height='5'/%3E%3Crect x='21' y='13.5' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='6' y='21' width='5' height='5' fill-opacity='.5'/%3E%3Crect x='13.5' y='21' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='21' y='21' width='5' height='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Systole</a>
+    <nav>
+      <a class="btn" href="https://www.linkedin.com/in/sam-cooper12/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.636 3.37-1.636 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="lbl">LinkedIn</span></a>
+      <a class="btn" href="https://github.com/Samcooper01/Systole" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle colour theme" title="Toggle colour theme">&#9680;</button>
+    </nav>
+  </div>
+</header>
+
+<div class="vhead">
+  <div class="wrap">
+    <a class="backlink" href="index.html">&#8592; Back to the chip</a>
+    <h1>How a large language model runs, and what that asks of a chip.</h1>
+    <p class="tag">A walkthrough of Llama&nbsp;3&nbsp;8B inference: tokens, the 32 transformer blocks, where the weights are, and why generating text spends most of its time waiting on memory. Everything Systole's design decisions are built on.</p>
+  </div>
+</div>
+
+<div class="doc">
+  <nav class="toc" aria-label="On this page">
+    <span class="tt">On this page</span>
+    <a href="#intro">Why the workload matters</a>
+    <a href="#loop">From a prompt to a reply</a>
+    <a href="#block">Inside one block</a>
+    <a href="#weights">Where the numbers are</a>
+    <a href="#phases">Two phases, opposite bottlenecks</a>
+    <a href="#where">What runs where on Systole</a>
+  </nav>
+  <main>
+  <section id="intro" class="prose">
+    <h2>Why the workload matters</h2>
+    <p>Systole is an accelerator for large language model inference: the part of running a model where it answers, one token at a time. It was taken from these first questions all the way to a routed 7&nbsp;nm chip layout on open-source tools: hardware generated with <a href="https://github.com/ucb-bar/chipyard" target="_blank" rel="noopener">Chipyard</a>, laid out with <a href="https://github.com/The-OpenROAD-Project/OpenROAD" target="_blank" rel="noopener">OpenROAD</a> through <a href="https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts" target="_blank" rel="noopener">OpenROAD-flow-scripts</a>, on the <a href="https://github.com/The-OpenROAD-Project/asap7" target="_blank" rel="noopener">ASAP7</a> predictive 7&nbsp;nm kit from Arizona State University. ASAP7 is a research kit, so nothing here has been to silicon.</p>
+    <p>A chip like this is only as good as its fit to the work, so this page is about the work. The reference model is <a href="https://github.com/meta-llama/llama3" target="_blank" rel="noopener">Llama&nbsp;3</a> 8B: a real, widely deployed model whose dimensions are public. Every size on this page comes from its shapes.</p>
+  </section>
+  <section id="loop" class="prose">
+    <h2>From a prompt to a reply</h2>
+    <p>The model never sees text. The prompt is cut into <b>tokens</b>, pieces of words each with a number, and every token number is looked up in a table to get a <b>vector</b>: a list of 4,096 numbers that the rest of the model works on. From there the run has two phases.</p>
+    <figure class="diagram"><div class="scroll">{{LOOP}}</div>
+      <figcaption><b>Prefill</b> pushes every prompt token through the model in one pass. <b>Decode</b> then produces the reply one token at a time: each new token goes back in alone, and the model predicts the one after it.</figcaption></figure>
+    <p>Decode would be hopeless if each new token had to recompute the whole conversation. It does not, because of the <b>key/value cache</b>: as each token passes through a block, the block stores two small vectors for it, its key and its value. A later token only computes its own and reads everyone else's from the cache. The cache saves the arithmetic, but it has to be read back on every step, and it grows with the conversation.</p>
+  </section>
+  <section id="block" class="prose">
+    <h2>Inside one block</h2>
+    <p>Llama&nbsp;3&nbsp;8B is 32 identical blocks in a row. Each one does two jobs, each wrapped so its result is added back onto what came in.</p>
+    <figure class="diagram"><div class="scroll">{{BLOCK}}</div>
+      <figcaption>Dashed lines are the add-back paths. Normalizing rescales each vector so the numbers stay in a workable range.</figcaption></figure>
+    <div class="choices">
+      <div class="choice"><span class="n">ATTENTION</span><h4>Tokens look at each other</h4><p>Each token's vector is multiplied by three weight matrices to make a <b>query</b> (what it is looking for), a <b>key</b> (what it offers) and a <b>value</b> (what it passes on). Its query is compared with every earlier token's key, the scores become weights through a softmax, and the weighted sum of their values is its new context. This runs as 32 parallel heads, each 128 numbers wide, and an output matrix mixes them back together. A token may only look backwards, never at the words still to come.</p></div>
+      <div class="choice"><span class="n">FEED-FORWARD</span><h4>Each token, on its own</h4><p>Each vector is widened from 4,096 to 14,336 numbers by two matrices (gate and up), passed through a smooth on/off function, and narrowed back to 4,096 by a third (down). No token sees any other here. This is where most of the model's stored knowledge lives, and most of its weights.</p></div>
+    </div>
+  </section>
+  <section id="weights" class="prose">
+    <h2>Where the numbers are</h2>
+    <p>Almost all of that is matrix multiplication against fixed weight matrices. These are the seven in every layer, from the model's published dimensions:</p>
+    <figure class="diagram"><div class="scroll">{{WEIGHTS}}</div>
+      <figcaption>Key and value are a quarter the size of query because Llama&nbsp;3 shares each key/value head between four query heads. The attention comparisons themselves use no stored weights: they multiply the token's query by the cached keys and values, which is why the cache must be read every step.</figcaption></figure>
+  </section>
+  <section id="phases" class="prose">
+    <h2>Two phases, opposite bottlenecks</h2>
+    <p>Every one of those weights has to come from off-chip memory, and how many times it is used once it arrives decides everything. In prefill, a prompt of hundreds of tokens multiplies by each weight hundreds of times. In decode, one token multiplies by each weight once, and the chip mostly waits. Try it:</p>
+    <figure class="diagram" id="wl-fig">
+      <div class="wl-ctl">
+        <span class="seg-sw" role="group" aria-label="Phase"><button id="wl-pre" type="button" class="on">Prefill: one prompt</button><button id="wl-dec" type="button">Decode: conversations at once</button></span>
+        <label class="wl-slide"><span id="wl-slabel">Prompt length</span><input type="range" id="wl-s" min="0" max="11" step="1" value="9"><b id="wl-sval"></b></label>
+        <label class="wl-slide" id="wl-trow"><span>Context so far</span><input type="range" id="wl-t" min="7" max="13" step="1" value="11"><b id="wl-tval"></b></label>
+      </div>
+      <div class="wl-grid">
+        <div class="wl-card"><span>multiply-adds, one layer</span><b id="wl-macs"></b></div>
+        <div class="wl-card"><span>bytes read from memory, one layer</span><b id="wl-bytes"></b></div>
+        <div class="wl-card wl-key"><span>multiply-adds per byte</span><b id="wl-ai"></b></div>
+      </div>
+      <div class="wl-bar"><div class="wl-track"><i id="wl-fill"></i><em style="left:calc(16/64*100%)"></em></div>
+        <div class="wl-scale"><span>0</span><span style="left:calc(16/64*100%)">16: what the array needs to stay busy</span><span style="left:100%">64</span></div></div>
+      <p class="wl-verdict" id="wl-verdict" aria-live="polite"></p>
+      <figcaption>8-bit numbers, a 128&times;128 array at 1&nbsp;GHz (16,384 multiply-adds per nanosecond) and 1&nbsp;TB/s of memory: the array stays busy only if each byte read feeds at least 16 multiply-adds. Weights are read once per step and shared by every token in it; each conversation's cache is read separately. The same model as the design sweeps below. Timing assumes every cell is used; the array-size sweep puts real use at about 89&nbsp;percent.</figcaption>
+    </figure>
+    <p>That one ratio is why the rest of the chip looks the way it does. Prefill keeps the array busy on its own. Decode only does when many conversations share each weight, which is why Systole was designed around serving about 32 at once.</p>
+  </section>
+  <section id="where" class="prose">
+    <h2>What runs where on Systole</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Work</th><th>Runs on</th></tr></thead>
+      <tbody>
+        <tr><td>Every matrix multiply: query, key, value and output, the three feed-forward matrices, the attention comparisons, the final vocabulary projection</td><td><b>The 128&times;128 matrix array</b> (Gemmini, with Systole's 8-bit floating-point datapath)</td></tr>
+        <tr><td>Staging weights, activations and results next to the array</td><td><b>The Scratchpad</b>, the array's own on-chip memory</td></tr>
+        <tr><td>Everything else per token: softmax, normalization, the gate's on/off function, position encoding</td><td><b>The Saturn vector unit</b></td></tr>
+        <tr><td>Running the token loop and telling the other blocks what to do</td><td><b>The Rocket control core</b></td></tr>
+        <tr><td>Weights and the key/value cache for the whole model</td><td><b>Off-chip memory</b>, through the level-2 cache and memory controller</td></tr>
+        <tr><td>Turning text into tokens and back</td><td><b>The host</b>: the chip takes token numbers in and gives token numbers out</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="next" class="prose">
+    <h2>Next</h2>
+    <p>With the workload in hand, the main page picks up with the three design decisions it drove: how many conversations to serve at once, how big to make the array, and which number format to compute in. Then the chip itself.</p>
+    <p><a class="btn primary" href="index.html#workload">Continue to the design choices &#8594;</a></p>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Sam Cooper &middot; a physical design project.</span>
+    <span>
+      <a href="https://www.linkedin.com/in/sam-cooper12/" target="_blank" rel="noopener">linkedin.com/in/sam-cooper12</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Samcooper01" target="_blank" rel="noopener">github.com/Samcooper01</a>
+    </span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="systole.js"></script>
+</body>
+</html>

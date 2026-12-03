@@ -1,0 +1,20 @@
+12:09 PM WP17 ROUTE START: wp16 seed 2 placement; clock modeled on M7 and routed M6 and up, no trunk, balancer at 28 ps per buffer; clock tree with repair
+CLOCK BALANCE pass 3: 2 delay buffers in front of sram_gap12
+CLOCK BALANCE final: main 1687 sram_gap23 1679 left_strip 1695 sram_gap01 1679 sram_bottom 1693 sram_gap12 1696 acc 1713
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0032] Inserted 14554 hold buffers.
+Took 1173 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+CLOCK BALANCE DONE
+HRSTA wp17r_cts SS (clock 900 ps): worst -662 ps, endpoints with negative slack 1416; hold worst -81 ps
+HRSTA_PATH -662 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -619 acc_subsystem/_acc_mems_0_io_read_resp_valid -> acc_subsystem/norm_unit_passthru_q_io_enq_valid
+HRSTA_PATH -614 mvin_rep_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n220
+HRSTA_ALL wp17r_cts SS hold worst -81 ps over 3284 endpoints
+HRSTA_ALL wp17r_cts SS setup worst -662 ps over 1416 endpoints (worst at acc_subsystem/n223)
+HRSTA wp17r_cts TT (clock 1000 ps): worst -211 ps, endpoints with negative slack 8; hold worst -96 ps
+HRSTA_PATH -211 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -207 acc_subsystem/_acc_mems_0_io_read_resp_valid -> acc_subsystem/norm_unit_passthru_q_io_enq_valid
+HRSTA_PATH -166 mvin_rep_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n220
+HRSTA_ALL wp17r_cts TT hold worst -96 ps over 4012 endpoints
+HRSTA_ALL wp17r_cts TT setup worst -211 ps over 8 endpoints (worst at acc_subsystem/n223)
+12:49 PM clock tree done (typical worst -211 ps at 1000 ps); global route

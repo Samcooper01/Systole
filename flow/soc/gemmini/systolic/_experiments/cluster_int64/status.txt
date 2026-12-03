@@ -1,0 +1,17 @@
+[2026-09-19 16:59:49] === INT C3 64x64 harden RESTART from detailed route (global route kept; previous route OOM-killed in iteration 7) ===
+[2026-09-19 16:59:49]    memory gate passed: 48g available after 0 min
+[2026-09-19 16:59:49] >> make route
+[2026-09-19 17:59:31]    route -> 0
+[2026-09-19 17:59:31] === ROUTE OK ===
+[2026-09-19 17:59:31] >> make finish
+[2026-09-19 18:01:40]    finish -> 2
+[2026-09-19 18:01:40] finish nonzero
+[2026-09-19 18:01:40]    FMAX(SS): core_clock period_min = 2418.25 fmax = 413.52
+[2026-09-19 18:01:40]    DRC: 1807
+[2026-09-19 18:01:40] === INT C3 DONE ===
+[2026-09-19 18:02:14] generate_abstract -> 0
+[2026-09-19 18:02:26] detailed_abstract -> 0
+[2026-09-19 18:45:03] carve: 
+[2026-09-19 18:45:03] C3 abstract pins off-grid: 0/7680
+[2026-09-19 18:45:03] HOLDING MESH: only 34g available
+[2026-09-19 18:45:03] === C3 ABSTRACT CHAIN DONE ===

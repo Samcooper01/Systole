@@ -1,0 +1,18 @@
+09:02:30 PM WP4 START: full clean, synthesis, floorplan, io placement
+09:25:16 PM synthesis + floorplan ok; repeater queue registers in the synthesized shell: 2676
+09:25:16 PM global placement with four fences
+FENCE mvin_rep box (330.0,745.0)-(470.0,860.0) um : 19073 insts
+FENCE wr_chan box (480.0,745.0)-(790.0,860.0) um : 74531 insts
+FENCE tl_chan box (795.0,745.0)-(928.0,860.0) um : 9900 insts
+FENCE reader_r box (822.0,885.0)-(928.0,1350.0) um : 104089 insts
+UNFENCE removed 4 groups, 4 regions, released 185475 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  848/ 852/ 858  x p5/p50/p95 =  481/ 495/ 571
+writer_req_writer_req_q FLOPS      n=  4221  y p5/p50/p95 =  747/ 831/ 857  x p5/p50/p95 =  530/ 660/ 775
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  761/ 816/ 842  x p5/p50/p95 =  516/ 685/ 781
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 =  835/ 849/ 859  x p5/p50/p95 =  347/ 400/ 455
+reader FLOPS                       n=  5058  y p5/p50/p95 =  886/1067/1165  x p5/p50/p95 =  822/ 855/ 918
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 = 1000/1039/1077  x p5/p50/p95 =  822/ 822/ 822
+zero_writer FLOPS                  n=   553  y p5/p50/p95 =  822/1207/1426  x p5/p50/p95 =   21/  51/ 833
+xbar FLOPS                         n=    12  y p5/p50/p95 =  781/ 803/ 816  x p5/p50/p95 =  817/ 818/ 819
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  815/ 847/ 858  x p5/p50/p95 =  796/ 819/ 877
+10:07:47 PM STOP: zero-writer flops not with the reader (x p5 21)

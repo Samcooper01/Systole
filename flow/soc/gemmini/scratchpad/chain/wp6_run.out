@@ -1,0 +1,40 @@
+12:07:45 AM WP6 START: full clean, synthesis, floorplan, io placement
+12:36:04 AM synthesis + floorplan ok; repeater queue registers in the synthesized shell: 2695
+12:36:04 AM global placement with four fences
+FENCE mvin_rep box (330.0,745.0)-(470.0,860.0) um : 19073 insts
+FENCE wr_chan box (480.0,745.0)-(790.0,860.0) um : 74563 insts
+FENCE tl_chan box (795.0,745.0)-(928.0,860.0) um : 9900 insts
+FENCE reader_r box (822.0,885.0)-(928.0,1350.0) um : 95109 insts
+FENCE zero_chan box (190.0,745.0)-(325.0,860.0) um : 2751 insts
+UNFENCE removed 5 groups, 5 regions, released 181026 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  847/ 856/ 859  x p5/p50/p95 =  481/ 495/ 599
+writer_req_writer_req_q FLOPS      n=  4221  y p5/p50/p95 =  747/ 837/ 857  x p5/p50/p95 =  519/ 652/ 772
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  763/ 818/ 841  x p5/p50/p95 =  518/ 685/ 782
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 =  824/ 845/ 859  x p5/p50/p95 =  349/ 393/ 446
+reader FLOPS                       n=  9849  y p5/p50/p95 =  886/ 989/1172  x p5/p50/p95 =  822/ 839/ 913
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 =  886/ 886/1187  x p5/p50/p95 =  822/ 867/ 876
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  852/ 858/ 859  x p5/p50/p95 =  229/ 267/ 309
+xbar FLOPS                         n=    12  y p5/p50/p95 =  845/ 854/ 855  x p5/p50/p95 =  820/ 824/ 827
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  819/ 850/ 859  x p5/p50/p95 =  797/ 819/ 903
+12:59:54 AM write path, pixel repeater (channel) and reader (right strip, x p5 822) in place; detailed placement
+01:14:31 AM placed; slow-corner gate
+01:15:03 AM GATE DONE; congestion estimate
+RUDY wp6 supply 128.5 um/um2 (M2-M7), 623196 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp6  channel   bins  329  mean 0.22  p50 0.15  p90 0.50  p99 1.19  max 1.30  bins>0.7: 16
+RUDY wp6  left_side bins  204  mean 0.14  p50 0.12  p90 0.38  p99 0.48  max 0.51  bins>0.7: 0
+RUDY wp6  top_band  bins  376  mean 0.01  p50 0.00  p90 0.05  p99 0.09  max 0.12  bins>0.7: 0
+RUDY wp6  die       bins 2042  mean 0.12  p50 0.04  p90 0.38  p99 0.78  max 1.30  bins>0.7: 33
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM  1153  worst  -1006.2  reader_resp_ram_0_data[*]$_DFFE_PP_
+FAM   529  worst  -1245.6  writer_req_writer_req_q.ram_ext/Memory[*][*]$_DFFE_PP_
+FAM   288  worst  -1035.4  write_norm_q.ram_ext/Memory[*][*]$_DFFE_PP_
+FAM    11  worst  -1095.0  acc_subsystem
+FAM     8  worst   -886.4  writer/tlb_q.ram[*]$_DFFE_PP_
+FAM     6  worst   -902.2  reader_resp_ram_1_data[*]$_DFFE_PP_
+FAM     2  worst   -986.6  write_norm_q.enq_ptr_value[*]$_SDFFE_PP0P_
+FAM     1  worst   -956.9  write_dispatch_q_q.maybe_full$_SDFFE_PP0N_
+FAM     1  worst   -960.0  write_norm_q.maybe_full$_SDFFE_PP0N_
+FAILING beyond -900 ps (gate): 1624 endpoints
+CAUSE 1 reader beat-packer loop (start or end in reader.beatPacker)     856 endpoints  worst  -1006 ps
+CAUSE 4 OTHER                                                           768 endpoints  worst  -1246 ps
+01:16:35 AM WP6 DONE

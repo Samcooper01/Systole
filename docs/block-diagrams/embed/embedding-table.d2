@@ -1,0 +1,11 @@
+# Systole: the embedding table is a large learned matrix.
+# The token number is used directly as the row index (a gather, not a matmul).
+# render:  d2 embedding-table.d2 embedding-table.svg
+direction: right
+
+num: "token number = 3923" {shape: text}
+table: "embedding table\n(vocabulary-size rows\nby model-width columns)"
+row: "row 3923\n= the learned vector for that token" {shape: text}
+
+num -> table: "row index"
+table -> row: "read that row"

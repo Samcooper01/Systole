@@ -1,0 +1,148 @@
+diff --git a/src/main/scala/gemmini/AccumulatorMem.scala b/src/main/scala/gemmini/AccumulatorMem.scala
+index a199aee..82345e4 100644
+--- a/src/main/scala/gemmini/AccumulatorMem.scala
++++ b/src/main/scala/gemmini/AccumulatorMem.scala
+@@ -67,7 +67,7 @@ class AccPipe[T <: Data : Arithmetic](latency: Int, t: T)(implicit ev: Arithmeti
+     val sum = Output(t.cloneType)
+   })
+   import ev._
+-  io.sum := ShiftRegister(io.op1 + io.op2, latency)
++  io.sum := io.op1.addPipelined(io.op2, latency) // Systole (patch 0011): registers inside the adder
+ }
+ 
+ class AccPipeShared[T <: Data : Arithmetic](latency: Int, t: Vec[Vec[T]], banks: Int) extends Module {
+@@ -93,7 +93,9 @@ class AccumulatorMem[T <: Data, U <: Data](
+   n: Int, t: Vec[Vec[T]], scale_func: (T, U) => T, scale_t: U,
+   acc_singleported: Boolean, acc_sub_banks: Int,
+   use_shared_ext_mem: Boolean, use_tl_ext_ram: Boolean,
+-  acc_latency: Int, acc_type: T, is_dummy: Boolean
++  acc_latency: Int, acc_type: T, is_dummy: Boolean,
++  read_resp_registered: Boolean = false,
++  adder_input_registered: Boolean = false
+ )
+   (implicit ev: Arithmetic[T]) extends Module {
+   // TODO Do writes in this module work with matrices of size 2? If we try to read from an address right after writing
+@@ -124,9 +126,21 @@ class AccumulatorMem[T <: Data, U <: Data](
+   rdata_for_read_resp := DontCare
+ 
+   val adder_sum = io.adder.sum
+-  io.adder.valid := pipelined_writes(0).valid && pipelined_writes(0).bits.acc
+-  io.adder.op1 := rdata_for_adder
+-  io.adder.op2 := pipelined_writes(0).bits.data
++  // Systole (patch 0014, default off): the SRAM's read data went from the bank output through the
++  // bank mux and the recode straight into the adder's first pipeline stage (1.19 ns at the typical
++  // corner, the wall of the routed AccumulatorSubsystem after patches 0011-0013). With
++  // adder_input_registered both operands and the valid are registered here, one cycle later; the
++  // shared adder is then built one stage shorter (Scratchpad.scala) so the sum still arrives for the
++  // oldest pipelined write, and acc_latency is one deeper (5).
++  if (adder_input_registered) {
++    io.adder.valid := RegNext(pipelined_writes(0).valid && pipelined_writes(0).bits.acc, false.B)
++    io.adder.op1 := RegNext(rdata_for_adder)
++    io.adder.op2 := RegNext(pipelined_writes(0).bits.data)
++  } else {
++    io.adder.valid := pipelined_writes(0).valid && pipelined_writes(0).bits.acc
++    io.adder.op1 := rdata_for_adder
++    io.adder.op2 := pipelined_writes(0).bits.data
++  }
+ 
+   val block_read_req = WireInit(false.B)
+   val block_write_req = WireInit(false.B)
+@@ -344,7 +358,12 @@ class AccumulatorMem[T <: Data, U <: Data](
+     }
+   }
+ 
+-  val q = Module(new Queue(new AccumulatorReadResp(t, scale_t),  1, true, true))
++  // Systole (fallback for the read-response wall, default off): the stock queue is one entry with
++  // flow-through, so the SRAM output crosses the queue's select (a 2048-wide fanout) combinationally.
++  // The registered form is a plain two-entry queue; the read-issue rule below changes with it so the
++  // accumulator still serves one read per cycle (see q_has_room). Responses arrive one cycle later.
++  val q = if (read_resp_registered) Module(new Queue(new AccumulatorReadResp(t, scale_t), 2))
++          else Module(new Queue(new AccumulatorReadResp(t, scale_t),  1, true, true))
+   q.io.enq.bits.data := rdata_for_read_resp
+ 
+   if (is_dummy) {
+@@ -376,7 +395,11 @@ class AccumulatorMem[T <: Data, U <: Data](
+   io.read.resp.valid := p.valid
+   p.ready := io.read.resp.ready
+ 
+-  val q_will_be_empty = (q.io.count +& q.io.enq.fire) - q.io.deq.fire === 0.U
++  // A response arrives the cycle after its request fires and is not backpressured, so a request may
++  // only fire when the queue is certain to accept that response. Stock: the queue will be empty.
++  // Registered: the two-entry queue will hold at most one entry, so one slot is free for it.
++  val q_count_next = (q.io.count +& q.io.enq.fire) - q.io.deq.fire
++  val q_will_be_empty = if (read_resp_registered) q_count_next <= 1.U else q_count_next === 0.U
+   io.read.req.ready := q_will_be_empty && (
+       // Make sure we aren't accumulating, which would take over both ports
+       !(io.write.valid && io.write.bits.acc) &&
+diff --git a/src/main/scala/gemmini/GemminiConfigs.scala b/src/main/scala/gemmini/GemminiConfigs.scala
+index e5a73de..219e19f 100644
+--- a/src/main/scala/gemmini/GemminiConfigs.scala
++++ b/src/main/scala/gemmini/GemminiConfigs.scala
+@@ -49,6 +49,15 @@ case class GemminiArrayConfig[T <: Data : Arithmetic, U <: Data, V <: Data](
+                                                                              acc_sub_banks: Int = -1,
+                                                                              acc_capacity: GemminiMemCapacity = CapacityInKilobytes(64),
+                                                                              acc_latency: Int = 2,
++                                                                             // Systole (patch 0012): cut the Float scale multiply of the
++                                                                             // accumulator and move-in scalers into their pipeline stages
++                                                                             staged_float_scale: Boolean = false,
++                                                                             // Systole (fallback, default off): registered two-entry
++                                                                             // accumulator read-response queue with full read bandwidth
++                                                                             acc_read_resp_registered: Boolean = false,
++                                                                             // Systole (patch 0014, default off): register the accumulate
++                                                                             // adder's operands after the SRAM read (needs acc_latency >= 5)
++                                                                             acc_adder_input_registered: Boolean = false,
+ 
+                                                                              dma_maxbytes: Int = 64, // TODO get this from cacheblockbytes
+                                                                              dma_buswidth: Int = 128, // TODO get this from SystemBusKey
+diff --git a/src/main/scala/gemmini/Scratchpad.scala b/src/main/scala/gemmini/Scratchpad.scala
+index 5c01958..79f22ec 100644
+--- a/src/main/scala/gemmini/Scratchpad.scala
++++ b/src/main/scala/gemmini/Scratchpad.scala
+@@ -407,13 +407,15 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     val (mvin_scale_in, mvin_scale_out) = VectorScalarMultiplier(
+       config.mvin_scale_args,
+       config.inputType, config.meshColumns * config.tileColumns, chiselTypeOf(reader.module.io.resp.bits),
+-      is_acc = false
++      is_acc = false,
++      staged_float_scale = config.staged_float_scale
+     )
+     val (mvin_scale_acc_in, mvin_scale_acc_out) = if (mvin_scale_shared) (mvin_scale_in, mvin_scale_out) else (
+       VectorScalarMultiplier(
+         config.mvin_scale_acc_args,
+         config.accType, config.meshColumns * config.tileColumns, chiselTypeOf(reader.module.io.resp.bits),
+-        is_acc = true
++        is_acc = true,
++        staged_float_scale = config.staged_float_scale
+       )
+     )
+ 
+@@ -643,6 +645,7 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+       acc_scale_latency,
+       has_nonlinear_activations,
+       has_normalizations,
++      config.staged_float_scale,
+     ))
+ 
+     val acc_waiting_to_be_scaled = write_scale_q.io.deq.valid &&
+@@ -682,14 +685,19 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+       }
+     }
+ 
+-    val acc_adders = Module(new AccPipeShared(acc_latency-1, acc_row_t, acc_banks))
++    // Systole (patch 0014): one stage of the accumulate latency is spent registering the adder's
++    // operands inside AccumulatorMem, so the shared adder pipeline is one stage shorter
++    if (config.acc_adder_input_registered) require(acc_latency >= 5, "acc_adder_input_registered needs acc_latency >= 5")
++    val acc_adders = Module(new AccPipeShared(acc_latency - 1 - (if (config.acc_adder_input_registered) 1 else 0), acc_row_t, acc_banks))
+ 
+     val acc_mems = {
+       val banks = Seq.fill(acc_banks) { Module(new AccumulatorMem(
+         acc_bank_entries, acc_row_t, acc_scale_func, acc_scale_t.asInstanceOf[V],
+         acc_singleported, acc_sub_banks,
+         use_shared_ext_mem, use_tl_ext_mem,
+-        acc_latency, accType, is_dummy
++        acc_latency, accType, is_dummy,
++        config.acc_read_resp_registered,
++        config.acc_adder_input_registered
+       )) }
+       val bank_ios = VecInit(banks.map(_.io))
+ 

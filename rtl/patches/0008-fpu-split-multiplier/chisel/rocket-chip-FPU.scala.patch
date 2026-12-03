@@ -1,0 +1,115 @@
+diff --git a/src/main/scala/tile/FPU.scala b/src/main/scala/tile/FPU.scala
+index 5fdb35c14..8ce69af7e 100644
+--- a/src/main/scala/tile/FPU.scala
++++ b/src/main/scala/tile/FPU.scala
+@@ -630,10 +630,30 @@ class FPToFP(val latency: Int)(implicit p: Parameters) extends FPUModule()(p) {
+   io.out <> Pipe(in.valid, mux, latency-1)
+ }
+ 
++object MulAddRecFNPipe {
++  // Systole: reduce any number of w-bit rows to two (sum, carry) with a tree of 3:2 compressors, with
++  // no carry propagation anywhere. Every level preserves the exact total of its rows, so no row can
++  // exceed the total and w bits suffice whenever the total fits in w bits.
++  def carrySaveReduce(rows: Seq[UInt], w: Int): (UInt, UInt) = {
++    def csa(a: UInt, b: UInt, c: UInt): (UInt, UInt) =
++      (a ^ b ^ c, (((a & b) | (a & c) | (b & c)) << 1)(w-1, 0))
++    @scala.annotation.tailrec
++    def reduce(rs: Seq[UInt]): (UInt, UInt) = rs match {
++      case Seq(s)    => (s, 0.U(w.W))
++      case Seq(s, c) => (s, c)
++      case _ => reduce(rs.grouped(3).toSeq.flatMap {
++        case Seq(a, b, c) => { val (s, cy) = csa(a, b, c); Seq(s, cy) }
++        case rest => rest
++      })
++    }
++    reduce(rows)
++  }
++}
++
+ class MulAddRecFNPipe(latency: Int, expWidth: Int, sigWidth: Int) extends Module
+ {
+     override def desiredName = s"MulAddRecFNPipe_l${latency}_e${expWidth}_s${sigWidth}"
+-    require(latency<=2)
++    require(latency<=3)
+ 
+     val io = IO(new Bundle {
+         val validin = Input(Bool())
+@@ -659,29 +679,49 @@ class MulAddRecFNPipe(latency: Int, expWidth: Int, sigWidth: Int) extends Module
+     mulAddRecFNToRaw_preMul.io.b  := io.b
+     mulAddRecFNToRaw_preMul.io.c  := io.c
+ 
+-    val mulAddResult =
++    // Systole: at latency 3 the multiply-add is split across two stages. Stage A forms the sigWidth
++    // partial-product rows and reduces them to carry-save form (sum, carry) with no carry
++    // propagation, then registers the pair together with the aligned addend. Stage B is the single
++    // carry-propagate add of the three. At latency 2 and below the unsplit multiply-add is kept.
++    val split_mul = latency == 3
++    val mulAddResult_width = 2*sigWidth + 1
++    val mulAddResult = if (split_mul) {
++        val w = 2*sigWidth
++        val a = mulAddRecFNToRaw_preMul.io.mulAddA
++        val b = mulAddRecFNToRaw_preMul.io.mulAddB
++        val rows = (0 until sigWidth).map(i => Mux(b(i), (a << i).pad(w), 0.U(w.W)))
++        val (ppSum, ppCarry) = MulAddRecFNPipe.carrySaveReduce(rows, w)
++        val ppSum_s1   = Pipe(io.validin, ppSum, 1).bits
++        val ppCarry_s1 = Pipe(io.validin, ppCarry, 1).bits
++        val mulAddC_s1 = Pipe(io.validin, mulAddRecFNToRaw_preMul.io.mulAddC, 1).bits
++        // exact: the true product plus addend is below 2^(2*sigWidth+1), and sum + carry is the product
++        (ppSum_s1 +& ppCarry_s1 +& mulAddC_s1)(mulAddResult_width-1, 0)
++    } else {
+         (mulAddRecFNToRaw_preMul.io.mulAddA *
+              mulAddRecFNToRaw_preMul.io.mulAddB) +&
+             mulAddRecFNToRaw_preMul.io.mulAddC
++    }
++    val pp_regs = if (split_mul) 1 else 0
++    val valid_pp = Pipe(io.validin, false.B, pp_regs).valid
+ 
+     val valid_stage0 = Wire(Bool())
+     val roundingMode_stage0 = Wire(UInt(3.W))
+     val detectTininess_stage0 = Wire(UInt(1.W))
+ 
+     val postmul_regs = if(latency>0) 1 else 0
+-    mulAddRecFNToRaw_postMul.io.fromPreMul   := Pipe(io.validin, mulAddRecFNToRaw_preMul.io.toPostMul, postmul_regs).bits
+-    mulAddRecFNToRaw_postMul.io.mulAddResult := Pipe(io.validin, mulAddResult, postmul_regs).bits
+-    mulAddRecFNToRaw_postMul.io.roundingMode := Pipe(io.validin, io.roundingMode, postmul_regs).bits
+-    roundingMode_stage0                      := Pipe(io.validin, io.roundingMode, postmul_regs).bits
+-    detectTininess_stage0                    := Pipe(io.validin, io.detectTininess, postmul_regs).bits
+-    valid_stage0                             := Pipe(io.validin, false.B, postmul_regs).valid
++    mulAddRecFNToRaw_postMul.io.fromPreMul   := Pipe(io.validin, mulAddRecFNToRaw_preMul.io.toPostMul, pp_regs + postmul_regs).bits
++    mulAddRecFNToRaw_postMul.io.mulAddResult := Pipe(valid_pp, mulAddResult, postmul_regs).bits
++    mulAddRecFNToRaw_postMul.io.roundingMode := Pipe(io.validin, io.roundingMode, pp_regs + postmul_regs).bits
++    roundingMode_stage0                      := Pipe(io.validin, io.roundingMode, pp_regs + postmul_regs).bits
++    detectTininess_stage0                    := Pipe(io.validin, io.detectTininess, pp_regs + postmul_regs).bits
++    valid_stage0                             := Pipe(io.validin, false.B, pp_regs + postmul_regs).valid
+ 
+     //------------------------------------------------------------------------
+     //------------------------------------------------------------------------
+ 
+     val roundRawFNToRecFN = Module(new hardfloat.RoundRawFNToRecFN(expWidth, sigWidth, 0))
+ 
+-    val round_regs = if(latency==2) 1 else 0
++    val round_regs = if(latency>=2) 1 else 0
+     roundRawFNToRecFN.io.invalidExc         := Pipe(valid_stage0, mulAddRecFNToRaw_postMul.io.invalidExc, round_regs).bits
+     roundRawFNToRecFN.io.in                 := Pipe(valid_stage0, mulAddRecFNToRaw_postMul.io.rawOut, round_regs).bits
+     roundRawFNToRecFN.io.roundingMode       := Pipe(valid_stage0, roundingMode_stage0, round_regs).bits
+@@ -716,7 +756,10 @@ class FPUFMAPipe(val latency: Int, val t: FType)
+     when (!(cmd_fma || cmd_addsub)) { in.in3 := zero }
+   }
+ 
+-  val fma = Module(new MulAddRecFNPipe((latency-1) min 2, t.exp, t.sig))
++  // Systole: latency 5 and above uses the split multiplier (MulAddRecFNPipe latency 3) and registers
++  // the rounded result before the writeback mux; latencies up to 4 are unchanged.
++  val fmaLatency = if (latency >= 5) 3 else (latency-1) min 2
++  val fma = Module(new MulAddRecFNPipe(fmaLatency, t.exp, t.sig))
+   fma.io.validin := valid
+   fma.io.op := in.fmaCmd
+   fma.io.roundingMode := in.rm
+@@ -729,7 +772,7 @@ class FPUFMAPipe(val latency: Int, val t: FType)
+   res.data := sanitizeNaN(fma.io.out, t)
+   res.exc := fma.io.exceptionFlags
+ 
+-  io.out := Pipe(fma.io.validout, res, (latency-3) max 0)
++  io.out := Pipe(fma.io.validout, res, (latency - 1 - fmaLatency) max 0)
+ }
+ 
+ class FPU(cfg: FPUParams)(implicit p: Parameters) extends FPUModule()(p) {

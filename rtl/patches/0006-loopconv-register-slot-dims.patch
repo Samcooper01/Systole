@@ -1,0 +1,76 @@
+--- a/soc/gemmini/loop/LoopConv.sv
++++ b/soc/gemmini/loop/LoopConv.sv
+@@ -444,8 +444,60 @@
+   wire [1:0]  _GEN_3 = loop_requesting_ld_input_id ? loops_1_a_ex_spad_id : loops_0_a_ex_spad_id;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1406:40, :1408:37]
+   wire [31:0] _GEN_4 = {16'h0, (loop_requesting_ld_input_id ? loops_1_outer_bounds_kernel_dilation : loops_0_outer_bounds_kernel_dilation) - 16'h1};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1115:{50,56}, :1195:18, :1406:40, :1408:37]
+   wire [31:0] _GEN_5 = {16'h0, loop_requesting_ld_input_id ? loops_1_outer_bounds_stride : loops_0_outer_bounds_stride};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1118:40, :1195:18, :1406:40, :1408:37]
+-  wire [33:0] ld_input_io_req_bits_derived_params_irows_without_dilation = {1'h0, {1'h0, {16'h0, loop_requesting_ld_input_id ? loops_1_inner_bounds_orows : loops_0_inner_bounds_orows} * _GEN_5} + {1'h0, {16'h0, _GEN_1} + _GEN_4 * {16'h0, _GEN_1 - 16'h1}}} - 34'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1115:{31,56,64}, :1118:{40,49,66}, :1195:18, :1406:40, :1408:37]
+-  wire [33:0] ld_input_io_req_bits_derived_params_icols_without_dilation = {1'h0, {1'h0, {16'h0, loop_requesting_ld_input_id ? loops_1_inner_bounds_ocols : loops_0_inner_bounds_ocols} * _GEN_5} + {1'h0, {16'h0, _GEN_2} + _GEN_4 * {16'h0, _GEN_2 - 16'h1}}} - 34'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1115:56, :1116:{31,56,64}, :1118:40, :1119:{40,49,66}, :1195:18, :1406:40, :1408:37]
++  // ---- // patch 0006 (slot dimensions registered): per-slot "rows/columns without dilation", refreshed every half-rate cycle ----
++  reg  [33:0] hr_slot0_ld_input_io_req_bits_derived_params_irows_without_dilation;
++  reg  [33:0] hr_slot1_ld_input_io_req_bits_derived_params_irows_without_dilation;
++  reg  [33:0] hr_slot0_ld_input_io_req_bits_derived_params_icols_without_dilation;
++  reg  [33:0] hr_slot1_ld_input_io_req_bits_derived_params_icols_without_dilation;
++  reg  [33:0] hr_slot0_ex_io_req_bits_derived_params_irows_without_dilation;
++  reg  [33:0] hr_slot1_ex_io_req_bits_derived_params_irows_without_dilation;
++  reg  [33:0] hr_slot0_ex_io_req_bits_derived_params_icols_without_dilation;
++  reg  [33:0] hr_slot1_ex_io_req_bits_derived_params_icols_without_dilation;
++  wire [15:0] hr_s0__GEN_1 = 1'h0 ? loops_1_inner_bounds_krows : loops_0_inner_bounds_krows;
++  wire [31:0] hr_s0__GEN_4 = {16'h0, (1'h0 ? loops_1_outer_bounds_kernel_dilation : loops_0_outer_bounds_kernel_dilation) - 16'h1};
++  wire [31:0] hr_s0__GEN_5 = {16'h0, 1'h0 ? loops_1_outer_bounds_stride : loops_0_outer_bounds_stride};
++  wire [33:0] hr_s0_ld_input_io_req_bits_derived_params_irows_without_dilation = {1'h0, {1'h0, {16'h0, 1'h0 ? loops_1_inner_bounds_orows : loops_0_inner_bounds_orows} * hr_s0__GEN_5} + {1'h0, {16'h0, hr_s0__GEN_1} + hr_s0__GEN_4 * {16'h0, hr_s0__GEN_1 - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s1__GEN_1 = 1'h1 ? loops_1_inner_bounds_krows : loops_0_inner_bounds_krows;
++  wire [31:0] hr_s1__GEN_4 = {16'h0, (1'h1 ? loops_1_outer_bounds_kernel_dilation : loops_0_outer_bounds_kernel_dilation) - 16'h1};
++  wire [31:0] hr_s1__GEN_5 = {16'h0, 1'h1 ? loops_1_outer_bounds_stride : loops_0_outer_bounds_stride};
++  wire [33:0] hr_s1_ld_input_io_req_bits_derived_params_irows_without_dilation = {1'h0, {1'h0, {16'h0, 1'h1 ? loops_1_inner_bounds_orows : loops_0_inner_bounds_orows} * hr_s1__GEN_5} + {1'h0, {16'h0, hr_s1__GEN_1} + hr_s1__GEN_4 * {16'h0, hr_s1__GEN_1 - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s0__GEN_2 = 1'h0 ? loops_1_inner_bounds_kcols : loops_0_inner_bounds_kcols;
++  wire [33:0] hr_s0_ld_input_io_req_bits_derived_params_icols_without_dilation = {1'h0, {1'h0, {16'h0, 1'h0 ? loops_1_inner_bounds_ocols : loops_0_inner_bounds_ocols} * hr_s0__GEN_5} + {1'h0, {16'h0, hr_s0__GEN_2} + hr_s0__GEN_4 * {16'h0, hr_s0__GEN_2 - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s1__GEN_2 = 1'h1 ? loops_1_inner_bounds_kcols : loops_0_inner_bounds_kcols;
++  wire [33:0] hr_s1_ld_input_io_req_bits_derived_params_icols_without_dilation = {1'h0, {1'h0, {16'h0, 1'h1 ? loops_1_inner_bounds_ocols : loops_0_inner_bounds_ocols} * hr_s1__GEN_5} + {1'h0, {16'h0, hr_s1__GEN_2} + hr_s1__GEN_4 * {16'h0, hr_s1__GEN_2 - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s0_ex_io_req_bits_outer_bounds_stride = 1'h0 ? loops_1_outer_bounds_stride : loops_0_outer_bounds_stride;
++  wire [15:0] hr_s0_ex_io_req_bits_outer_bounds_kernel_dilation = 1'h0 ? loops_1_outer_bounds_kernel_dilation : loops_0_outer_bounds_kernel_dilation;
++  wire [15:0] hr_s0_ex_io_req_bits_inner_bounds_krows = 1'h0 ? loops_1_inner_bounds_krows : loops_0_inner_bounds_krows;
++  wire [15:0] hr_s0_ex_io_req_bits_inner_bounds_orows = 1'h0 ? loops_1_inner_bounds_orows : loops_0_inner_bounds_orows;
++  wire [31:0] hr_s0__GEN_14 = {16'h0, hr_s0_ex_io_req_bits_outer_bounds_kernel_dilation - 16'h1};
++  wire [31:0] hr_s0__GEN_15 = {16'h0, hr_s0_ex_io_req_bits_outer_bounds_stride};
++  wire [33:0] hr_s0_ex_io_req_bits_derived_params_irows_without_dilation = {1'h0, {1'h0, {16'h0, hr_s0_ex_io_req_bits_inner_bounds_orows} * hr_s0__GEN_15} + {1'h0, {16'h0, hr_s0_ex_io_req_bits_inner_bounds_krows} + hr_s0__GEN_14 * {16'h0, hr_s0_ex_io_req_bits_inner_bounds_krows - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s1_ex_io_req_bits_outer_bounds_stride = 1'h1 ? loops_1_outer_bounds_stride : loops_0_outer_bounds_stride;
++  wire [15:0] hr_s1_ex_io_req_bits_outer_bounds_kernel_dilation = 1'h1 ? loops_1_outer_bounds_kernel_dilation : loops_0_outer_bounds_kernel_dilation;
++  wire [15:0] hr_s1_ex_io_req_bits_inner_bounds_krows = 1'h1 ? loops_1_inner_bounds_krows : loops_0_inner_bounds_krows;
++  wire [15:0] hr_s1_ex_io_req_bits_inner_bounds_orows = 1'h1 ? loops_1_inner_bounds_orows : loops_0_inner_bounds_orows;
++  wire [31:0] hr_s1__GEN_14 = {16'h0, hr_s1_ex_io_req_bits_outer_bounds_kernel_dilation - 16'h1};
++  wire [31:0] hr_s1__GEN_15 = {16'h0, hr_s1_ex_io_req_bits_outer_bounds_stride};
++  wire [33:0] hr_s1_ex_io_req_bits_derived_params_irows_without_dilation = {1'h0, {1'h0, {16'h0, hr_s1_ex_io_req_bits_inner_bounds_orows} * hr_s1__GEN_15} + {1'h0, {16'h0, hr_s1_ex_io_req_bits_inner_bounds_krows} + hr_s1__GEN_14 * {16'h0, hr_s1_ex_io_req_bits_inner_bounds_krows - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s0_ex_io_req_bits_inner_bounds_kcols = 1'h0 ? loops_1_inner_bounds_kcols : loops_0_inner_bounds_kcols;
++  wire [15:0] hr_s0_ex_io_req_bits_inner_bounds_ocols = 1'h0 ? loops_1_inner_bounds_ocols : loops_0_inner_bounds_ocols;
++  wire [33:0] hr_s0_ex_io_req_bits_derived_params_icols_without_dilation = {1'h0, {1'h0, {16'h0, hr_s0_ex_io_req_bits_inner_bounds_ocols} * hr_s0__GEN_15} + {1'h0, {16'h0, hr_s0_ex_io_req_bits_inner_bounds_kcols} + hr_s0__GEN_14 * {16'h0, hr_s0_ex_io_req_bits_inner_bounds_kcols - 16'h1}}} - 34'h1;
++  wire [15:0] hr_s1_ex_io_req_bits_inner_bounds_kcols = 1'h1 ? loops_1_inner_bounds_kcols : loops_0_inner_bounds_kcols;
++  wire [15:0] hr_s1_ex_io_req_bits_inner_bounds_ocols = 1'h1 ? loops_1_inner_bounds_ocols : loops_0_inner_bounds_ocols;
++  wire [33:0] hr_s1_ex_io_req_bits_derived_params_icols_without_dilation = {1'h0, {1'h0, {16'h0, hr_s1_ex_io_req_bits_inner_bounds_ocols} * hr_s1__GEN_15} + {1'h0, {16'h0, hr_s1_ex_io_req_bits_inner_bounds_kcols} + hr_s1__GEN_14 * {16'h0, hr_s1_ex_io_req_bits_inner_bounds_kcols - 16'h1}}} - 34'h1;
++  always @(posedge clock) if (hr_en) begin	// half rate
++    hr_slot0_ld_input_io_req_bits_derived_params_irows_without_dilation <= hr_s0_ld_input_io_req_bits_derived_params_irows_without_dilation;
++    hr_slot1_ld_input_io_req_bits_derived_params_irows_without_dilation <= hr_s1_ld_input_io_req_bits_derived_params_irows_without_dilation;
++    hr_slot0_ld_input_io_req_bits_derived_params_icols_without_dilation <= hr_s0_ld_input_io_req_bits_derived_params_icols_without_dilation;
++    hr_slot1_ld_input_io_req_bits_derived_params_icols_without_dilation <= hr_s1_ld_input_io_req_bits_derived_params_icols_without_dilation;
++    hr_slot0_ex_io_req_bits_derived_params_irows_without_dilation <= hr_s0_ex_io_req_bits_derived_params_irows_without_dilation;
++    hr_slot1_ex_io_req_bits_derived_params_irows_without_dilation <= hr_s1_ex_io_req_bits_derived_params_irows_without_dilation;
++    hr_slot0_ex_io_req_bits_derived_params_icols_without_dilation <= hr_s0_ex_io_req_bits_derived_params_icols_without_dilation;
++    hr_slot1_ex_io_req_bits_derived_params_icols_without_dilation <= hr_s1_ex_io_req_bits_derived_params_icols_without_dilation;
++  end
++  // ---- end // patch 0006 (slot dimensions registered) ----
++  wire [33:0] ld_input_io_req_bits_derived_params_irows_without_dilation = loop_requesting_ld_input_id ? hr_slot1_ld_input_io_req_bits_derived_params_irows_without_dilation : hr_slot0_ld_input_io_req_bits_derived_params_irows_without_dilation;	// patch 0006 (slot dimensions registered)
++  wire [33:0] ld_input_io_req_bits_derived_params_icols_without_dilation = loop_requesting_ld_input_id ? hr_slot1_ld_input_io_req_bits_derived_params_icols_without_dilation : hr_slot0_ld_input_io_req_bits_derived_params_icols_without_dilation;	// patch 0006 (slot dimensions registered)
+   wire [36:0] _GEN_6 = {36'h0, ld_input_io_req_bits_input_dilated};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1123:39, :1408:37]
+   wire [36:0] ld_input_io_req_bits_derived_params_irows_unpadded = {1'h0, {1'h0, {1'h0, ld_input_io_req_bits_derived_params_irows_without_dilation} - {19'h0, ld_input_io_req_bits_inner_bounds_upad}} - {20'h0, ld_input_io_req_bits_inner_bounds_dpad}} + _GEN_6 >> _GEN_6;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1118:66, :1120:{66,74}, :1123:{39,57}, :1408:37]
+   wire [36:0] ld_input_io_req_bits_derived_params_icols_unpadded = {1'h0, {1'h0, {1'h0, ld_input_io_req_bits_derived_params_icols_without_dilation} - {19'h0, ld_input_io_req_bits_inner_bounds_lpad}} - {20'h0, ld_input_io_req_bits_inner_bounds_rpad}} + _GEN_6 >> _GEN_6;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1119:66, :1120:{66,74}, :1121:{66,74}, :1123:{39,57}, :1408:37]
+@@ -492,8 +544,8 @@
+   wire [1:0]  _GEN_13 = loop_requesting_ex_id ? loops_1_b_ex_spad_id : loops_0_b_ex_spad_id;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1445:34, :1447:31]
+   wire [31:0] _GEN_14 = {16'h0, ex_io_req_bits_outer_bounds_kernel_dilation - 16'h1};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1115:{50,56}, :1447:31]
+   wire [31:0] _GEN_15 = {16'h0, ex_io_req_bits_outer_bounds_stride};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1118:40, :1447:31]
+-  wire [33:0] ex_io_req_bits_derived_params_irows_without_dilation = {1'h0, {1'h0, {16'h0, ex_io_req_bits_inner_bounds_orows} * _GEN_15} + {1'h0, {16'h0, ex_io_req_bits_inner_bounds_krows} + _GEN_14 * {16'h0, ex_io_req_bits_inner_bounds_krows - 16'h1}}} - 34'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1115:{31,56,64}, :1118:{40,49,66}, :1447:31]
+-  wire [33:0] ex_io_req_bits_derived_params_icols_without_dilation = {1'h0, {1'h0, {16'h0, ex_io_req_bits_inner_bounds_ocols} * _GEN_15} + {1'h0, {16'h0, ex_io_req_bits_inner_bounds_kcols} + _GEN_14 * {16'h0, ex_io_req_bits_inner_bounds_kcols - 16'h1}}} - 34'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1115:56, :1116:{31,56,64}, :1118:40, :1119:{40,49,66}, :1447:31]
++  wire [33:0] ex_io_req_bits_derived_params_irows_without_dilation = loop_requesting_ex_id ? hr_slot1_ex_io_req_bits_derived_params_irows_without_dilation : hr_slot0_ex_io_req_bits_derived_params_irows_without_dilation;	// patch 0006 (slot dimensions registered)
++  wire [33:0] ex_io_req_bits_derived_params_icols_without_dilation = loop_requesting_ex_id ? hr_slot1_ex_io_req_bits_derived_params_icols_without_dilation : hr_slot0_ex_io_req_bits_derived_params_icols_without_dilation;	// patch 0006 (slot dimensions registered)
+   wire [36:0] _GEN_16 = {36'h0, ex_io_req_bits_input_dilated};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1123:39, :1447:31]
+   wire [36:0] ex_io_req_bits_derived_params_irows_unpadded = {1'h0, {1'h0, {1'h0, ex_io_req_bits_derived_params_irows_without_dilation} - {19'h0, ex_io_req_bits_inner_bounds_upad}} - {20'h0, _GEN_11}} + _GEN_16 >> _GEN_16;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1118:66, :1120:{66,74}, :1123:{39,57}, :1447:31]
+   wire [36:0] ex_io_req_bits_derived_params_icols_unpadded = {1'h0, {1'h0, {1'h0, ex_io_req_bits_derived_params_icols_without_dilation} - {19'h0, ex_io_req_bits_inner_bounds_lpad}} - {20'h0, _GEN_10}} + _GEN_16 >> _GEN_16;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1119:66, :1120:{66,74}, :1121:{66,74}, :1123:{39,57}, :1447:31]

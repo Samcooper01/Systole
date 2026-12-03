@@ -1,0 +1,73 @@
+
+11. Printing statistics.
+
+=== FPU ===
+
+   Number of wires:              58580
+   Number of wire bits:          58879
+   Number of public wires:          28
+   Number of public wire bits:     327
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              58702
+     A2O1A1Ixp33_ASAP7_75t_R      2828
+     A2O1A1O1Ixp25_ASAP7_75t_R     415
+     AND2x2_ASAP7_75t_R            442
+     AND3x1_ASAP7_75t_R            277
+     AND4x1_ASAP7_75t_R             67
+     AND5x1_ASAP7_75t_R             28
+     AO211x2_ASAP7_75t_R             4
+     AO21x1_ASAP7_75t_R            904
+     AO221x1_ASAP7_75t_R             5
+     AO22x1_ASAP7_75t_R             18
+     AO31x2_ASAP7_75t_R              2
+     AO32x1_ASAP7_75t_R             35
+     AO33x2_ASAP7_75t_R              5
+     AOI211xp5_ASAP7_75t_R         895
+     AOI21xp33_ASAP7_75t_R        4150
+     AOI221xp5_ASAP7_75t_R          71
+     AOI222xp33_ASAP7_75t_R          4
+     AOI22xp33_ASAP7_75t_R         154
+     AOI311xp33_ASAP7_75t_R        145
+     AOI31xp33_ASAP7_75t_R         273
+     AOI321xp33_ASAP7_75t_R         34
+     AOI32xp33_ASAP7_75t_R          54
+     AOI33xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R         3847
+     INVx1_ASAP7_75t_R            3139
+     MAJIxp5_ASAP7_75t_R          1284
+     MAJx2_ASAP7_75t_R             508
+     NAND2xp33_ASAP7_75t_R        8024
+     NAND3xp33_ASAP7_75t_R        1404
+     NAND4xp25_ASAP7_75t_R         147
+     NAND5xp2_ASAP7_75t_R           72
+     NOR2xp33_ASAP7_75t_R         6805
+     NOR3xp33_ASAP7_75t_R          531
+     NOR4xp25_ASAP7_75t_R          998
+     NOR5xp2_ASAP7_75t_R            53
+     O2A1O1Ixp33_ASAP7_75t_R      2215
+     OA211x2_ASAP7_75t_R           104
+     OA21x2_ASAP7_75t_R            393
+     OA222x2_ASAP7_75t_R             8
+     OA22x2_ASAP7_75t_R             18
+     OA33x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R        1616
+     OAI21xp33_ASAP7_75t_R        6076
+     OAI221xp5_ASAP7_75t_R         184
+     OAI222xp33_ASAP7_75t_R         11
+     OAI22xp33_ASAP7_75t_R        1440
+     OAI311xp33_ASAP7_75t_R        153
+     OAI31xp33_ASAP7_75t_R         222
+     OAI321xp33_ASAP7_75t_R         20
+     OAI32xp33_ASAP7_75t_R         155
+     OAI33xp33_ASAP7_75t_R          52
+     OR2x2_ASAP7_75t_R             479
+     OR3x1_ASAP7_75t_R             255
+     OR4x1_ASAP7_75t_R            1111
+     OR5x1_ASAP7_75t_R              20
+     XNOR2xp5_ASAP7_75t_R         3795
+     XOR2xp5_ASAP7_75t_R          2746
+
+   Chip area for module '\FPU': 5568.218640
+

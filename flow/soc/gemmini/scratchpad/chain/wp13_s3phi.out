@@ -1,0 +1,6 @@
+03:10:01 PM wp13_s3phi START: patch 0024 (half-rate DMA), global placement random seed 3, variant phi (MAX_PLACE_STEP_COEF=1.03)
+03:10:02 PM global placement with the fences
+03:49:48 PM STOP: global placement failed
+[ERROR GPL-0307] RePlAce divergence detected: Current overflow is low and increasing relative to minimum,and the HPWL has significantly worsened. Consider re-running with a smaller max_phi_cof value.
+make[1]: *** [Makefile:464: do-3_3_place_gp] Error 1
+make: *** [Makefile:464: /home/sam/Geetus2.0/Systole/flow/_probe/wp13_s3phi/results/asap7/Scratchpad/base/3_3_place_gp.odb] Error 2

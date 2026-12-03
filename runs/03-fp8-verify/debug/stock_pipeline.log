@@ -1,0 +1,12 @@
+===== 1/4: build stock FP16 sim (elaborate + Verilator) =====
+  build rc=0 ; sim=/home/sam/chipyard/sims/verilator/simulator-chipyard.harness-SystoleFP16StockConfig
+  header: #define DIM 4 typedef uint16_t elem_t; #define ELEM_T_EXP_BITS 5 typedef uint16_t elem_t_bits; 
+===== 2/4: rebuild test ELFs against FP16 header =====
+  build.sh rc=2
+===== 3/4: run mvin_mvout (pure DMA) on stock FP16 =====
+  [mvin_mvout] [401775000] %Error: LoadController.sv:266: Assertion failed in TOP.TestDriver.testHarness.chiptop0.system.tile_prci_domain.element_reset_domain_rockettile.gemmini.load_controller: Assertion failed: A single mvin instruction must load more than 0 bytes
+===== 4/4: run matmul_os on stock FP16 =====
+  [matmul_os] [2393697000] %Error: LoadController.sv:266: Assertion failed in TOP.TestDriver.testHarness.chiptop0.system.tile_prci_domain.element_reset_domain_rockettile.gemmini.load_controller: Assertion failed: A single mvin instruction must load more than 0 bytes
+===== VERDICT =====
+stock FP16 mvin_mvout: [401775000] %Error: LoadController.sv:266: Assertion failed in TOP.TestDriver.testHarness.chiptop0.system.tile_prci_domain.element_reset_domain_rockettile.gemmini.load_controller: Assertion failed: A single mvin instruction must load more than 0 bytes
+stock FP16 matmul_os : [2393697000] %Error: LoadController.sv:266: Assertion failed in TOP.TestDriver.testHarness.chiptop0.system.tile_prci_domain.element_reset_domain_rockettile.gemmini.load_controller: Assertion failed: A single mvin instruction must load more than 0 bytes

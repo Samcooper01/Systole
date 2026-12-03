@@ -1,0 +1,9 @@
+Running with RISCV=/home/sam/chipyard/.conda-env/riscv-tools
+mkdir -p /home/sam/chipyard/sims/verilator/output/chipyard.harness.TestHarness.SystoleFP8Config
+if [ "/home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal" != "none" ] && [ ! -f "/home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal" ]; then printf "\n\nBinary /home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal not found\n\n"; exit 1; fi
+(set -o pipefail &&  /home/sam/chipyard/sims/verilator/simulator-chipyard.harness-SystoleFP8Config +permissive +dramsim +dramsim_ini_dir=/home/sam/chipyard/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=10000000     +verbose +permissive-off /home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal </dev/null 2> >(spike-dasm > /home/sam/chipyard/sims/verilator/output/chipyard.harness.TestHarness.SystoleFP8Config/matmul_os-baremetal.out) | tee /home/sam/chipyard/sims/verilator/output/chipyard.harness.TestHarness.SystoleFP8Config/matmul_os-baremetal.log)
+[UART] UART0 is here (stdin/stdout).
+[10000000000] %Fatal: TestDriver.v:147: Assertion failed in TOP.TestDriver
+%Error: /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TestDriver.v:147: Verilog $stop
+Aborting...
+make: *** [/home/sam/chipyard/common.mk:372: /home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal.run] Error 255

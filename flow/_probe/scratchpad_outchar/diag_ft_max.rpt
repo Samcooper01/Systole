@@ -1,0 +1,56 @@
+Startpoint: io_acc_write_0_bits_acc (input port clocked by core_clock)
+Endpoint: io_dma_read_resp_bits_bytesRead[5] (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+ Delay   Time   Description
+-------------------------------------------------------
+   0.0    0.0   clock core_clock (rise edge)
+   0.0    0.0   clock network delay (propagated)
+  70.0   70.0 v input external delay
+  25.2   95.2 v io_acc_write_0_bits_acc (in)
+  27.5  122.7 v wire176684/Y (BUFx10_ASAP7_75t_SL)
+  41.3  164.0 v place614850/Y (BUFx3_ASAP7_75t_SL)
+  54.0  218.1 v _228030_/Y (OA21x2_ASAP7_75t_SL)
+  35.8  253.8 v place468860/Y (BUFx5_ASAP7_75t_SL)
+ 171.8  425.6 ^ acc_subsystem/_acc_mems_0_io_write_ready (AccumulatorSubsystem)
+  20.3  445.9 ^ place458248/Y (BUFx6f_ASAP7_75t_SL)
+  44.8  490.8 v _131072_/Y (INVx2_ASAP7_75t_SL)
+  26.6  517.4 v _131073_/Y (OR2x2_ASAP7_75t_SL)
+  54.7  572.1 v _131074_/Y (OR5x2_ASAP7_75t_SL)
+  40.8  612.9 v place454285/Y (BUFx2_ASAP7_75t_SL)
+  52.2  665.1 v _131162_/Y (OR3x4_ASAP7_75t_SL)
+  32.7  697.8 v place453220/Y (BUFx2_ASAP7_75t_SL)
+  55.1  752.9 v place453219/Y (BUFx2_ASAP7_75t_SL)
+  95.5  848.4 v place453218/Y (BUFx2_ASAP7_75t_SL)
+  57.3  905.7 v _131163_/Y (OA211x2_ASAP7_75t_SL)
+  28.9  934.6 ^ _131164_/Y (AOI21x1_ASAP7_75t_SL)
+  31.3  965.9 ^ place447573/Y (BUFx2_ASAP7_75t_SL)
+  52.6 1018.5 ^ place447572/Y (BUFx2_ASAP7_75t_SL)
+  43.7 1062.2 ^ place447571/Y (BUFx2_ASAP7_75t_SL)
+  45.0 1107.2 ^ place447570/Y (BUFx2_ASAP7_75t_SL)
+  46.9 1154.1 ^ place447569/Y (BUFx2_ASAP7_75t_SL)
+  48.0 1202.1 ^ place447568/Y (BUFx2_ASAP7_75t_SL)
+  41.7 1243.8 ^ place447567/Y (BUFx2_ASAP7_75t_SL)
+  39.9 1283.7 ^ place447566/Y (BUFx2_ASAP7_75t_SL)
+  50.1 1333.8 ^ place447565/Y (BUFx2_ASAP7_75t_SL)
+  58.3 1392.2 ^ place447564/Y (BUFx2_ASAP7_75t_SL)
+  57.2 1449.4 ^ place447563/Y (BUFx2_ASAP7_75t_SL)
+  22.8 1472.2 ^ place447562/Y (BUFx2_ASAP7_75t_SL)
+  18.8 1490.9 ^ place447561/Y (BUFx2_ASAP7_75t_SL)
+  16.7 1507.6 ^ wire14223/Y (BUFx16f_ASAP7_75t_SL)
+   3.1 1510.7 ^ io_dma_read_resp_bits_bytesRead[5] (out)
+       1510.7   data arrival time
+
+ 900.0  900.0   clock core_clock (rise edge)
+   0.0  900.0   clock network delay (propagated)
+   0.0  900.0   clock reconvergence pessimism
+   0.0  900.0   output external delay
+        900.0   data required time
+-------------------------------------------------------
+        900.0   data required time
+       -1510.7   data arrival time
+-------------------------------------------------------
+       -610.7   slack (VIOLATED)
+
+

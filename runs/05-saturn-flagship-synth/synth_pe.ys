@@ -1,0 +1,10 @@
+read_liberty -lib /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+read_verilog -DSYNTHESIS /home/sam/eda/build/SystoleFP8SaturnHier.v
+hierarchy -top PE_16384
+synth -top PE_16384 -flatten
+dfflibmap -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+abc -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+setundef -zero
+clean -purge
+tee -o PE_16384.rpt stat -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+write_verilog -noattr PE_16384.netlist.v

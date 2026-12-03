@@ -1,0 +1,57 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+08:40 PM ACCSUB 0025 SYNTH START
+08:46 PM synthesized; per-pin input budgets carried into 1_synth.sdc: 11449
+  1162783 1.75E+05        -        - cells
+   Chip area for top module '\AccumulatorSubsystem': 174919.320052
+08:46 PM ACCSUB 0025 SYNTH DONE
+BOUNDARY SIGNATURE OK: 1596 ports
+08:46 PM ACCSUB 0025 REST START: floorplan, placement
+HRSTA acc0025_placed SS (clock 900 ps): worst -453 ps, endpoints with negative slack 14166; hold worst 7 ps
+HRSTA_PATH -453 acc_mems_0/REG_1_3_11_bits[13]$_DFF_P_/QN -> acc_adders/m_107.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[12]$_DFFE_PP_/D
+HRSTA_PATH -452 acc_mems_0/REG_1_3_11_bits[13]$_DFF_P_/QN -> acc_adders/m_107.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_PATH -452 acc_mems_0/REG_1_3_11_bits[13]$_DFF_P_/QN -> acc_adders/m_107.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[21]$_DFFE_PP_/D
+HRSTA_ALL acc0025_placed SS hold worst 7 ps over 0 endpoints
+HRSTA_ALL acc0025_placed SS setup worst -1097 ps over 27792 endpoints (worst at vsm_1/io_resp_deq_ptr_27$_SDFF_PP0_/D)
+HRSTA acc0025_placed TT (clock 1000 ps): worst -13 ps, endpoints with negative slack 23; hold worst -4 ps
+HRSTA_PATH -13 acc_mems_0/REG_1_3_11_bits[13]$_DFF_P_/QN -> acc_adders/m_107.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[12]$_DFFE_PP_/D
+HRSTA_PATH -8 acc_mems_0/REG_1_3_11_bits[13]$_DFF_P_/QN -> acc_adders/m_107.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D
+HRSTA_PATH -8 acc_mems_0/REG_1_3_11_bits[13]$_DFF_P_/QN -> acc_adders/m_107.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_ALL acc0025_placed TT hold worst -4 ps over 701 endpoints
+HRSTA_ALL acc0025_placed TT setup worst -930 ps over 13687 endpoints (worst at vsm_1/io_resp_deq_ptr_27$_SDFF_PP0_/D)
+09:42 PM placed (typical worst -13 ps register to register); clock tree with repair
+HRSTA acc0025_cts SS (clock 900 ps): worst -506 ps, endpoints with negative slack 19168; hold worst -3 ps
+HRSTA_PATH -506 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_PATH -504 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D
+HRSTA_PATH -503 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_highAlignedSigC[2]$_DFFE_PP_/D
+HRSTA_ALL acc0025_cts SS hold worst -3 ps over 29 endpoints
+HRSTA_ALL acc0025_cts SS setup worst -650 ps over 30865 endpoints (worst at _vsm_io_resp_bits_tag_addr[1])
+HRSTA acc0025_cts TT (clock 1000 ps): worst -62 ps, endpoints with negative slack 247; hold worst -43 ps
+HRSTA_PATH -62 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D
+HRSTA_PATH -62 acc_mems_0/REG_1_3_6_bits[10]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[16]$_DFFE_PP_/D
+HRSTA_PATH -59 acc_mems_0/REG_1_3_6_bits[10]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[17]$_DFFE_PP_/D
+HRSTA_ALL acc0025_cts TT hold worst -43 ps over 9003 endpoints
+HRSTA_ALL acc0025_cts TT setup worst -313 ps over 5969 endpoints (worst at _vsm_io_resp_bits_tag_pixel_repeats[11])
+10:32 PM clock tree ok (typical worst -62 ps); global route
+11:24 AM detailed route (53 GB available)
+BOUNDARY SIGNATURE OK: 1596 ports
+04:23 PM detailed route (54 GB available)
+[INFO ANT-0001] Found 0 pin violations.
+07:55 PM STOP: finish failed
+BOUNDARY SIGNATURE OK: 1596 ports
+07:56 PM detailed route (53 GB available)
+[INFO ANT-0001] Found 0 pin violations.
+HRSTA acc0025_final SS (clock 900 ps): worst -456 ps, endpoints with negative slack 20113; hold worst -58 ps
+HRSTA_PATH -456 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D
+HRSTA_PATH -455 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_PATH -454 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_highAlignedSigC[2]$_DFFE_PP_/D
+HRSTA_ALL acc0025_final SS hold worst -58 ps over 481 endpoints
+HRSTA_ALL acc0025_final SS setup worst -490 ps over 37723 endpoints (worst at vsm_1/io_resp_deq_ptr_28$_SDFF_PP0_/D)
+HRSTA acc0025_final TT (clock 1000 ps): worst -3 ps, endpoints with negative slack 4; hold worst -62 ps
+HRSTA_PATH -3 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D
+HRSTA_PATH -2 acc_mems_0/REG_1_1_30_bits[3]$_DFF_P_/QN -> acc_adders/m_62.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[16]$_DFFE_PP_/D
+HRSTA_PATH -1 acc_mems_0/REG_1_3_6_bits[10]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[16]$_DFFE_PP_/D
+HRSTA_ALL acc0025_final TT hold worst -62 ps over 5316 endpoints
+HRSTA_ALL acc0025_final TT setup worst -434 ps over 10851 endpoints (worst at vsm_1/io_resp_deq_ptr_28$_SDFF_PP0_/D)
+08:38 PM abstract and per-corner timing models
+09:19 PM corner models written
+09:19 PM ACCSUB 0025 BUILD DONE

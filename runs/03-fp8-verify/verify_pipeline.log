@@ -1,0 +1,14 @@
+===== 1/4: re-elaborate SystoleFP8Config (16x16) -> DIM=16 params header =====
+  header DIM: #define DIM 16
+  header elem/acc: #define ELEM_T_EXP_BITS 4 #define ACC_T_EXP_BITS 5 
+===== 2/4: build the Gemmini test ELFs (against the FP8 params header) =====
+  matmul_os ELF: build/bareMetalC/matmul_os-baremetal
+===== 3/4: build the 16x16 Verilator simulator =====
+  sim: /home/sam/chipyard/sims/verilator/simulator-chipyard.harness-SystoleFP8Config
+===== 4/4: run matmul_os on the FP8 hardware (self-checks, exit 0 = PASS) =====
+  run exit code: 2
+(set -o pipefail &&  /home/sam/chipyard/sims/verilator/simulator-chipyard.harness-SystoleFP8Config +permissive +dramsim +dramsim_ini_dir=/home/sam/chipyard/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=10000000     +verbose +permissive-off /home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal </dev/null 2> >(spike-dasm > /home/sam/chipyard/sims/verilator/output/chipyard.harness.TestHarness.SystoleFP8Config/matmul_os-baremetal.out) | tee /home/sam/chipyard/sims/verilator/output/chipyard.harness.TestHarness.SystoleFP8Config/matmul_os-baremetal.log)
+[10000000000] %Fatal: TestDriver.v:147: Assertion failed in TOP.TestDriver
+%Error: /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TestDriver.v:147: Verilog $stop
+make: *** [/home/sam/chipyard/common.mk:372: /home/sam/chipyard/generators/gemmini/software/gemmini-rocc-tests/build/bareMetalC/matmul_os-baremetal.run] Error 255
+VERIFY RESULT: FAIL - inspect /home/sam/Geetus2.0/Systole/runs/03-fp8-verify/4_run.log

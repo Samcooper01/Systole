@@ -1,0 +1,6 @@
+=== sv2v the flagship collateral (69M) ===
+sv2v rc=0, size=23710342
+=== synth PE_16384 ===
+   Number of cells:               2395
+   Chip area for module '\PE_16384': 199.993860
+SYNTH_PE_DONE

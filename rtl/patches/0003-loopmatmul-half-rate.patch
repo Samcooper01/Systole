@@ -1,0 +1,316 @@
+--- a/soc/gemmini/loop/LoopMatmul.sv
++++ b/soc/gemmini/loop/LoopMatmul.sv
+@@ -171,6 +171,35 @@
+   input  [5:0]  io_ex_completed,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:901:14]
+   output        io_busy	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:901:14]
+ );
++  // ---- half rate (rtl/patches/half_rate): phase, enable, completion accumulators ----
++  reg        hr_phase;
++  wire       hr_en = hr_phase | reset;
++  reg  [5:0] hr_ld_acc;
++  reg  [5:0] hr_st_acc;
++  reg  [5:0] hr_ex_acc;
++  // completions seen by the unit on its update cycle: this cycle's count plus any held from the
++  // off-phase cycle. The sum cannot exceed the commands in flight (4-, 3- and 5-bit tallies), which
++  // the existing utilization assertions below check, so 6 bits never overflow.
++  wire [5:0] hr_ld_completed = hr_ld_acc + io_ld_completed;
++  wire [5:0] hr_st_completed = hr_st_acc + io_st_completed;
++  wire [5:0] hr_ex_completed = hr_ex_acc + io_ex_completed;
++  wire       _hr_cmd_q_io_enq_ready;
++  always @(posedge clock) begin
++    if (reset) begin
++      hr_phase <= 1'h0;
++      hr_ld_acc <= 6'h0;
++      hr_st_acc <= 6'h0;
++      hr_ex_acc <= 6'h0;
++    end
++    else begin
++      hr_phase <= ~hr_phase;
++      hr_ld_acc <= hr_phase ? 6'h0 : hr_ld_completed;
++      hr_st_acc <= hr_phase ? 6'h0 : hr_st_completed;
++      hr_ex_acc <= hr_phase ? 6'h0 : hr_ex_completed;
++    end
++  end
++  // ---- end half rate ----
++
+ 
+   wire         _arb_io_in_0_ready;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:960:19]
+   wire         _arb_io_in_1_ready;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:960:19]
+@@ -332,20 +361,20 @@
+   reg  [2:0]   st_utilization;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:970:31]
+   reg  [4:0]   ex_utilization;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:971:31]
+   `ifndef SYNTHESIS	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
+-    always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
+-      if (~reset & {2'h0, ld_utilization} < io_ld_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:969:31, :977:{9,25}]
++    always @(posedge clock) if (hr_en) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
++      if (~reset & {2'h0, ld_utilization} < hr_ld_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:969:31, :977:{9,25}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
+           $error("Assertion failed: ld utilization underflow\n    at LoopMatmul.scala:977 assert(ld_utilization >= io.ld_completed, \"ld utilization underflow\")\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
+         if (`STOP_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
+           $fatal;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:977:9]
+       end
+-      if (~reset & {3'h0, st_utilization} < io_st_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:970:31, :977:9, :978:{9,25}]
++      if (~reset & {3'h0, st_utilization} < hr_st_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:970:31, :977:9, :978:{9,25}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:978:9]
+           $error("Assertion failed: st utilization underflow\n    at LoopMatmul.scala:978 assert(st_utilization >= io.st_completed, \"st utilization underflow\")\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:978:9]
+         if (`STOP_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:978:9]
+           $fatal;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:978:9]
+       end
+-      if (~reset & {1'h0, ex_utilization} < io_ex_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:971:31, :975:36, :977:9, :979:{9,25}]
++      if (~reset & {1'h0, ex_utilization} < hr_ex_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:971:31, :975:36, :977:9, :979:{9,25}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:979:9]
+           $error("Assertion failed: ex utilization underflow\n    at LoopMatmul.scala:979 assert(ex_utilization >= io.ex_completed, \"ex utilization underflow\")\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:979:9]
+         if (`STOP_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:979:9]
+@@ -439,7 +468,7 @@
+   wire         _GEN_53 = reset | _GEN_51 & head_loop_id;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:863:{57,74,91,107}, :870:16, :914:25, :1040:71, :1286:{27,57}, :1293:23]
+   wire         _GEN_54 = _GEN_10 | _GEN_11 | _GEN_12 | _GEN_14 | _GEN_16;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:913:18, :1042:38]
+   wire         _GEN_55 = ~_GEN_9 | _GEN_21 | ~is_loop_run_cmd;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:913:18, :924:26, :982:49, :1040:{18,33,71}, :1042:38]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7]
++  always @(posedge clock) if (hr_en) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7]
+     if (_GEN_9 & _GEN_10 & ~loop_being_configured_id) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:913:18, :921:37, :1040:{18,33,71}, :1042:38, :1044:37]
+       loops_0_max_k <= _cmd_q_io_deq_bits_cmd_rs2[47:32];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:913:18, :1044:56, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+       loops_0_max_j <= _cmd_q_io_deq_bits_cmd_rs2[31:16];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:913:18, :1045:56, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+@@ -598,9 +627,9 @@
+       end
+       else	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:924:26, :1040:71, :1042:38]
+         is_resadd <= _cmd_q_io_deq_bits_cmd_rs2[2];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:924:26, :1105:38, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+-      ld_utilization <= ld_utilization + {3'h0, _ldab_arb_io_inA_ready & _ldA_io_cmd_valid | _ldab_arb_io_inB_ready & _ldB_io_cmd_valid | _arb_io_in_2_ready & _ldD_io_cmd_valid} - io_ld_completed[3:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:928:19, :929:19, :930:19, :943:24, :960:19, :969:31, :973:{36,56,75,95}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-      st_utilization <= st_utilization + {2'h0, _arb_io_in_0_ready & _stC_io_cmd_valid | _arb_io_in_4_ready & _stC_spad_io_cmd_valid} - io_st_completed[2:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:932:19, :933:24, :960:19, :970:31, :974:{36,56,81}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-      ex_utilization <= ex_utilization + {4'h0, _arb_io_in_1_ready & _ex_io_cmd_valid} - io_ex_completed[4:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:931:18, :960:19, :971:31, :975:{36,54}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
++      ld_utilization <= ld_utilization + {3'h0, _ldab_arb_io_inA_ready & _ldA_io_cmd_valid | _ldab_arb_io_inB_ready & _ldB_io_cmd_valid | _arb_io_in_2_ready & _ldD_io_cmd_valid} - hr_ld_completed[3:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:928:19, :929:19, :930:19, :943:24, :960:19, :969:31, :973:{36,56,75,95}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
++      st_utilization <= st_utilization + {2'h0, _arb_io_in_0_ready & _stC_io_cmd_valid | _arb_io_in_4_ready & _stC_spad_io_cmd_valid} - hr_st_completed[2:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:932:19, :933:24, :960:19, :970:31, :974:{36,56,81}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
++      ex_utilization <= ex_utilization + {4'h0, _arb_io_in_1_ready & _ex_io_cmd_valid} - hr_ex_completed[4:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:931:18, :960:19, :971:31, :975:{36,54}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       if (_GEN_55) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:924:26, :1036:33, :1040:71, :1042:38]
+       end
+       else	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1036:33, :1040:71, :1042:38]
+@@ -721,6 +750,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   LoopMatmulLdA ldA (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:928:19]
+     .clock                   (clock),
++    .ce (hr_en),	// half rate
+     .reset                   (reset),
+     .io_req_ready            (_ldA_io_req_ready),
+     .io_req_valid            (ldA_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1132:56]
+@@ -746,6 +776,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:928:19]
+   LoopMatmulLdB ldB (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:929:19]
+     .clock                   (clock),
++    .ce (hr_en),	// half rate
+     .reset                   (reset),
+     .io_req_ready            (_ldB_io_req_ready),
+     .io_req_valid            (ldB_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1152:56]
+@@ -771,6 +802,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:929:19]
+   LoopMatmulLdD ldD (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:930:19]
+     .clock                   (clock),
++    .ce (hr_en),	// half rate
+     .reset                   (reset),
+     .io_req_ready            (_ldD_io_req_ready),
+     .io_req_valid            (ldD_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1202:56]
+@@ -793,6 +825,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:930:19]
+   LoopMatmulExecute ex (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:931:18]
+     .clock                    (clock),
++    .ce (hr_en),	// half rate
+     .reset                    (reset),
+     .io_req_ready             (_ex_io_req_ready),
+     .io_req_valid             (ex_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1178:{53,87}, :1179:{36,70}]
+@@ -831,6 +864,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:931:18]
+   LoopMatmulStC stC (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:932:19]
+     .clock                   (clock),
++    .ce (hr_en),	// half rate
+     .reset                   (reset),
+     .io_req_ready            (_stC_io_req_ready),
+     .io_req_valid            (stC_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1240:20, :1254:18, :1258:22]
+@@ -861,6 +895,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:932:19]
+   LoopMatmulStCSpad stC_spad (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:933:24]
+     .clock                 (clock),
++    .ce (hr_en),	// half rate
+     .reset                 (reset),
+     .io_req_ready          (_stC_spad_io_req_ready),
+     .io_req_valid          (stC_spad_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:1242:{59,92}, :1243:35]
+@@ -887,11 +922,12 @@
+     .io_rob_overloaded     (st_utilization[2]),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:970:31, :1002:43]
+     .io_loop_id            (_stC_spad_io_loop_id)
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:933:24]
+-  Queue2_GemminiCmd cmd_q (	// @[src/main/scala/chisel3/util/Decoupled.scala:362:21]
++  Queue2_GemminiCmd_hr cmd_q (	// @[src/main/scala/chisel3/util/Decoupled.scala:362:21]
+     .clock                          (clock),
++    .ce (hr_en),	// half rate
+     .reset                          (reset),
+-    .io_enq_ready                   (io_in_ready),
+-    .io_enq_valid                   (io_in_valid),
++    .io_enq_ready                   (_hr_cmd_q_io_enq_ready),
++    .io_enq_valid                   (io_in_valid & hr_phase),
+     .io_enq_bits_cmd_inst_funct     (io_in_bits_cmd_inst_funct),
+     .io_enq_bits_cmd_inst_rs2       (io_in_bits_cmd_inst_rs2),
+     .io_enq_bits_cmd_inst_rs1       (io_in_bits_cmd_inst_rs1),
+@@ -999,6 +1035,7 @@
+   );	// @[src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   WeightedArbiter ldab_arb (	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:943:24]
+     .clock                  (clock),
++    .ce (hr_en),	// half rate
+     .reset                  (reset),
+     .io_inA_ready           (_ldab_arb_io_inA_ready),
+     .io_inA_valid           (_ldA_io_cmd_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:928:19]
+@@ -1053,7 +1090,7 @@
+     .io_out_bits_rs1         (_arb_io_out_bits_rs1),
+     .io_out_bits_rs2         (_arb_io_out_bits_rs2)
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:960:19]
+-  assign io_out_valid = loop_configured ? _arb_io_out_valid : _cmd_q_io_deq_valid & ~is_loop_config_cmd & _cmd_q_io_deq_bits_cmd_inst_funct != 7'h8;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :960:19, :982:49, :983:135, :992:{22,70,73,93,96}, src/main/scala/chisel3/util/Decoupled.scala:362:21]
++  assign io_out_valid = hr_phase & (loop_configured ? _arb_io_out_valid : _cmd_q_io_deq_valid & ~is_loop_config_cmd & _cmd_q_io_deq_bits_cmd_inst_funct != 7'h8);	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :960:19, :982:49, :983:135, :992:{22,70,73,93,96}, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_cmd_inst_funct = loop_configured ? _arb_io_out_bits_inst_funct : _cmd_q_io_deq_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :960:19, :987:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_cmd_inst_rs2 = loop_configured ? 5'h0 : _cmd_q_io_deq_bits_cmd_inst_rs2;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :987:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_cmd_inst_rs1 = loop_configured ? 5'h0 : _cmd_q_io_deq_bits_cmd_inst_rs1;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :987:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+@@ -1066,6 +1103,7 @@
+   assign io_out_bits_cmd_rs2 = loop_configured ? _arb_io_out_bits_rs2 : _cmd_q_io_deq_bits_cmd_rs2;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :960:19, :987:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_from_matmul_fsm = loop_configured | _cmd_q_io_deq_bits_from_matmul_fsm;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :990:37, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_from_conv_fsm = ~loop_configured & _cmd_q_io_deq_bits_from_conv_fsm;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :987:25, :991:35, src/main/scala/chisel3/util/Decoupled.scala:362:21]
++  assign io_in_ready = _hr_cmd_q_io_enq_ready & hr_phase;	// half rate
+   assign io_busy = _cmd_q_io_deq_valid | loop_configured;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:892:7, :919:58, :938:24, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+ endmodule
+ 
+--- a/soc/gemmini/loop/LoopMatmulExecute.sv
++++ b/soc/gemmini/loop/LoopMatmulExecute.sv
+@@ -63,6 +63,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopMatmulExecute(	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:352:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:352:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:352:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:356:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:356:14]
+@@ -130,7 +131,7 @@
+   wire        io_cmd_valid_0 = (|state) & ~io_rob_overloaded & (io_lda_completed | io_ld_ka > k | _ldb_ahead_T_2 & io_ld_i > i) & (io_ldb_completed | io_ld_kb > k | _ldb_ahead_T_2 & io_ld_j > j) & io_ldd_completed & ~req_skip;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:382:22, :384:16, :389:14, :390:14, :391:14, :458:{36,48,52,65,71,82}, :459:{36,48,52,71,82}, :461:{28,41}, :463:{25,34,37,56,68,71}]
+   wire        _io_cmd_bits_T = state == 2'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:382:22, :464:28]
+   `ifndef SYNTHESIS	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:494:9]
+-    always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:494:9]
++    always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:494:9]
+       if (~reset & (|state) & req_a_tranpose & req_b_tranpose) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:382:22, :384:16, :463:25, :494:{9,27,45}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:494:9]
+           $error("Assertion failed\n    at LoopMatmul.scala:494 assert(!(state =/= idle && req.a_tranpose && req.b_tranpose))\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:494:9]
+@@ -149,7 +150,7 @@
+   wire [16:0] _next_k_T_6 = {1'h0, k} + 17'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:389:14, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15]
+   wire [15:0] _next_k_T_8 = _next_k_T_6 > {1'h0, _next_k_max_T} ? 16'h0 : _next_k_T_6[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:405:51, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_1 = io_idle_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:451:25, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:352:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:352:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:352:7]
+       state <= 2'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:382:22]
+     else if (_GEN_1)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+--- a/soc/gemmini/loop/LoopMatmulLdA.sv
++++ b/soc/gemmini/loop/LoopMatmulLdA.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopMatmulLdA(	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:31:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:31:14]
+@@ -103,7 +104,7 @@
+   wire [16:0] _next_k_T_4 = {1'h0, k} + {1'h0, req_transpose | ~_max_blocks_T ? 16'h1 : req_max_k};	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:47:16, :50:14, :62:36, :103:23, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15]
+   wire [15:0] _next_k_T_6 = _next_k_T_4 > {1'h0, req_max_k - 16'h1} ? 16'h0 : _next_k_T_4[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:47:16, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_1 = ~state & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:45:22, :88:25, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
+       state <= 1'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:45:22]
+     else	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:28:7]
+--- a/soc/gemmini/loop/LoopMatmulLdB.sv
++++ b/soc/gemmini/loop/LoopMatmulLdB.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopMatmulLdB(	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:142:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:142:14]
+@@ -105,7 +106,7 @@
+   wire [16:0] _next_k_T_4 = {1'h0, k} + {1'h0, req_transpose & _max_blocks_T ? req_max_k : 16'h1};	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:161:16, :163:14, :176:{23,36}, :218:23, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15]
+   wire [15:0] _next_k_T_6 = _next_k_T_4 > {1'h0, req_max_k - 16'h1} ? 16'h0 : _next_k_T_4[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:161:16, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_2 = ~state & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:159:22, :203:25, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
+       state <= 1'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:159:22]
+     else	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:139:7]
+--- a/soc/gemmini/loop/LoopMatmulLdD.sv
++++ b/soc/gemmini/loop/LoopMatmulLdD.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopMatmulLdD(	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:256:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:256:14]
+@@ -91,7 +92,7 @@
+   wire [15:0] next_i = _next_i_T_3 > {1'h0, _next_i_max_T} ? 16'h0 : _next_i_T_3[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:288:48, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire [15:0] _next_j_T_6 = _next_j_T_4 > {1'h0, req_max_j - 16'h1} ? 16'h0 : _next_j_T_4[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:272:16, :286:22, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_1 = ~state & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:270:22, :302:25, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
+       state <= 1'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:270:22]
+     else	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:253:7]
+--- a/soc/gemmini/loop/LoopMatmulStC.sv
++++ b/soc/gemmini/loop/LoopMatmulStC.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopMatmulStC(	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:514:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:514:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:514:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:516:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:516:14]
+@@ -144,7 +145,7 @@
+   wire [15:0]     _next_i_T_18 = _next_i_T_16 > _GEN_11 ? 16'h0 : _next_i_T_16[15:0];	// @[generators/gemmini/src/main/scala/gemmini/Util.scala:41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire            _GEN_14 = io_idle_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:621:25, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+   wire            _GEN_15 = _GEN_7 | _GEN_9 | _GEN_12;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:573:23, :644:{23,32}, :646:{27,44}, :657:{27,51}, :659:47]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:514:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:514:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:514:7]
+       state <= 2'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:538:22]
+     else if (_GEN_14)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+--- a/soc/gemmini/loop/LoopMatmulStCSpad.sv
++++ b/soc/gemmini/loop/LoopMatmulStCSpad.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopMatmulStCSpad(	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:711:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:711:14]
+@@ -102,7 +103,7 @@
+   wire [15:0] next_i = _next_i_T_3 > {1'h0, _next_i_max_T} ? 16'h0 : _next_i_T_3[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:753:48, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire [15:0] _next_j_T_6 = _next_j_T_4 > {1'h0, req_max_j - 16'h1} ? 16'h0 : _next_j_T_4[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:735:16, :751:22, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_1 = ~state & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:733:22, :772:25, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
+       state <= 1'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:733:22]
+     else	// @[generators/gemmini/src/main/scala/gemmini/LoopMatmul.scala:707:7]
+--- a/soc/gemmini/loop/WeightedArbiter.sv
++++ b/soc/gemmini/loop/WeightedArbiter.sv
+@@ -19,6 +19,7 @@
+ `endif // not def ASSERT_VERBOSE_COND_
+ module WeightedArbiter(	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:7:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:7:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:7:7]
+   output        io_inA_ready,	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:8:14]
+   input         io_inA_valid,	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:8:14]
+@@ -47,7 +48,7 @@
+   wire _GEN_1 = io_inB_idle | ~_GEN;	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:31:16, :55:29, :56:14, :57:{36,79}, :60:14]
+   wire _GEN_2 = io_forceA | ~(_GEN_0 | ~_GEN_1);	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:34:19, :35:12, :36:25, :37:12, :38:30, :53:24, :54:14, :55:29, :56:14, :57:79]
+   `ifndef SYNTHESIS	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:72:9]
+-    always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:72:9]
++    always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:72:9]
+       if (~reset & io_forceA & io_forceB) begin	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:72:{9,22}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:72:9]
+           $error("Assertion failed\n    at WeightedArbiter.scala:72 assert(!(io.forceA && io.forceB))\n");	// @[generators/gemmini/src/main/scala/gemmini/WeightedArbiter.scala:72:9]

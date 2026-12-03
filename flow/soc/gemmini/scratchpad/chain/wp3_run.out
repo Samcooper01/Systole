@@ -1,0 +1,32 @@
+06:50:31 PM WP3 START: full clean, synthesis, floorplan, io placement
+07:17:19 PM synthesis + floorplan ok; repeater queue registers in the synthesized shell: 2695
+07:17:19 PM global placement with four fences
+FENCE mvin_rep box (330.0,745.0)-(470.0,860.0) um : 19073 insts
+FENCE wr_chan box (480.0,745.0)-(790.0,860.0) um : 74347 insts
+FENCE tl_chan box (795.0,745.0)-(928.0,860.0) um : 9900 insts
+FENCE reader_r box (822.0,885.0)-(928.0,1350.0) um : 97132 insts
+UNFENCE removed 4 groups, 4 regions, released 178890 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  848/ 854/ 859  x p5/p50/p95 =  481/ 495/ 584
+writer_req_writer_req_q FLOPS      n=  4221  y p5/p50/p95 =  746/ 840/ 858  x p5/p50/p95 =  502/ 630/ 768
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  767/ 825/ 846  x p5/p50/p95 =  514/ 667/ 785
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 =  830/ 846/ 859  x p5/p50/p95 =  350/ 399/ 448
+reader FLOPS                       n=  4577  y p5/p50/p95 =  892/1079/1180  x p5/p50/p95 =  825/ 849/ 920
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 = 1018/1117/1174  x p5/p50/p95 =  822/ 822/ 822
+xbar FLOPS                         n=    12  y p5/p50/p95 =  845/ 853/ 856  x p5/p50/p95 =  814/ 815/ 817
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  818/ 850/ 859  x p5/p50/p95 =  797/ 819/ 904
+07:55:30 PM write path, pixel repeater (channel) and reader (right strip, x p5 825) in place; detailed placement
+08:08:51 PM placed; slow-corner gate
+08:09:23 PM GATE DONE; congestion estimate
+RUDY wp3 supply 128.5 um/um2 (M2-M7), 517945 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp3  channel   bins  329  mean 0.19  p50 0.12  p90 0.42  p99 1.19  max 1.26  bins>0.7: 18
+RUDY wp3  left_side bins  204  mean 0.11  p50 0.00  p90 0.42  p99 0.57  max 0.63  bins>0.7: 0
+RUDY wp3  top_band  bins  376  mean 0.01  p50 0.00  p90 0.06  p99 0.08  max 0.09  bins>0.7: 0
+RUDY wp3  die       bins 2042  mean 0.10  p50 0.02  p90 0.32  p99 0.81  max 1.26  bins>0.7: 36
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM  1144  worst  -1547.3  reader.beatPacker/buffer[*]$_DFFE_PP_
+FAM   334  worst  -1994.0  spad_mems_0.mem.mem_ext/phys
+FAM   268  worst  -1533.1  spad_mems_3.mem.mem_ext/phys
+FAM   252  worst  -1474.9  read_issue_q.ram_ext.Memory[*][*]$_DFFE_PP_
+FAM     1  worst  -1375.2  read_issue_q.maybe_full$_SDFFE_PP0N_
+FAM     1  worst  -1425.9  read_issue_q.wrap$_SDFFE_PP0P_
+08:10:17 PM WP3 DONE

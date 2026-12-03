@@ -1,0 +1,16 @@
+12:16 AM WP15 ROUTE START: seed 1 placement; clock tree with timing repair and the SRAM clock split
+[INFO CTS-0102]  Path depth 8 - 9
+[INFO CTS-0036]  inserted 187 delay buffers
+[INFO CTS-0037] Total number of delay buffers: 187
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0032] Inserted 27248 hold buffers.
+Took 2161 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+HRSTA wp15r_cts SS (clock 900 ps): worst -712 ps, endpoints with negative slack 13146; hold worst -166 ps
+HRSTA_PATH -712 writer_req_q/wrap_1$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -702 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -646 mvin_rep_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n220
+HRSTA wp15r_cts TT (clock 1000 ps): worst -242 ps, endpoints with negative slack 59; hold worst -185 ps
+HRSTA_PATH -242 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -192 acc_subsystem/_acc_mems_0_io_read_resp_valid -> acc_subsystem/norm_unit_passthru_q_io_enq_valid
+HRSTA_PATH -186 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n219
+01:10 AM STOP: typical worst -242 ps at 1000 ps after the clock tree; routing will not close that

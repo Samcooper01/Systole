@@ -1,0 +1,21 @@
+[2026-09-19 10:12:17] === INT PE MACRO (aligned pins, ring-less, M5) START ===
+[2026-09-19 10:12:17] >> make synth
+[2026-09-19 10:12:36]    synth -> 0
+[2026-09-19 10:12:36] >> make floorplan
+[2026-09-19 10:13:03]    floorplan -> 0
+[2026-09-19 10:13:03] >> make place
+[2026-09-19 10:15:33]    place -> 0
+[2026-09-19 10:15:33]    GATE PPL-0070 (misplaced pins) = 0
+?
+[2026-09-19 10:15:33] >> make cts
+[2026-09-19 10:16:18]    cts -> 0
+[2026-09-19 10:16:18] >> make route
+[2026-09-19 10:22:44]    route -> 0
+[2026-09-19 10:22:44] === ROUTE OK ===
+[2026-09-19 10:22:44]    FMAX(SS): 
+[2026-09-19 10:22:44] >> make finish
+[2026-09-19 10:23:02]    finish -> 0
+[2026-09-19 10:23:02] >> make generate_abstract
+[2026-09-19 10:23:11]    generate_abstract -> 0
+[2026-09-19 10:23:12]    detailed_abstract -> 0
+[2026-09-19 10:23:12] === INT PE MACRO DONE. abstract: yes ===

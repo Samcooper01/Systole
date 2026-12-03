@@ -1,0 +1,12 @@
+# Systole: sampling. Shape the distribution, then draw one token.
+# render:  d2 sampling.d2 sampling.svg
+direction: right
+
+logits: "logits" {shape: text}
+temp: "temperature\n(sharpen or flatten)"
+cut: "top-k / top-p\n(keep the best candidates,\ndrop the tail)"
+renorm: "renormalize"
+draw: "weighted random draw"
+tok: "one token" {shape: text}
+
+logits -> temp -> cut -> renorm -> draw -> tok

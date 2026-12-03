@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../Flow/OpenROAD-flow-scripts"
+		},
+		{
+			"path": "../../eda"
+		}
+	],
+	"settings": {}
+}

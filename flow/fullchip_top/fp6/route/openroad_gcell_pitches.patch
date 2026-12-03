@@ -1,0 +1,249 @@
+diff --git a/src/drt/src/dr/FlexDR.cpp b/src/drt/src/dr/FlexDR.cpp
+index cac58f3d9a..505eac97a1 100644
+--- a/src/drt/src/dr/FlexDR.cpp
++++ b/src/drt/src/dr/FlexDR.cpp
+@@ -4,6 +4,8 @@
+ #include "dr/FlexDR.h"
+ 
+ #include <sys/stat.h>
++#include <malloc.h>
++#include <unistd.h>
+ 
+ #include <algorithm>
+ #include <atomic>
+@@ -11,6 +13,7 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
+ #include <fstream>
+ #include <iomanip>
+ #include <ios>
+@@ -280,6 +283,7 @@ int FlexDRWorker::main(frDesign* design)
+   }
+   high_resolution_clock::time_point t2 = high_resolution_clock::now();
+   const int num_markers = getNumMarkers();
++  setGCWorker(nullptr);
+   cleanup();
+   high_resolution_clock::time_point t3 = high_resolution_clock::now();
+ 
+@@ -706,18 +710,72 @@ void FlexDR::reportIterationViolations() const
+   }
+ }
+ 
++// Systole chip top (2026-11-18): memory controls for one very large die on a 62 GB machine.
++//   DR_BATCH_WORKERS  (16..16384, default BATCHSIZE): workers per batch. Finished workers keep their results until
++//                     the batch ends, so a smaller batch holds less at once.
++//   DR_MEM_LIMIT_GB   (0 = off): before each batch, threads = (limit - resident) / DR_GB_PER_THREAD, at least 4,
++//                     at most MAX_THREADS. Once a minute, free heap pages go back to the system (malloc_trim).
++//   DR_GB_PER_THREAD  (default 0.35).
++// With a limit set, three more things happen inside a batch: a worker does not start while resident memory is above
++// the limit and more than 4 workers are active; free heap pages go back to the system once a minute; and a finished
++// worker drops its design rule engine at once (the distributed path already does; the local path kept it until the
++// batch ended, which was most of what a batch held).
++namespace {
++double residentGb()
++{
++  long pages = 0, resident = 0;
++  if (FILE* f = std::fopen("/proc/self/statm", "r")) {
++    if (std::fscanf(f, "%ld %ld", &pages, &resident) != 2) {
++      resident = 0;
++    }
++    std::fclose(f);
++  }
++  return resident * (double) sysconf(_SC_PAGESIZE) / (1024.0 * 1024.0 * 1024.0);
++}
++double envNumber(const char* name, double lo, double hi, double dflt)
++{
++  if (const char* text = std::getenv(name)) {
++    const double value = std::atof(text);
++    if (value >= lo && value <= hi) {
++      return value;
++    }
++  }
++  return dflt;
++}
++std::atomic<int> active_workers{0};
++std::atomic<long> last_inner_trim_s{0};
++long steadySeconds()
++{
++  return std::chrono::duration_cast<std::chrono::seconds>(
++             std::chrono::steady_clock::now().time_since_epoch())
++      .count();
++}
++}  // namespace
++
+ void FlexDR::processWorkersBatch(
+     std::vector<std::unique_ptr<FlexDRWorker>>& workers_batch,
+     IterationProgress& iter_prog)
+ {
+   const int num_markers = getDesign()->getTopBlock()->getNumMarkers();
++  const double mem_limit_gb = envNumber("DR_MEM_LIMIT_GB", 1, 4096, 0);
+   ThreadException exception;
+ #pragma omp parallel for schedule(dynamic)
+   for (int i = 0; i < (int) workers_batch.size(); i++) {  // NOLINT
+     try {
++      if (mem_limit_gb > 0) {
++        while (active_workers.load() > 4 && residentGb() > mem_limit_gb) {
++          sleep(2);
++        }
++      }
++      active_workers++;
+       workers_batch[i]->main(getDesign());
++      active_workers--;
+ #pragma omp critical
+       {
++        if (mem_limit_gb > 0 && steadySeconds() - last_inner_trim_s >= 60) {
++          malloc_trim(0);
++          last_inner_trim_s = steadySeconds();
++        }
+         if (router_cfg_->VERBOSE > 0) {
+           printIterationProgress(logger_, iter_prog, num_markers);
+         }
+@@ -1440,6 +1498,16 @@ void FlexDR::optimizationFlow(const SearchRepairArgs& args,
+       = (((int) xgp.getCount() - 1 - offset) / size + 1)
+         * (((int) ygp.getCount() - 1 - offset) / size + 1);
+ 
++  const int batch_workers
++      = (int) envNumber("DR_BATCH_WORKERS", 16, 16384, router_cfg_->BATCHSIZE);
++  const double mem_limit_gb = envNumber("DR_MEM_LIMIT_GB", 1, 4096, 0);
++  const double gb_per_thread = envNumber("DR_GB_PER_THREAD", 0.01, 64, 0.35);
++  logger_->info(DRT,
++                9182,
++                "Batch of {} workers; memory limit {} GB ({} GB per thread).",
++                batch_workers,
++                mem_limit_gb,
++                gb_per_thread);
+   std::vector<std::unique_ptr<FlexDRWorker>> uworkers;
+   int batchStepX, batchStepY;
+ 
+@@ -1456,7 +1524,7 @@ void FlexDR::optimizationFlow(const SearchRepairArgs& args,
+       const bool create_new_batch
+           = workers[batch_idx].empty()
+             || (!dist_on_
+-                && workers[batch_idx].back().size() >= router_cfg_->BATCHSIZE);
++                && (int) workers[batch_idx].back().size() >= batch_workers);
+       if (create_new_batch) {
+         workers[batch_idx].push_back(
+             std::vector<std::unique_ptr<FlexDRWorker>>());
+@@ -1473,6 +1541,8 @@ void FlexDR::optimizationFlow(const SearchRepairArgs& args,
+   int version = 0;
+   increaseClipsize_ = false;
+   numWorkUnits_ = 0;
++  int mem_threads = router_cfg_->MAX_THREADS;
++  auto last_trim = std::chrono::steady_clock::now();
+   // parallel execution
+   for (auto& workerBatch : workers) {
+     ProfileTask profile("DR:checkerboard");
+@@ -1482,6 +1552,19 @@ void FlexDR::optimizationFlow(const SearchRepairArgs& args,
+                                        + std::to_string(workersInBatch.size())
+                                        + ">";
+         ProfileTask profile(batch_name.c_str());
++        if (mem_limit_gb > 0) {
++          int threads = (int) ((mem_limit_gb - residentGb()) / gb_per_thread);
++          threads = std::max(4, std::min(threads, router_cfg_->MAX_THREADS));
++          if (threads != mem_threads) {
++            logger_->info(DRT,
++                          9183,
++                          "Resident {:.1f} GB: next batches run {} threads.",
++                          residentGb(),
++                          threads);
++            mem_threads = threads;
++          }
++          omp_set_num_threads(threads);
++        }
+         if (dist_on_) {
+           processWorkersBatchDistributed(workersInBatch, version, iter_prog);
+         } else {
+@@ -1489,8 +1572,29 @@ void FlexDR::optimizationFlow(const SearchRepairArgs& args,
+         }
+       }
+       endWorkersBatch(workersInBatch);
++      if (mem_limit_gb > 0) {
++        const auto now = std::chrono::steady_clock::now();
++        if (now - last_trim >= std::chrono::seconds(60)) {
++          const double before = residentGb();
++          malloc_trim(0);
++          const double after = residentGb();
++          const double trim_s = std::chrono::duration<double>(
++                                    std::chrono::steady_clock::now() - now)
++                                    .count();
++          logger_->info(DRT,
++                        9184,
++                        "Batch end: resident {:.1f} GB, {:.1f} GB after "
++                        "trim ({:.1f} s), {} threads.",
++                        before,
++                        after,
++                        trim_s,
++                        mem_threads);
++          last_trim = std::chrono::steady_clock::now();
++        }
++      }
+     }
+   }
++  omp_set_num_threads(router_cfg_->MAX_THREADS);
+ 
+   if (!iter_) {
+     removeGCell2BoundaryPin();
+diff --git a/src/drt/src/ta/FlexTA.cpp b/src/drt/src/ta/FlexTA.cpp
+index 34393d1d2e..22f66c3728 100644
+--- a/src/drt/src/ta/FlexTA.cpp
++++ b/src/drt/src/ta/FlexTA.cpp
+@@ -3,6 +3,8 @@
+ 
+ #include "ta/FlexTA.h"
+ 
++#include <cstdlib>
++
+ #include <algorithm>
+ #include <chrono>
+ #include <iostream>
+@@ -322,12 +324,24 @@ int FlexTA::main()
+   if (router_cfg_->VERBOSE > 0) {
+     logger_->info(DRT, 181, "Start track assignment.");
+   }
+-  initTA(50);
++  // Systole (2026-11-18): panel width in routing cells, default 50. A worker stores one cost entry per track that
++  // a fixed shape covers, so every standard cell power rail crossing a vertical panel costs (panel width / track
++  // pitch) entries. On a 5 mm die with 14,000 rails and 1.52 um routing cells that is 23 million entries per worker,
++  // 8 workers at once: more than 26 GB. TA_PANEL_GCELLS (1 to 50) narrows the panel; total work is unchanged.
++  int panel_gcells = 50;
++  if (const char* env_panel = std::getenv("TA_PANEL_GCELLS")) {
++    const int value = std::atoi(env_panel);
++    if (value >= 1 && value <= 50) {
++      panel_gcells = value;
++    }
++  }
++  logger_->info(DRT, 9181, "Track assignment panel width: {} routing cells.", panel_gcells);
++  initTA(panel_gcells);
+   if (graphics_) {
+     graphics_->endIter(0);
+   }
+ 
+-  searchRepair(1, 50, 0);
++  searchRepair(1, panel_gcells, 0);
+   if (graphics_) {
+     graphics_->endIter(1);
+   }
+diff --git a/src/odb/src/db/dbBlock.cpp b/src/odb/src/db/dbBlock.cpp
+index 5074840ede..16e759dda1 100644
+--- a/src/odb/src/db/dbBlock.cpp
++++ b/src/odb/src/db/dbBlock.cpp
+@@ -2549,7 +2549,16 @@ int dbBlock::getGCellTileSize()
+   // Use the pitch of the fourth routing layer as the top option to compute the
+   // gcell tile size.
+   const int upper_layer_for_gcell_size = 4;
+-  const int pitches_in_tile = 15;
++  // Systole, 2026-11-17: the number of track pitches per global routing cell can be raised through the environment
++  // variable GCELL_PITCHES_IN_TILE (15 to 120). The global router's arrays grow with the cell count times the layer
++  // count: on a 5128 x 3888 um die with 9 layers the stock 15 pitches need about 40 GB before the first net is routed.
++  int pitches_in_tile = 15;
++  if (const char* env_pitches = std::getenv("GCELL_PITCHES_IN_TILE")) {
++    const int value = std::atoi(env_pitches);
++    if (value >= 15 && value <= 120) {
++      pitches_in_tile = value;
++    }
++  }
+ 
+   if (block->max_routing_layer_ < upper_layer_for_gcell_size) {
+     return getAverageTrackSpacing(block->max_routing_layer_) * pitches_in_tile;

@@ -1,0 +1,20 @@
+[2026-08-16 22:54:40] === AccumulatorScale overnight macro build START (util=20) ===
+[2026-08-16 22:54:40] >> make synth (timeout 3600s)
+[2026-08-16 23:12:47]    make synth -> exit 0
+[2026-08-16 23:12:47] >> make floorplan (timeout 1800s)
+[2026-08-16 23:13:19]    make floorplan -> exit 0
+[2026-08-16 23:13:19] >> make place (timeout 5400s)
+[2026-08-16 23:20:01]    make place -> exit 0
+[2026-08-16 23:20:01] >> make cts (timeout 5400s)
+[2026-08-16 23:21:25]    make cts -> exit 0
+[2026-08-16 23:21:25] >> make route (timeout 21600s)
+[2026-08-16 23:54:21]    make route -> exit 0
+[2026-08-16 23:54:21] ROUTE SUCCESS (5_route.odb present) on attempt 1
+[2026-08-16 23:54:21] >> make finish (timeout 5400s)
+[2026-08-16 23:59:52]    make finish -> exit 2
+[2026-08-16 23:59:52] >> make generate_abstract (timeout 3600s)
+[2026-08-17 00:04:32]    make generate_abstract -> exit 0
+[2026-08-17 00:04:32] === DONE. finish + abstract attempted. Outputs in results/asap7/AccumulatorScale/base ===
+  out: 6_1_fill.odb
+  out: 6_final.odb
+[2026-08-17 00:04:32] === AccumulatorScale overnight build FINISHED ===

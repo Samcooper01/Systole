@@ -1,0 +1,25 @@
+MACRO mem_1_ext system.bank.ram.mem.mem_1_ext R90 400.000 360.000 1063.600 393.250
+MACRO CLINT system.clint_domain.clint R0 1480.032 40.032 1500.838 60.838
+MACRO cc_banks_0_ext system.coh_wrapper.l2.inclusive_cache_bank_sched.bankedStore.cc_banks_0.cc_banks_0_ext R90 40.000 40.000 1367.200 73.250
+MACRO cc_banks_0_ext system.coh_wrapper.l2.inclusive_cache_bank_sched.bankedStore.cc_banks_1.cc_banks_0_ext R90 40.000 120.000 1367.200 153.250
+MACRO cc_banks_0_ext system.coh_wrapper.l2.inclusive_cache_bank_sched.bankedStore.cc_banks_2.cc_banks_0_ext R90 40.000 200.000 1367.200 233.250
+MACRO cc_banks_0_ext system.coh_wrapper.l2.inclusive_cache_bank_sched.bankedStore.cc_banks_3.cc_banks_0_ext R90 40.000 280.000 1367.200 313.250
+MACRO cc_dir_ext system.coh_wrapper.l2.inclusive_cache_bank_sched.directory.cc_dir.cc_dir_ext R90 40.000 360.000 371.800 377.670
+MACRO TLPLIC system.plic_domain.plic R0 1520.016 40.032 1533.103 53.119
+MACRO DecoupledSerialPhy system.serial_tl_domain.phy R0 40.032 480.000 122.234 562.202
+MACRO Rocket system.tile_prci_domain.element_reset_domain_rockettile.core R0 376.032 3080.016 480.971 3184.955
+MACRO DCache system.tile_prci_domain.element_reset_domain_rockettile.dcache R0 552.000 2904.000 801.089 3153.089
+MACRO FPU system.tile_prci_domain.element_reset_domain_rockettile.fpuOpt R0 376.032 2904.000 507.499 3035.467
+MACRO Frontend system.tile_prci_domain.element_reset_domain_rockettile.frontend R0 848.016 2904.000 1047.595 3103.579
+MACRO MeshInt128 system.tile_prci_domain.element_reset_domain_rockettile.gemmini.ex_controller.mesh.mesh.hw R0 1600.032 200.016 5088.032 3688.016
+MACRO AlwaysOutTransposer system.tile_prci_domain.element_reset_domain_rockettile.gemmini.ex_controller.mesh.transposer R0 1160.016 1736.016 1578.446 2154.446
+MACRO LoopConv system.tile_prci_domain.element_reset_domain_rockettile.gemmini.mod R0 1248.000 2904.000 1451.584 3107.584
+MACRO LoopMatmul system.tile_prci_domain.element_reset_domain_rockettile.gemmini.mod_1 R0 1096.032 3048.000 1181.831 3133.799
+MACRO ReservationStation system.tile_prci_domain.element_reset_domain_rockettile.gemmini.reservation_station R0 1096.032 2904.000 1199.832 3007.800
+MACRO Scratchpad system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw MY 40.008 1032.000 1120.008 2856.000
+MACRO DTLB_2 system.tile_prci_domain.element_reset_domain_rockettile.gemmini.tlb.tlbs_0.tlb R0 728.016 3200.016 759.776 3231.776
+MACRO PTW system.tile_prci_domain.element_reset_domain_rockettile.ptw R0 552.000 3200.016 692.000 3340.016
+MACRO VectorMemUnit system.tile_prci_domain.element_reset_domain_rockettile.vector_unit.vmu R0 40.032 3240.000 133.087 3333.055
+MACRO VectorBackend system.tile_prci_domain.element_reset_domain_rockettile.vector_unit.vu R0 40.032 2904.000 333.379 3197.347
+MACRO TLDebugModuleInner system.tlDM.dmInner.dmInner R0 1400.016 40.032 1446.996 87.012
+DIE 5128.0 3888.0 STD 1467848 STDAREA 163948 MACROS 24 ROWS 43097 NETS 1055449 BTERMS 363

@@ -1,0 +1,53 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+01:46 AM WP24 START: shell from the 0025 partition on the real macro (accsub_real_0025)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+01:46 AM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+02:09 AM placement, seed 2
+HRSTA wp24_placed SS (clock 900 ps): worst -130 ps, endpoints with negative slack 1507; hold worst -14 ps
+HRSTA_PATH -130 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -105 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/ce_in
+HRSTA_PATH -94 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_ALL wp24_placed SS hold worst -14 ps over 1470 endpoints
+HRSTA_ALL wp24_placed SS setup worst -130 ps over 1507 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+HRSTA wp24_placed TT (clock 1000 ps): worst 189 ps, endpoints with negative slack 0; hold worst -30 ps
+HRSTA_PATH 189 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 206 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/ce_in
+HRSTA_PATH 212 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_ALL wp24_placed TT hold worst -30 ps over 1877 endpoints
+HRSTA_ALL wp24_placed TT setup worst 189 ps over 0 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+03:04 AM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1655 sram_gap23 1645 left_strip 1660 sram_gap01 1647 sram_bottom 1658 sram_gap12 1645 acc 1678
+[INFO RSZ-0032] Inserted 4353 hold buffers.
+HRSTA wp24_cts SS (clock 900 ps): worst -175 ps, endpoints with negative slack 819; hold worst -73 ps
+HRSTA_PATH -175 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -113 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH -107 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp24_cts SS hold worst -73 ps over 2941 endpoints
+HRSTA_ALL wp24_cts SS setup worst -175 ps over 819 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp24_cts TT (clock 1000 ps): worst 172 ps, endpoints with negative slack 0; hold worst -87 ps
+HRSTA_PATH 172 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 188 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH 206 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp24_cts TT hold worst -87 ps over 4098 endpoints
+HRSTA_ALL wp24_cts TT setup worst 172 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+03:36 AM typical-corner hold repair
+HOLD_TT before: hold worst -87 ps over 4098 endpoints; setup worst 172 ps
+[INFO RSZ-0046] Found 4098 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 24234 hold buffers.
+HOLD_TT after: hold worst 0 ps over 4 endpoints; setup worst 172 ps
+03:40 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp24_final SS (clock 900 ps): worst -175 ps, endpoints with negative slack 822; hold worst 13 ps
+HRSTA_PATH -175 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -113 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH -107 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp24_final SS hold worst 13 ps over 0 endpoints
+HRSTA_ALL wp24_final SS setup worst -175 ps over 822 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp24_final TT (clock 1000 ps): worst 172 ps, endpoints with negative slack 0; hold worst -0 ps
+HRSTA_PATH 172 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 188 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH 206 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp24_final TT hold worst -0 ps over 4 endpoints
+HRSTA_ALL wp24_final TT setup worst 172 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+03:45 AM WP24 CLOCK-TREE STAGE DONE

@@ -1,0 +1,9 @@
+array,dataflow,weighted_total_cycles_per_layer,overall_utilization_pct
+16,ws,1921212757,97.8
+16,os,1906048939,98.6
+32,ws,491282773,95.6
+32,os,483696555,97.1
+64,ws,128310485,91.5
+64,os,124516299,94.3
+128,ws,34822517,84.3
+128,os,32925155,89.2

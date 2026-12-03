@@ -1,0 +1,12 @@
+OpenSTA 2.3.1 4f13a213e1 Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+===== REG-TO-REG (the real array compute loop) =====
+No paths found.
+===== INPUT-TO-REG (operand -> accumulator) =====
+No paths found.
+===== REG-TO-OUTPUT (drain path) =====
+No paths found.

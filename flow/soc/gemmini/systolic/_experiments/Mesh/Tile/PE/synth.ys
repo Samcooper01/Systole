@@ -1,0 +1,55 @@
+# ============================================================================
+# flow/PE/synth.ys  -  Stage 1: synthesize one PE (PE_16384) to ASAP7 cells
+# Run from THIS directory (flow/PE), after activating the 'eda' env:
+#     yosys synth.ys
+# Produces:  PE_16384.netlist.v  (for OpenROAD)  and  PE_16384.rpt  (area)
+# ============================================================================
+
+# 1. Standard-cell library, read as a black-box cell library (-lib). This hands
+#    Yosys/ABC the function, timing, and area of every ASAP7 RVT (Regular Vt)
+#    cell so it can choose good mappings. This is the ONLY place ASAP7 enters
+#    synthesis - everything else is our RTL.
+read_liberty -lib /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+
+# 2. The RTL: the PE and its full dependency closure (13 files, in ../../rtl).
+#    -sv parses as SystemVerilog; -DSYNTHESIS drops simulation-only code
+#    (register-randomize blocks etc.) that firtool guards behind `SYNTHESIS`.
+read_verilog -sv -DSYNTHESIS \
+  ../../rtl/gen-collateral/MacUnit.sv \
+  ../../rtl/gen-collateral/MulAddRecFNToRaw_postMul_e5_s11.sv \
+  ../../rtl/gen-collateral/MulAddRecFNToRaw_preMul_e5_s11.sv \
+  ../../rtl/gen-collateral/MulAddRecFN_e5_s11.sv \
+  ../../rtl/gen-collateral/MulFullRawFN_128.sv \
+  ../../rtl/gen-collateral/MulRawFN_128.sv \
+  ../../rtl/gen-collateral/MulRecFN_128.sv \
+  ../../rtl/gen-collateral/PE_16384.sv \
+  ../../rtl/gen-collateral/RecFNToRecFN_256.sv \
+  ../../rtl/gen-collateral/RecFNToRecFN_768.sv \
+  ../../rtl/gen-collateral/RoundAnyRawFNToRecFN_ie4_is4_oe5_os11.sv \
+  ../../rtl/gen-collateral/RoundAnyRawFNToRecFN_ie5_is13_oe5_os11.sv \
+  ../../rtl/gen-collateral/RoundRawFNToRecFN_e5_s11.sv
+
+# 3. Pick the top module and check the hierarchy is complete (no missing
+#    modules / unintended black boxes).
+hierarchy -top PE_16384 -check
+
+# 4. Generic synthesis: elaborate -> coarse optimization -> map to generic
+#    gates. -flatten dissolves the 13 module boundaries so optimization and the
+#    later technology mapping can cross them.
+synth -top PE_16384 -flatten
+
+# 5. Map inferred flip-flops onto real ASAP7 sequential cells (DFF variants).
+dfflibmap -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+
+# 6. Map the remaining combinational logic onto ASAP7 cells. ABC uses the .lib
+#    to pick an area/timing-good cover of the logic.
+abc -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+
+# 7. Tie any undriven nets to 0, then delete unused cells/wires.
+setundef -zero
+clean -purge
+
+# 8. Report the mapped cell count + area, and write the gate-level netlist that
+#    OpenROAD will place and route in the next stage.
+tee -o PE_16384.rpt stat -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+write_verilog -noattr PE_16384.netlist.v

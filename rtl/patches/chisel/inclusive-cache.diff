@@ -1,0 +1,109 @@
+diff --git a/design/craft/inclusivecache/src/Configs.scala b/design/craft/inclusivecache/src/Configs.scala
+index e01fcdd..e0ab451 100644
+--- a/design/craft/inclusivecache/src/Configs.scala
++++ b/design/craft/inclusivecache/src/Configs.scala
+@@ -42,7 +42,8 @@ case class InclusiveCacheParams(
+   bufInnerInterior: InclusiveCachePortParameters = InclusiveCachePortParameters.fullC,
+   bufInnerExterior: InclusiveCachePortParameters = InclusiveCachePortParameters.flowAD,
+   bufOuterInterior: InclusiveCachePortParameters = InclusiveCachePortParameters.full,
+-  bufOuterExterior: InclusiveCachePortParameters = InclusiveCachePortParameters.none)
++  bufOuterExterior: InclusiveCachePortParameters = InclusiveCachePortParameters.none,
++  dirRMW: Boolean = false) // Systole patch 0030: whole-row directory writes (read-modify-write)
+ 
+ case object InclusiveCacheKey extends Field[InclusiveCacheParams]
+ 
+@@ -82,7 +83,8 @@ class WithInclusiveCache(
+       bufInnerInterior,
+       bufInnerExterior,
+       bufOuterInterior,
+-      bufOuterExterior) = p(InclusiveCacheKey)
++      bufOuterExterior,
++      dirRMW) = p(InclusiveCacheKey)
+ 
+     val l2Ctrl = ctrlAddr.map { addr =>
+       InclusiveCacheControlParameters(
+@@ -102,6 +104,7 @@ class WithInclusiveCache(
+         writeBytes = writeBytes,
+         portFactor = portFactor,
+         memCycles = memCycles,
++        dirRMW = dirRMW,
+         innerBuf = bufInnerInterior,
+         outerBuf = bufOuterInterior),
+       l2Ctrl))
+diff --git a/design/craft/inclusivecache/src/Directory.scala b/design/craft/inclusivecache/src/Directory.scala
+index b82011a..7d14d8f 100644
+--- a/design/craft/inclusivecache/src/Directory.scala
++++ b/design/craft/inclusivecache/src/Directory.scala
+@@ -92,14 +92,6 @@ class Directory(params: InclusiveCacheParameters) extends Module
+ 
+   require (codeBits <= 256)
+ 
+-  write.ready := !io.read.valid
+-  when (!ren && wen) {
+-    cc_dir.write(
+-      Mux(wipeDone, write.bits.set, wipeSet),
+-      VecInit.fill(params.cache.ways) { Mux(wipeDone, write.bits.data.asUInt, 0.U) },
+-      UIntToOH(write.bits.way, params.cache.ways).asBools.map(_ || !wipeDone))
+-  }
+-
+   val ren1 = RegInit(false.B)
+   val ren2 = if (params.micro.dirReg) RegInit(false.B) else ren1
+   ren2 := ren1
+@@ -107,7 +99,42 @@ class Directory(params: InclusiveCacheParameters) extends Module
+ 
+   val bypass_valid = params.dirReg(write.valid)
+   val bypass = params.dirReg(write.bits, ren1 && write.valid)
+-  val regout = params.dirReg(cc_dir.read(io.read.bits.set, ren), ren1)
++  val regout = if (!params.micro.dirRMW) {
++    write.ready := !io.read.valid
++    when (!ren && wen) {
++      cc_dir.write(
++        Mux(wipeDone, write.bits.set, wipeSet),
++        VecInit.fill(params.cache.ways) { Mux(wipeDone, write.bits.data.asUInt, 0.U) },
++        UIntToOH(write.bits.way, params.cache.ways).asBools.map(_ || !wipeDone))
++    }
++    params.dirReg(cc_dir.read(io.read.bits.set, ren), ren1)
++  } else {
++    // Systole patch 0030 (dirRMW): the memory is only ever written as a whole row, so it has no write mask.
++    // A pending write (held in the one-entry queue until it commits) first reads its own set in a cycle with no
++    // tag read, keeps that row in rmwRow, then writes the row with its one way replaced in a later cycle with no
++    // tag read. Tag reads keep priority (io.read is valid-only and cannot wait). Only this queue writes the memory
++    // after the reset wipe, so the held row cannot go stale. The write leaves the queue only when it commits, so
++    // the bypass logic below still covers a tag read of a pending write exactly as before.
++    val wipe    = !wipeDone && !wipeOff
++    val rmwRead = RegInit(false.B)            // last cycle read the pending write's set
++    val rmwHave = RegInit(false.B)            // rmwRow holds the pending write's set
++    val rmwRow  = Reg(Vec(params.cache.ways, UInt(codeBits.W)))
++    val doRead  = !ren && !wipe && wipeDone && write.valid && !rmwHave && !rmwRead
++    val doWrite = !ren && (wipe || (wipeDone && write.valid && rmwHave))
++    val memRen  = ren || doRead
++    val rdata   = cc_dir.read(Mux(ren, io.read.bits.set, write.bits.set), memRen)
++    rmwRead := doRead
++    when (rmwRead) { rmwHave := true.B; rmwRow := rdata }
++    write.ready := !ren && wipeDone && rmwHave
++    when (write.fire) { rmwHave := false.B }
++    val merged = VecInit(rmwRow.zipWithIndex.map { case (old, i) =>
++      Mux(write.bits.way === i.U, write.bits.data.asUInt, old) })
++    when (!memRen && doWrite) {
++      cc_dir.write(Mux(wipeDone, write.bits.set, wipeSet), Mux(wipeDone, merged, VecInit.fill(params.cache.ways)(0.U(codeBits.W))))
++    }
++    assert (!(rmwRead && rmwHave), "directory read-modify-write: second read of a held row")
++    params.dirReg(rdata, ren1)
++  }
+   val tag = params.dirReg(RegEnable(io.read.bits.tag, ren), ren1)
+   val set = params.dirReg(RegEnable(io.read.bits.set, ren), ren1)
+ 
+diff --git a/design/craft/inclusivecache/src/Parameters.scala b/design/craft/inclusivecache/src/Parameters.scala
+index 9f3f918..fcece3c 100644
+--- a/design/craft/inclusivecache/src/Parameters.scala
++++ b/design/craft/inclusivecache/src/Parameters.scala
+@@ -119,6 +119,9 @@ case class InclusiveCacheMicroParameters(
+   memCycles:  Int = 40, // # of L2 clock cycles for a memory round-trip (50ns @ 800MHz)
+   portFactor: Int = 4,  // numSubBanks = (widest TL port * portFactor) / writeBytes
+   dirReg:     Boolean = false,
++  // Systole patch 0030: write the directory memory only as whole rows (read-modify-write), so the memory needs no
++  // per-way write mask (the FakeRAM (fake random-access memory) macros have none)
++  dirRMW:     Boolean = false,
+   innerBuf:   InclusiveCachePortParameters = InclusiveCachePortParameters.fullC, // or none
+   outerBuf:   InclusiveCachePortParameters = InclusiveCachePortParameters.full)   // or flowAE
+ {

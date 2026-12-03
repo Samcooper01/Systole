@@ -1,0 +1,6 @@
+10:10:48 AM wp11_s2 START: patch 0024 (half-rate DMA), global placement random seed 2
+10:10:48 AM global placement with the fences
+10:45:54 AM STOP: global placement failed
+[ERROR GPL-0307] RePlAce divergence detected: Current overflow is low and increasing relative to minimum,and the HPWL has significantly worsened. Consider re-running with a smaller max_phi_cof value.
+make[1]: *** [Makefile:464: do-3_3_place_gp] Error 1
+make: *** [Makefile:464: /home/sam/Geetus2.0/Systole/flow/_probe/wp11_s2/results/asap7/Scratchpad/base/3_3_place_gp.odb] Error 2

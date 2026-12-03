@@ -1,0 +1,11 @@
+# Systole: the feed-forward network inside a block. Per token, one hidden layer.
+# render:  d2 feed-forward.d2 feed-forward.svg
+direction: right
+
+inp: "normalized vector\n(model width)" {shape: text}
+up: "up-projection\n(to about four times the width)"
+act: "activation\n(nonlinearity)"
+down: "down-projection\n(back to model width)"
+outp: "output" {shape: text}
+
+inp -> up -> act -> down -> outp

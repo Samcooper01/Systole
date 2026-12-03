@@ -1,0 +1,560 @@
+verilator: /home/sam/chipyard/.conda-env/bin/verilator
+Running with RISCV=/home/sam/chipyard/.conda-env/riscv-tools
+echo "Checking all submodules in generators/ are initialized. Uninitialized submodules will be displayed" ; ! git submodule status /home/sam/chipyard/generators | grep ^-
+Checking all submodules in generators/ are initialized. Uninitialized submodules will be displayed
+mkdir -p /home/sam/chipyard/.classpath_cache/
+cd /home/sam/chipyard && java -jar /home/sam/chipyard/scripts/sbt-launch.jar -Dsbt.ivy.home=/home/sam/chipyard/.ivy2 -Dsbt.global.base=/home/sam/chipyard/.sbt -Dsbt.boot.directory=/home/sam/chipyard/.sbt/boot/ -Dsbt.color=always -Dsbt.supershell=false -Dsbt.server.forcestart=true ";project chipyard; set assembly / assemblyOutputPath := file(\"/home/sam/chipyard/.classpath_cache/chipyard.jar\"); assembly" && touch /home/sam/chipyard/.classpath_cache/chipyard.jar
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/sam/chipyard/.java_tmp
+[0m[[0m[0minfo[0m] [0m[0mwelcome to sbt 1.8.2 (N/A Java 20.0.2-internal)[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project chipyard-build from plugins.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading project definition from /home/sam/chipyard/project[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project chipyardRoot from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project testchipip from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project barf from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project constellation from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project icenet from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project hwacha from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project cva6 from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project ibex from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project sodor from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project gemmini from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project tapeout from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project fixedpoint from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project sim-build from plugins.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading project definition from /home/sam/chipyard/sims/firesim/sim/project[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project firesim from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project targetutils from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mloading settings for project midas from build.sbt ...[0m
+[0m[[0m[0minfo[0m] [0m[0mresolving key references (41633 settings) ...[0m
+[0m[[0m[0minfo[0m] [0m[0mset current project to chipyardRoot (in build file:/home/sam/chipyard/)[0m
+[0m[[0m[0minfo[0m] [0m[0mset current project to chipyard (in build file:/home/sam/chipyard/)[0m
+[0m[[0m[0minfo[0m] [0m[0mDefining assembly / assemblyOutputPath[0m
+[0m[[0m[0minfo[0m] [0m[0mThe new value will be used by assembly[0m
+[0m[[0m[0minfo[0m] [0m[0mReapplying settings...[0m
+[0m[[0m[0minfo[0m] [0m[0mset current project to chipyard (in build file:/home/sam/chipyard/)[0m
+[0m[[0m[0minfo[0m] [0m[0mcompiling 1 Scala source to /home/sam/chipyard/generators/chipyard/target/scala-2.13/classes ...[0m
+[0m[[0m[0minfo[0m] [0m[0mdone compiling[0m
+[0m[[0m[33mwarn[0m] [0m[0mmultiple main classes detected: run 'show discoveredMainClasses' to see the list[0m
+[0m[[0m[0minfo[0m] [0m[0m185 file(s) merged using strategy 'Rename (Custom)' (Run the task at debug level to see the details)[0m
+[0m[[0m[0minfo[0m] [0m[0m61 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)[0m
+[0m[[0m[0minfo[0m] [0m[0m168 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)[0m
+[0m[[0m[0minfo[0m] [0m[0m4 file(s) merged using strategy 'FilterDistinctLines' (Run the task at debug level to see the details)[0m
+[0m[[0m[0minfo[0m] [0m[0mBuilt: /home/sam/chipyard/.classpath_cache/chipyard.jar[0m
+[0m[[0m[0minfo[0m] [0m[0mJar hash: 96c70cb6db62fff552844ac6198f586a4e28628a[0m
+[0m[[0m[32msuccess[0m] [0m[0mTotal time: 12 s, completed Aug 9, 2026, 4:41:42 PM[0m
+[0Jmkdir -p /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config
+cp -f /home/sam/chipyard/generators/testchipip/src/main/resources/testchipip/bootrom/bootrom.rv64.img /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/bootrom.rv64.img
+cp -f /home/sam/chipyard/generators/testchipip/src/main/resources/testchipip/bootrom/bootrom.rv32.img /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/bootrom.rv32.img
+mkdir -p /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config
+(set -o pipefail && 	cd /home/sam/chipyard && java -cp /home/sam/chipyard/.classpath_cache/chipyard.jar chipyard.Generator  --target-dir /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config --name chipyard.harness.TestHarness.SystoleFP8Config --top-module chipyard.harness.TestHarness --legacy-configs chipyard:SystoleFP8Config   | tee /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.chisel.log)
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/sam/chipyard/.java_tmp
+(3,List(UInt<7>(123)))
+L2 InclusiveCache Client Map:
+	0 <= serial_tl_0
+	1 <= Core 0 DCache
+	2 <= stream-reader
+	3 <= stream-writer
+	4 <= Core 0 ICache
+
+Interrupt map (2 harts 1 interrupts):
+  [1, 1] => uart_0
+
+<stdin>:81.18-86.5: Warning (simple_bus_reg): /soc/cbus_clock: missing or empty reg/ranges property
+<stdin>:108.18-113.5: Warning (simple_bus_reg): /soc/fbus_clock: missing or empty reg/ranges property
+<stdin>:124.18-129.5: Warning (simple_bus_reg): /soc/mbus_clock: missing or empty reg/ranges property
+<stdin>:130.18-135.5: Warning (simple_bus_reg): /soc/pbus_clock: missing or empty reg/ranges property
+<stdin>:141.18-146.5: Warning (simple_bus_reg): /soc/sbus_clock: missing or empty reg/ranges property
+<stdin>:42.29-46.6: Warning (interrupt_provider): /cpus/cpu@0/interrupt-controller: Missing #address-cells in interrupt provider
+<stdin>:114.37-123.5: Warning (interrupt_provider): /soc/interrupt-controller@c000000: Missing #address-cells in interrupt provider
+Clock sbus_0: using diplomatically specified frequency of 500.0.
+Clock pbus_0: using diplomatically specified frequency of 500.0.
+Clock fbus_0: using diplomatically specified frequency of 500.0.
+Clock mbus_0: using diplomatically specified frequency of 500.0.
+Clock cbus_0: using diplomatically specified frequency of 500.0.
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "ucb-bar,chipyard-dev";
+	model = "ucb-bar,chipyard";
+	L28: aliases {
+		serial0 = &L22;
+	};
+	L14: chosen {
+		stdout-path = &L22;
+	};
+	L27: cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <1000000>;
+		L9: cpu@0 {
+			clock-frequency = <0>;
+			compatible = "sifive,rocket0", "riscv";
+			d-cache-block-size = <64>;
+			d-cache-sets = <64>;
+			d-cache-size = <16384>;
+			d-tlb-sets = <1>;
+			d-tlb-size = <32>;
+			device_type = "cpu";
+			hardware-exec-breakpoint-count = <1>;
+			i-cache-block-size = <64>;
+			i-cache-sets = <64>;
+			i-cache-size = <16384>;
+			i-tlb-sets = <1>;
+			i-tlb-size = <32>;
+			mmu-type = "riscv,sv39";
+			next-level-cache = <&L6>;
+			reg = <0x0>;
+			riscv,isa = "rv64imafdczicsr_zifencei_zihpm_xrocket";
+			riscv,pmpgranularity = <4>;
+			riscv,pmpregions = <8>;
+			status = "okay";
+			timebase-frequency = <1000000>;
+			tlb-split;
+			L7: interrupt-controller {
+				#interrupt-cells = <1>;
+				compatible = "riscv,cpu-intc";
+				interrupt-controller;
+			};
+		};
+	};
+	L29: htif {
+		compatible = "ucb,htif0";
+	};
+	L21: memory@8000000 {
+		device_type = "memory";
+		reg = <0x8000000 0x10000>;
+	};
+	L17: memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x10000000>;
+	};
+	L26: soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "ucb-bar,chipyard-soc", "simple-bus";
+		ranges;
+		L20: boot-address-reg@1000 {
+			reg = <0x1000 0x1000>;
+			reg-names = "control";
+		};
+		L6: cache-controller@2010000 {
+			cache-block-size = <64>;
+			cache-level = <2>;
+			cache-sets = <1024>;
+			cache-size = <524288>;
+			cache-unified;
+			compatible = "sifive,inclusivecache0", "cache";
+			next-level-cache = <&L17 &L21>;
+			reg = <0x2010000 0x1000>;
+			reg-names = "control";
+			sifive,mshr-count = <12>;
+		};
+		L3: cbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "cbus_clock";
+			compatible = "fixed-clock";
+		};
+		L10: clint@2000000 {
+			compatible = "riscv,clint0";
+			interrupts-extended = <&L7 3 &L7 7>;
+			reg = <0x2000000 0x10000>;
+			reg-names = "control";
+		};
+		L23: clock-gater@100000 {
+			reg = <0x100000 0x1000>;
+			reg-names = "control";
+		};
+		L12: debug-controller@0 {
+			compatible = "sifive,debug-013", "riscv,debug-013";
+			debug-attach = "jtag";
+			interrupts-extended = <&L7 65535>;
+			reg = <0x0 0x1000>;
+			reg-names = "control";
+		};
+		L4: error-device@3000 {
+			compatible = "sifive,error0";
+			reg = <0x3000 0x1000>;
+		};
+		L2: fbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "fbus_clock";
+			compatible = "fixed-clock";
+		};
+		L11: interrupt-controller@c000000 {
+			#interrupt-cells = <1>;
+			compatible = "riscv,plic0";
+			interrupt-controller;
+			interrupts-extended = <&L7 11 &L7 9>;
+			reg = <0xc000000 0x4000000>;
+			reg-names = "control";
+			riscv,max-priority = <1>;
+			riscv,ndev = <1>;
+		};
+		L5: mbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "mbus_clock";
+			compatible = "fixed-clock";
+		};
+		L1: pbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "pbus_clock";
+			compatible = "fixed-clock";
+		};
+		L19: rom@10000 {
+			compatible = "sifive,rom0";
+			reg = <0x10000 0x10000>;
+			reg-names = "mem";
+		};
+		L0: sbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "sbus_clock";
+			compatible = "fixed-clock";
+		};
+		L22: serial@10020000 {
+			clocks = <&L1>;
+			compatible = "sifive,uart0";
+			interrupt-parent = <&L11>;
+			interrupts = <1>;
+			reg = <0x10020000 0x1000>;
+			reg-names = "control";
+		};
+		L24: tile-reset-setter@110000 {
+			reg = <0x110000 0x1000>;
+			reg-names = "control";
+		};
+	};
+};
+
+Generated Address Map
+	       0 -     1000 ARWX  debug-controller@0
+	    1000 -     2000 ARW   boot-address-reg@1000
+	    3000 -     4000 ARWX  error-device@3000
+	   10000 -    20000  R X  rom@10000
+	  100000 -   101000 ARW   clock-gater@100000
+	  110000 -   111000 ARW   tile-reset-setter@110000
+	 2000000 -  2010000 ARW   clint@2000000
+	 2010000 -  2011000 ARW   cache-controller@2010000
+	 8000000 -  8010000 ARWXC memory@8000000
+	 c000000 - 10000000 ARW   interrupt-controller@c000000
+	10020000 - 10021000 ARW   serial@10020000
+	80000000 - 90000000 ARWXC memory@80000000
+
+IOCells generated by IOBinders:
+  IOBinder for interface sifive.blocks.devices.uart.HasPeripheryUARTModuleImp generated:
+    1 X GenericDigitalInIOCell
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface testchipip.boot.CanHavePeripheryCustomBootPin generated:
+    1 X GenericDigitalInIOCell
+  IOBinder for interface freechips.rocketchip.devices.debug.HasPeripheryDebug generated:
+    3 X GenericDigitalInIOCell
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface chipyard.clocking.CanHaveClockTap generated:
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface testchipip.serdes.CanHavePeripheryTLSerial generated:
+    35 X GenericDigitalInIOCell
+    34 X GenericDigitalOutIOCell
+
+  Total generated 77 IOCells:
+    40 X GenericDigitalInIOCell
+    37 X GenericDigitalOutIOCell
+Harness binder clock is 100.0
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:658:26: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       monAssert(!inflight(bundle.a.bits.source), "'A' channel re-used a source ID" + extra)
+[[33mwarn[0m]                          ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:682:25: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       assume(((inflight)(bundle.d.bits.source)) || same_cycle_resp, "'D' channel acknowledged for nothing inflight" + extra)
+[[33mwarn[0m]                         ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:766:26: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       monAssert(!inflight(bundle.c.bits.source), "'C' channel re-used a source ID" + extra)
+[[33mwarn[0m]                          ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:793:25: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       assume(((inflight)(bundle.d.bits.source)) || same_cycle_resp, "'D' channel acknowledged for nothing inflight" + extra)
+[[33mwarn[0m]                         ^
+[[33mwarn[0m] generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkC.scala:160:43: Dynamic index with width 6 is too large for extractee of width 2
+[[33mwarn[0m]     io.rel_pop.ready := putbuffer.io.valid(io.rel_pop.bits.index)
+[[33mwarn[0m]                                           ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/ICache.scala:500:25: Dynamic index with width 7 is too small for extractee of width 256
+[[33mwarn[0m]     val s1_vb = vb_array(Cat(i.U, s1_idx)) && !s1_slaveValid
+[[33mwarn[0m]                         ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:953:100: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegate = usingSupervisor.B && reg_mstatus.prv <= PRV.S.U && Mux(cause(xLen-1), read_mideleg(cause_lsbs), read_medeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                                    ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:953:126: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegate = usingSupervisor.B && reg_mstatus.prv <= PRV.S.U && Mux(cause(xLen-1), read_mideleg(cause_lsbs), read_medeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                                                              ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:954:80: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegateVS = reg_mstatus.v && delegate && Mux(cause(xLen-1), read_hideleg(cause_lsbs), read_hedeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:954:106: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegateVS = reg_mstatus.v && delegate && Mux(cause(xLen-1), read_hideleg(cause_lsbs), read_hedeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                                          ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/devices/debug/Debug.scala:1729:37: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]     val hartHalted   = haltedBitRegs(selectedHartReg)
+[[33mwarn[0m]                                     ^
+[[33mwarn[0m] There were [33m11 warning(s)[0m during hardware elaboration.
+echo "$mfc_extra_anno_contents" > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extrafirtool.anno.json
+echo "$sfc_extra_low_transforms_anno_contents" > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extrasfc.anno.json
+jq -s '[.[][]]' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.anno.json /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extrafirtool.anno.json > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extra.anno.json
+echo  none > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/.sfc_level
+echo ""  > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/.extra_firrtl_options
+if [ none = low ]; then jq -s '[.[][]]' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extra.anno.json /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extrasfc.anno.json > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.appended.anno.json; fi
+if [ none = none ]; then cat /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.extra.anno.json > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.appended.anno.json; fi
+touch /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.appended.anno.json
+mkdir -p /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/
+echo "emittedLineLength=2048,noAlwaysComb,disallowLocalVariables,verifLabels,locationInfoStyle=wrapInAtSquareBracket" > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/.mfc_lowering_options
+rm -rf /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral
+cd /home/sam/chipyard && java -cp /home/sam/chipyard/.classpath_cache/tapeout.jar barstools.tapeout.transforms.GenerateModelStageMain  --no-dedup --output-file /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc --output-annotation-file /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.anno.json --target-dir /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral --input-file /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.fir --annotation-file /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.appended.anno.json --log-level error --allow-unrecognized-annotations -X none 
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/sam/chipyard/.java_tmp
+mv /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.lo.fir /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir 2> /dev/null # Optionally change file type when SFC generates LowFIRRTL
+make: [/home/sam/chipyard/common.mk:236: /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/model_module_hierarchy.json] Error 1 (ignored)
+firtool \
+	--format=fir \
+	--export-module-hierarchy \
+	--verify-each=true \
+	--warn-on-unprocessed-annotations \
+	--disable-annotation-classless \
+	--disable-annotation-unknown \
+	--mlir-timing \
+	--lowering-options=emittedLineLength=2048,noAlwaysComb,disallowLocalVariables,verifLabels,locationInfoStyle=wrapInAtSquareBracket \
+	--repl-seq-mem \
+	--repl-seq-mem-file=/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.mems.conf \
+	--annotation-file=/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.anno.json \
+	--split-verilog \
+	-o /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral \
+	/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir
+/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir:2:1: warning: unprocessed annotation:'firrtl.transforms.NoCircuitDedupAnnotation$' still remaining after LowerToHW
+circuit TestHarness :
+^
+/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir:2:1: warning: unprocessed annotation:'logger.LogLevelAnnotation' still remaining after LowerToHW
+circuit TestHarness :
+^
+/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir:52115:3: warning: unprocessed annotation:'freechips.rocketchip.util.RegFieldDescMappingAnnotation' still remaining after LowerToHW
+  module PeripheryBus :
+  ^
+/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir:389978:3: warning: unprocessed annotation:'freechips.rocketchip.util.ParamsAnnotation' still remaining after LowerToHW
+  module BTB :
+  ^
+/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir:394977:3: warning: unprocessed annotation:'freechips.rocketchip.util.RetimeModuleAnnotation' still remaining after LowerToHW
+  module FPUFMAPipe :
+  ^
+/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.fir:542427:3: warning: unprocessed annotation:'freechips.rocketchip.util.AddressMapAnnotation' still remaining after LowerToHW
+  module DigitalTop :
+  ^
+generators/rocket-chip/src/main/scala/util/DescribedSRAM.scala:17:26: warning: unprocessed annotation:'freechips.rocketchip.util.SRAMAnnotation' still remaining after LowerToHW
+===-------------------------------------------------------------------------===
+                         ... Execution time report ...
+===-------------------------------------------------------------------------===
+  Total Execution Time: 5.5022 seconds
+
+  ----User Time----  ----Wall Time----  ----Name----
+    0.4758 (  2.9%)    0.4758 (  8.6%)  FIR Parser
+    0.0191 (  0.1%)    0.0191 (  0.3%)    Parse annotations
+    0.0000 (  0.0%)    0.0000 (  0.0%)    Parse OMIR
+    0.3391 (  2.1%)    0.3391 (  6.2%)    Parse modules
+    0.0901 (  0.5%)    0.0901 (  1.6%)    Verify circuit
+   10.6076 ( 64.4%)    3.0053 ( 54.6%)  'firrtl.circuit' Pipeline
+    0.0084 (  0.1%)    0.0084 (  0.2%)    LowerOpenAggs
+    0.1234 (  0.7%)    0.1234 (  2.2%)    ResolvePaths
+    0.0055 (  0.0%)    0.0055 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.0883 (  0.5%)    0.0883 (  1.6%)    LowerFIRRTLAnnotations
+    0.0055 (  0.0%)    0.0055 (  0.1%)    LowerIntrinsics
+    0.0054 (  0.0%)    0.0054 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)    InjectDUTHierarchy
+    2.5617 ( 15.5%)    0.1792 (  3.3%)    'firrtl.module' Pipeline
+    1.1942 (  7.2%)    0.0907 (  1.6%)      DropName
+    0.7613 (  4.6%)    0.0499 (  0.9%)      CSE
+    0.0029 (  0.0%)    0.0012 (  0.0%)        (A) DominanceInfo
+    0.1208 (  0.7%)    0.0091 (  0.2%)      LowerCHIRRTLPass
+    0.4689 (  2.8%)    0.0306 (  0.6%)      LowerMatches
+    0.2302 (  1.4%)    0.2302 (  4.2%)    InferWidths
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) SymbolTable
+    0.0065 (  0.0%)    0.0065 (  0.1%)      (A) circt::hw::InnerSymbolTableCollection
+    0.0832 (  0.5%)    0.0832 (  1.5%)    MemToRegOfVec
+    0.1489 (  0.9%)    0.1489 (  2.7%)    InferResets
+    0.0056 (  0.0%)    0.0056 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.0916 (  0.6%)    0.0916 (  1.7%)    DropConst
+    0.0004 (  0.0%)    0.0004 (  0.0%)    HoistPassthrough
+    0.0058 (  0.0%)    0.0058 (  0.1%)    ProbeDCE
+    0.1736 (  1.1%)    0.1736 (  3.2%)    Dedup
+    0.0002 (  0.0%)    0.0002 (  0.0%)      (A) circt::firrtl::NLATable
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) SymbolTable
+    0.0285 (  0.2%)    0.0285 (  0.5%)    WireDFT
+    0.4387 (  2.7%)    0.0421 (  0.8%)    'firrtl.module' Pipeline
+    0.4293 (  2.6%)    0.0416 (  0.8%)      FlattenMemory
+    0.1669 (  1.0%)    0.1669 (  3.0%)    LowerFIRRTLTypes
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.6855 (  4.2%)    0.0619 (  1.1%)    'any' Pipeline
+    0.6746 (  4.1%)    0.0613 (  1.1%)      ExpandWhens
+    1.2158 (  7.4%)    0.1096 (  2.0%)    'firrtl.module' Pipeline
+    0.3230 (  2.0%)    0.0460 (  0.8%)      SFCCompat
+    0.4586 (  2.8%)    0.0330 (  0.6%)      LayerMerge
+    0.4219 (  2.6%)    0.0298 (  0.5%)      LayerSink
+    0.0011 (  0.0%)    0.0007 (  0.0%)        (A) DominanceInfo
+    0.0385 (  0.2%)    0.0385 (  0.7%)    LowerLayers
+    0.2092 (  1.3%)    0.2092 (  3.8%)    Inliner
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) SymbolTable
+    0.5536 (  3.4%)    0.0419 (  0.8%)    'firrtl.module' Pipeline
+    0.5447 (  3.3%)    0.0419 (  0.8%)      RandomizeRegisterInit
+    0.2280 (  1.4%)    0.2280 (  4.1%)    CheckCombLoops
+    0.0051 (  0.0%)    0.0051 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    2.1471 ( 13.0%)    0.2000 (  3.6%)    'firrtl.module' Pipeline
+    1.9903 ( 12.1%)    0.1873 (  3.4%)      Canonicalizer
+    0.1381 (  0.8%)    0.0127 (  0.2%)      InferReadWrite
+    0.0790 (  0.5%)    0.0790 (  1.4%)    LowerMemory
+    0.0031 (  0.0%)    0.0031 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) SymbolTable
+    0.0547 (  0.3%)    0.0547 (  1.0%)    PrefixModules
+    0.0033 (  0.0%)    0.0033 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) circt::firrtl::NLATable
+    0.3169 (  1.9%)    0.3169 (  5.8%)    IMConstProp
+    0.0040 (  0.0%)    0.0040 (  0.1%)    HoistPassthrough
+    0.0026 (  0.0%)    0.0026 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.2100 (  1.3%)    0.2100 (  3.8%)  IMDeadCodeElim
+    0.0041 (  0.0%)    0.0041 (  0.1%)    (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)    (A) SymbolTable
+    0.0030 (  0.0%)    0.0030 (  0.1%)    (A) circt::hw::InnerSymbolTableCollection
+    0.0023 (  0.0%)    0.0023 (  0.0%)  'firrtl.circuit' Pipeline
+    0.0023 (  0.0%)    0.0023 (  0.0%)    AddSeqMemPorts
+    0.0023 (  0.0%)    0.0023 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0431 (  0.3%)    0.0431 (  0.8%)  CreateSiFiveMetadata
+    0.0033 (  0.0%)    0.0033 (  0.1%)    (A) circt::firrtl::InstanceGraph
+    0.1432 (  0.9%)    0.1432 (  2.6%)  'firrtl.circuit' Pipeline
+    0.0168 (  0.1%)    0.0168 (  0.3%)    ExtractInstances
+    0.0026 (  0.0%)    0.0026 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) circt::firrtl::NLATable
+    0.0000 (  0.0%)    0.0000 (  0.0%)    GrandCentral
+    0.0364 (  0.2%)    0.0364 (  0.7%)    BlackBoxReader
+    0.0900 (  0.5%)    0.0900 (  1.6%)    SymbolDCE
+    0.0756 (  0.5%)    0.0756 (  1.4%)  InnerSymbolDCE
+    0.7040 (  4.3%)    0.2784 (  5.1%)  'firrtl.circuit' Pipeline
+    0.4256 (  2.6%)    0.0357 (  0.6%)    'firrtl.module' Pipeline
+    0.3315 (  2.0%)    0.0266 (  0.5%)      Canonicalizer
+    0.0894 (  0.5%)    0.0089 (  0.2%)      RegisterOptimizer
+    0.2202 (  1.3%)    0.2202 (  4.0%)    IMConstProp
+    0.0016 (  0.0%)    0.0016 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.1659 (  1.0%)    0.1659 (  3.0%)  IMDeadCodeElim
+    0.0019 (  0.0%)    0.0019 (  0.0%)    (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) SymbolTable
+    0.0028 (  0.0%)    0.0028 (  0.1%)    (A) circt::hw::InnerSymbolTableCollection
+    0.5288 (  3.2%)    0.2132 (  3.9%)  'firrtl.circuit' Pipeline
+    0.0000 (  0.0%)    0.0000 (  0.0%)    EmitOMIR
+    0.2576 (  1.6%)    0.0255 (  0.5%)    'firrtl.module' Pipeline
+    0.0239 (  0.1%)    0.0032 (  0.1%)      MergeConnections
+    0.2208 (  1.3%)    0.0221 (  0.4%)      Vectorization
+    0.0155 (  0.1%)    0.0155 (  0.3%)    ResolveTraces
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) circt::firrtl::NLATable
+    0.0032 (  0.0%)    0.0032 (  0.1%)      (A) circt::hw::InnerSymbolTableCollection
+    0.0535 (  0.3%)    0.0535 (  1.0%)    LowerXMR
+    0.0022 (  0.0%)    0.0022 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0761 (  0.5%)    0.0761 (  1.4%)    LowerClasses
+    0.0017 (  0.0%)    0.0017 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.0580 (  0.4%)    0.0030 (  0.1%)    'firrtl.module' Pipeline
+    0.0335 (  0.2%)    0.0029 (  0.1%)      Lint
+    0.1164 (  0.7%)    0.1164 (  2.1%)  LowerFIRRTLToHW
+    0.0021 (  0.0%)    0.0021 (  0.0%)    (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) circt::firrtl::NLATable
+    0.7929 (  4.8%)    0.0728 (  1.3%)  'hw.module' Pipeline
+    0.2168 (  1.3%)    0.0245 (  0.4%)    CSE
+    0.0024 (  0.0%)    0.0010 (  0.0%)      (A) DominanceInfo
+    0.5695 (  3.5%)    0.0484 (  0.9%)    Canonicalizer
+    0.0025 (  0.0%)    0.0025 (  0.0%)  VerifyInnerRefNamespace
+    0.0065 (  0.0%)    0.0065 (  0.1%)  ExternalizeClockGate
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) SymbolTable
+    0.2093 (  1.3%)    0.2093 (  3.8%)  LowerSeqToSV
+    0.2025 (  1.2%)    0.0148 (  0.3%)  'hw.module' Pipeline
+    0.1887 (  1.1%)    0.0141 (  0.3%)    LowerVerifToSV
+    0.0344 (  0.2%)    0.0344 (  0.6%)  HWMemSimImpl
+    0.8360 (  5.1%)    0.0514 (  0.9%)  'hw.module' Pipeline
+    0.2809 (  1.7%)    0.0206 (  0.4%)    CSE
+    0.0013 (  0.0%)    0.0002 (  0.0%)      (A) DominanceInfo
+    0.3292 (  2.0%)    0.0187 (  0.3%)    Canonicalizer
+    0.1197 (  0.7%)    0.0090 (  0.2%)    CSE
+    0.0007 (  0.0%)    0.0003 (  0.0%)      (A) DominanceInfo
+    0.0968 (  0.6%)    0.0052 (  0.1%)    HWCleanup
+    0.0040 (  0.0%)    0.0040 (  0.1%)  VerifyInnerRefNamespace
+    0.2601 (  1.6%)    0.0166 (  0.3%)  'hw.module' Pipeline
+    0.0256 (  0.2%)    0.0017 (  0.0%)    HWLegalizeModules
+    0.2268 (  1.4%)    0.0147 (  0.3%)    PrettifyVerilog
+    0.0361 (  0.2%)    0.0361 (  0.7%)  StripDebugInfoWithPred
+    0.0246 (  0.1%)    0.0246 (  0.4%)  HWExportModuleHierarchy
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) SymbolTable
+    0.0048 (  0.0%)    0.0048 (  0.1%)  VerifyInnerRefNamespace
+    0.1965 (  1.2%)    0.1965 (  3.6%)  ExportSplitVerilog
+    0.6120 (  3.7%)    0.0713 (  1.3%)  'builtin.module' Pipeline
+    0.5407 (  3.3%)    0.0349 (  0.6%)    'hw.module' Pipeline
+    0.5369 (  3.3%)    0.0349 (  0.6%)      PrepareForEmission
+   -0.0633 ( -0.4%)   -0.0633 ( -1.2%)  Rest
+   16.4779 (100.0%)    5.5022 (100.0%)  Total
+mv /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.sfc.mems.conf /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.mems.conf 2> /dev/null
+make: [/home/sam/chipyard/common.mk:241: /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/model_module_hierarchy.json] Error 1 (ignored)
+sed -i 's/.*/& /' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.mems.conf # need trailing space for SFC macrocompiler
+touch /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/firrtl_black_box_resource_files.f # if there are no BB's then the file might not be generated, instead always generate it
+/home/sam/chipyard/scripts/uniquify-module-names.py \
+	--model-hier-json /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/model_module_hierarchy.json \
+	--top-hier-json /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/top_module_hierarchy.json \
+	--in-all-filelist /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/filelist.f \
+	--dut ChipTop \
+	--model TestHarness \
+	--target-dir /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral \
+	--out-dut-filelist /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.top.f \
+	--out-model-filelist /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.model.f \
+	--out-model-hier-json /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/model_module_hierarchy.uniquified.json \
+	--gcpath /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/\( \*\)plusarg_reader\( \+\)/\1plusarg_reader_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TestHarness.sv
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/module\( \+\)ResetCatchAndSync_d3/module\1ResetCatchAndSync_d3_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/ResetCatchAndSync_d3_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)ResetCatchAndSync_d3\( \+\)/\1ResetCatchAndSync_d3_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TestHarness.sv
+sed -i 's/module\( \+\)UARTRx/module\1UARTRx_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/UARTRx_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)UARTRx\( \+\)/\1UARTRx_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/UARTAdapter.sv
+sed -i 's/module\( \+\)UARTTx/module\1UARTTx_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/UARTTx_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)UARTTx\( \+\)/\1UARTTx_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/UARTAdapter.sv
+sed -i 's/module\( \+\)AsyncResetSynchronizerShiftReg_w1_d3_i0/module\1AsyncResetSynchronizerShiftReg_w1_d3_i0_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/AsyncResetSynchronizerShiftReg_w1_d3_i0_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)AsyncResetSynchronizerShiftReg_w1_d3_i0\( \+\)/\1AsyncResetSynchronizerShiftReg_w1_d3_i0_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/ResetCatchAndSync_d3_TestHarness_UNIQUIFIED.sv
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/\( \*\)plusarg_reader\( \+\)/\1plusarg_reader_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/UARTTx_TestHarness_UNIQUIFIED.sv
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/module\( \+\)HellaPeekingArbiter/module\1HellaPeekingArbiter_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/HellaPeekingArbiter_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)HellaPeekingArbiter\( \+\)/\1HellaPeekingArbiter_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TLSerdesser_1.sv
+sed -i 's/module\( \+\)GenericSerializer/module\1GenericSerializer_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/GenericSerializer_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)GenericSerializer\( \+\)/\1GenericSerializer_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TLSerdesser_1.sv
+sed -i 's/module\( \+\)GenericDeserializer/module\1GenericDeserializer_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/GenericDeserializer_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)GenericDeserializer\( \+\)/\1GenericDeserializer_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TLSerdesser_1.sv
+sed -i 's/module\( \+\)AsyncResetSynchronizerPrimitiveShiftReg_d3_i0/module\1AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_TestHarness_UNIQUIFIED.sv
+sed -i 's/\( \*\)AsyncResetSynchronizerPrimitiveShiftReg_d3_i0\( \+\)/\1AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/AsyncResetSynchronizerShiftReg_w1_d3_i0_TestHarness_UNIQUIFIED.sv
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/\( \*\)plusarg_reader\( \+\)/\1plusarg_reader_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TLMonitor_69.sv
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -i 's/\( \*\)plusarg_reader\( \+\)/\1plusarg_reader_TestHarness_UNIQUIFIED\2/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TLMonitor_70.sv
+sed -i 's/module\( \+\)plusarg_reader/module\1plusarg_reader_TestHarness_UNIQUIFIED/' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/plusarg_reader_TestHarness_UNIQUIFIED.v
+sed -e 's;^;/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/;' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/firrtl_black_box_resource_files.f > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.bb.f
+sed -i 's/\.\///' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.top.f
+sed -i 's/\.\///' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.model.f
+sed -i 's/\.\///' /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.bb.f
+sort -u /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.top.f /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.model.f /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.bb.f > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.all.f
+cp -f /home/sam/chipyard/generators/rocket-chip/src/main/resources/vsrc/TestDriver.v /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral
+echo "/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/TestDriver.v" >> /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/sim_files.f;
+/home/sam/chipyard/scripts/split-mems-conf.py \
+	--in-smems-conf /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.mems.conf \
+	--in-model-hrchy-json /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/model_module_hierarchy.uniquified.json \
+	--dut-module-name ChipTop \
+	--model-module-name TestHarness \
+	--out-dut-smems-conf /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.top.mems.conf \
+	--out-model-smems-conf /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.model.mems.conf
+cd /home/sam/chipyard && java -cp /home/sam/chipyard/.classpath_cache/tapeout.jar barstools.macros.MacroCompiler -n /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.top.mems.conf -v /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/chipyard.harness.TestHarness.SystoleFP8Config.top.mems.v -f /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.top.mems.fir --mode synflops
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/sam/chipyard/.java_tmp
+cd /home/sam/chipyard && java -cp /home/sam/chipyard/.classpath_cache/tapeout.jar barstools.macros.MacroCompiler  -n /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.model.mems.conf -v /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/chipyard.harness.TestHarness.SystoleFP8Config.model.mems.v -f /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.model.mems.fir --mode synflops
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/sam/chipyard/.java_tmp
+WARNING: Empty *.mems.conf file. No memories generated.
+sort -u /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/sim_files.f /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/chipyard.harness.TestHarness.SystoleFP8Config.all.f | grep -v '.*\.\(svh\|h\)$' > /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/sim_files.common.f
+echo "/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/chipyard.harness.TestHarness.SystoleFP8Config.top.mems.v" >> /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/sim_files.common.f
+echo "/home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/gen-collateral/chipyard.harness.TestHarness.SystoleFP8Config.model.mems.v" >> /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8Config/sim_files.common.f

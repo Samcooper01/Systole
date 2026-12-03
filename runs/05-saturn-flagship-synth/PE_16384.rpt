@@ -1,0 +1,73 @@
+
+8. Printing statistics.
+
+=== PE_16384 ===
+
+   Number of wires:               2399
+   Number of wire bits:           2483
+   Number of public wires:          20
+   Number of public wire bits:     104
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2395
+     A2O1A1Ixp33_ASAP7_75t_R       145
+     A2O1A1O1Ixp25_ASAP7_75t_R      31
+     AND2x2_ASAP7_75t_R             42
+     AND3x1_ASAP7_75t_R             31
+     AND4x1_ASAP7_75t_R             17
+     AND5x1_ASAP7_75t_R              2
+     AO211x2_ASAP7_75t_R             4
+     AO21x1_ASAP7_75t_R             80
+     AO221x1_ASAP7_75t_R             3
+     AO22x1_ASAP7_75t_R              4
+     AO31x2_ASAP7_75t_R              3
+     AO32x1_ASAP7_75t_R              4
+     AO33x2_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R          56
+     AOI21xp33_ASAP7_75t_R         181
+     AOI221xp5_ASAP7_75t_R           4
+     AOI222xp33_ASAP7_75t_R          2
+     AOI22xp33_ASAP7_75t_R          12
+     AOI311xp33_ASAP7_75t_R          8
+     AOI31xp33_ASAP7_75t_R          24
+     AOI321xp33_ASAP7_75t_R          2
+     AOI32xp33_ASAP7_75t_R           6
+     AOI33xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R           33
+     INVx1_ASAP7_75t_R             147
+     MAJIxp5_ASAP7_75t_R            11
+     MAJx2_ASAP7_75t_R               4
+     NAND2xp33_ASAP7_75t_R         260
+     NAND3xp33_ASAP7_75t_R          54
+     NAND4xp25_ASAP7_75t_R          19
+     NAND5xp2_ASAP7_75t_R            5
+     NOR2xp33_ASAP7_75t_R          293
+     NOR3xp33_ASAP7_75t_R           75
+     NOR4xp25_ASAP7_75t_R           18
+     NOR5xp2_ASAP7_75t_R            10
+     O2A1O1Ixp33_ASAP7_75t_R       101
+     OA211x2_ASAP7_75t_R            25
+     OA21x2_ASAP7_75t_R             32
+     OA221x2_ASAP7_75t_R             1
+     OA222x2_ASAP7_75t_R             1
+     OA22x2_ASAP7_75t_R              1
+     OA31x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R          53
+     OAI21xp33_ASAP7_75t_R         254
+     OAI221xp5_ASAP7_75t_R           1
+     OAI222xp33_ASAP7_75t_R          1
+     OAI22xp33_ASAP7_75t_R          17
+     OAI311xp33_ASAP7_75t_R          8
+     OAI31xp33_ASAP7_75t_R          20
+     OAI321xp33_ASAP7_75t_R          1
+     OAI32xp33_ASAP7_75t_R           8
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              51
+     OR3x1_ASAP7_75t_R              31
+     OR4x1_ASAP7_75t_R              13
+     XNOR2xp5_ASAP7_75t_R          118
+     XOR2xp5_ASAP7_75t_R            61
+
+   Chip area for module '\PE_16384': 199.993860
+

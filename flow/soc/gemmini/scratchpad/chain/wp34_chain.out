@@ -1,0 +1,39 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+01:24 PM WP34 START at the floorplan (fake abstract accsub_fake_v8pins: bottom pins at 0.144 um)
+01:24 PM floorplan and die pin placement
+MACRO BOTTOM PINS 4422 leftmost x 234.4
+01:41 PM global placement, seed 2 (v7b fences)
+02:12 PM detailed placement (v7e)
+EVICT moved 4160 standard cells off macros
+READER SPREAD moved 110022 cells: x 897..1077 -> even over 905..1077, y 1000..1500, per 20 um band
+READY CONE moved 77 cells (18 read-pointer flops) next to 2 ready pins at (897,1425)
+QUEUE CONTROL moved 64 cells (60 control flops and next-state gates, of them 57 next-state gates; 4 pin-side gates) into the cluster; 761 macro input pins within 60 um
+QUEUE CONTROL member _219718_ 1
+QUEUE CONTROL member _223933_ 1
+QUEUE CONTROL member _223942_ 1
+QUEUE CONTROL member _224980_ 1
+QUEUE CONTROL member _224984_ 1
+QUEUE CONTROL member place580726 0
+QUEUE CONTROL member place580721 0
+QUEUE CONTROL member place487690 0
+QUEUE CONTROL member place487685 0
+QUEUE CONTROL member _223945_ 1
+QUEUE CONTROL member _223946_ 1
+QUEUE CONTROL member place484854 0
+READER STRIP columns (%, 10 um from x 897): 5 20 20 21 21 20 21 20 21 20 20 21 20 21 21 20 21 20
+READER STRIP MAX 21
+HRSTA wp34_placed SS (clock 900 ps): worst -564 ps, endpoints with negative slack 7269; hold worst -12 ps
+HRSTA_PATH -564 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1465]$_DFFE_PP_/D
+HRSTA_PATH -564 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1721]$_DFFE_PP_/D
+HRSTA_PATH -562 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[2041]$_DFFE_PP_/D
+HRSTA_ALL wp34_placed SS hold worst -12 ps over 42 endpoints
+HRSTA_ALL wp34_placed SS setup worst -564 ps over 7269 endpoints (worst at reader/beatPacker/buffer[1465]$_DFFE_PP_/D)
+HRSTA wp34_placed TT (clock 1000 ps): worst 80 ps, endpoints with negative slack 0; hold worst -29 ps
+HRSTA_PATH 80 spad_mems_2.q/full$_SDFFE_PP0N_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_PATH 90 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH 99 spad_mems_2.q/full$_SDFFE_PP0N_/QN -> spad_mems_2.mem.mem_ext/phys/ce_in
+HRSTA_ALL wp34_placed TT hold worst -29 ps over 820 endpoints
+HRSTA_ALL wp34_placed TT setup worst 80 ps over 0 endpoints (worst at spad_mems_2.mem.mem_ext/phys/we_in)
+PINSLACK n83 442
+PINSLACK n77 486
+02:32 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair

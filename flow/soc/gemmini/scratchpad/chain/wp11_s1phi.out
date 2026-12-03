@@ -1,0 +1,56 @@
+10:46:57 AM wp11_s1phi START: patch 0024 (half-rate DMA), global placement random seed 1, variant phi (MAX_PLACE_STEP_COEF=1.03)
+10:46:57 AM global placement with the fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 18952 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 57348 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 18331 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 98675 insts
+UNFENCE removed 6 groups, 6 regions, released 184820 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  884/ 894/ 899  x p5/p50/p95 =  456/ 469/ 490
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  907/ 958/1041  x p5/p50/p95 =  563/ 667/ 760
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  851/ 879/ 898  x p5/p50/p95 =  509/ 668/ 734
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1008/1030/1042  x p5/p50/p95 =  324/ 364/ 431
+reader FLOPS                       n=  9914  y p5/p50/p95 =  786/ 950/1042  x p5/p50/p95 =  810/ 836/ 901
+read_issue_q FLOPS                 n=   257  y p5/p50/p95 =  813/ 829/ 844  x p5/p50/p95 =  813/ 816/ 820
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  895/ 916/ 935  x p5/p50/p95 =  162/ 167/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  888/ 889/ 889  x p5/p50/p95 =  768/ 772/ 773
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  841/ 873/ 895  x p5/p50/p95 =  747/ 770/ 801
+11:30:37 AM detailed placement
+EVICT moved 24170 standard cells off macros
+EVICT removed 1 placement blockages before detailed placement
+11:48:25 AM placed; slow-corner worst register-to-register paths (two-cycle paths inside the region)
+PLACE_R2R -1105.5 mvin_scale_acc_out_deq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n257[1]
+PLACE_R2R -976.7 mvin_scale_acc_out_deq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n257[8]
+PLACE_R2R -974.7 mvin_scale_acc_out_deq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n257[6]
+PLACE_R2R -940.3 hr_phase$_SDFF_PP0_/QN -> write_norm_q/maybe_full$_SDFFCE_PP0P_/D
+PLACE_R2R -937.3 hr_phase$_SDFF_PP0_/QN -> write_norm_q/enq_ptr_value[1]$_SDFFCE_PP0P_/D
+PLACE_R2R -935.4 hr_phase$_SDFF_PP0_/QN -> write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/D
+PLACE_R2R -935.3 hr_phase$_SDFF_PP0_/QN -> write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D
+PLACE_R2R -927.1 mvin_scale_acc_out_deq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n257[3]
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   523  worst   -585.9  bank_ios_3_write_data_REG[*]$_DFF_P_
+FAM   514  worst   -583.7  bank_ios_2_write_data_REG[*]$_DFF_P_
+FAM   258  worst   -559.6  writer_req_q/ram_1_data[*]$_DFFE_PP_
+FAM   256  worst   -560.2  writer_req_q/ram_0_data[*]$_DFFE_PP_
+FAM   234  worst  -1105.5  acc_subsystem
+FAM    39  worst   -400.5  reader_resp_ram_1_data[*]$_DFFE_PP_
+FAM    36  worst   -461.8  dma_read_pipe_2/ram[*]$_DFFE_PP_
+FAM    30  worst   -378.5  dma_read_pipe/ram[*]$_DFFE_PP_
+FAM    27  worst   -392.5  reader/beatPacker/buffer[*]$_DFFE_PP_
+11:49:44 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 49; beyond -700: 16
+GHZ     20 worst   -899  acc_subsystem
+GHZ     10 worst   -494  writer_req_q/ram_N_data[*]$_DFFE_PP_
+GHZ      3 worst   -482  bank_ios_N_write_data_REG[*]$_DFF_P_
+GHZ      2 worst   -888  write_norm_q/enq_ptr_value[*]$_SDFFCE_PP0P_
+GHZ      2 worst   -713  spad_mems_3.mem.mem_ext/phys
+GHZ      2 worst   -632  spad_mems_2.mem.mem_ext/phys
+GHZ      1 worst   -520  dma_read_pipe_1/full$_SDFFCE_PP0P_
+GHZ      1 worst   -888  write_norm_q/maybe_full$_SDFFCE_PP0P_
+GHZ      1 worst   -576  spad_mems_3.q_io_enq_valid_REG$_DFF_P_
+GHZ      1 worst   -889  write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_
+GHZ      1 worst   -475  spad_mems_1.mem.mem_ext/phys
+GHZ      1 worst   -524  spad_mems_0.q_io_enq_valid_REG$_DFF_P_
+GHZ      1 worst   -471  dma_read_pipe/full$_SDFFCE_PP0P_
+11:58:54 AM wp11_s1phi DONE

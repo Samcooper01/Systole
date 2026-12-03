@@ -1,0 +1,28 @@
+04:21 AM ACCSUB HR BUILD START
+export IO_CONSTRAINTS = /home/sam/Geetus2.0/Systole/flow/soc/gemmini/scratchpad/accumulator/AccumulatorSubsystem_hr/io_pins.tcl
+export DIE_AREA = 0 0 689.233 689.233
+export CORE_AREA = 1.026 1.080 688.230 688.230
+04:21 AM synthesis, floorplan, placement
+lef pin plan: 11518 pins placed
+HRSTA accsub_hr_placed SS (clock 900 ps): worst -349 ps, endpoints with negative slack 8606; hold worst -6 ps
+HRSTA_PATH -349 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_PATH -341 acc_mems_0/REG_1_3_6_bits[10]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[7]$_DFFE_PP_/D
+HRSTA_PATH -341 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[15]$_DFFE_PP_/D
+HRSTA accsub_hr_placed TT (clock 1000 ps): worst 89 ps, endpoints with negative slack 0; hold worst -24 ps
+HRSTA_PATH 89 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_PATH 93 acc_mems_0/REG_1_3_6_bits[10]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[10]$_DFFE_PP_/D
+HRSTA_PATH 94 acc_mems_0/REG_1_3_6_bits[10]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_highAlignedSigC[4]$_DFFE_PP_/D
+05:02 AM placed (typical worst 89 ps before repair); clock tree with repair
+HRSTA accsub_hr_cts SS (clock 900 ps): worst -419 ps, endpoints with negative slack 10030; hold worst -4 ps
+HRSTA_PATH -419 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[10]$_DFFE_PP_/D
+HRSTA_PATH -417 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[7]$_DFFE_PP_/D
+HRSTA_PATH -417 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_highAlignedSigC[4]$_DFFE_PP_/D
+HRSTA accsub_hr_cts TT (clock 1000 ps): worst 21 ps, endpoints with negative slack 0; hold worst -61 ps
+HRSTA_PATH 21 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[10]$_DFFE_PP_/D
+HRSTA_PATH 22 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_highAlignedSigC[4]$_DFFE_PP_/D
+HRSTA_PATH 25 acc_mems_0/REG_1_3_6_bits[13]$_DFF_P_/QN -> acc_adders/m_102.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[7]$_DFFE_PP_/D
+05:19 AM clock tree ok (typical worst 21 ps); global route
+06:10 AM detailed route
+07:10 AM STOP: detailed route failed
+make[1]: *** [Makefile:552: do-5_2_route] Error 247
+make: *** [Makefile:552: /home/sam/Geetus2.0/Systole/flow/soc/gemmini/scratchpad/accumulator/AccumulatorSubsystem_hr/results/asap7/AccumulatorSubsystem/base/5_2_route.odb] Error 2

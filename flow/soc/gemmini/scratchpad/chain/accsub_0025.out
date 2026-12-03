@@ -1,0 +1,5 @@
+05:35 PM ACCSUB 0025 SYNTH START
+05:40 PM synthesized; per-pin input budgets carried into 1_synth.sdc: 0
+  1157571 1.75E+05        -        - cells
+   Chip area for top module '\AccumulatorSubsystem': 174666.182092
+05:40 PM ACCSUB 0025 SYNTH DONE

@@ -1,0 +1,22 @@
+submodules: 0 old, 0 new, 0 differ
+top instances identical: True (8)
+boundary internal pins identical: True (2001)
+MACRO SAME
+06:54 PM WP19 START: shell from the 0025 partition on the budgeted fake macro (accsub_fake_abs_v5)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+06:54 PM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+07:23 PM placement, seed 2
+HRSTA wp19_placed SS (clock 900 ps): worst -1407 ps, endpoints with negative slack 5477; hold worst -15 ps
+HRSTA_PATH -1407 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n289
+HRSTA_PATH -604 hr_mvin_last_r$_SDFF_PP0_/QN -> write_norm_q/maybe_full$_SDFFE_PP0N_/D
+HRSTA_PATH -598 hr_mvin_last_r$_SDFF_PP0_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFE_PP0P_/D
+HRSTA_ALL wp19_placed SS hold worst -15 ps over 54 endpoints
+HRSTA_ALL wp19_placed SS setup worst -1407 ps over 5477 endpoints (worst at acc_subsystem/n289)
+HRSTA wp19_placed TT (clock 1000 ps): worst -1091 ps, endpoints with negative slack 12; hold worst -31 ps
+HRSTA_PATH -1091 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n289
+HRSTA_PATH -222 hr_mvin_last_r$_SDFF_PP0_/QN -> write_norm_q/maybe_full$_SDFFE_PP0N_/D
+HRSTA_PATH -221 hr_mvin_last_r$_SDFF_PP0_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFE_PP0P_/D
+HRSTA_ALL wp19_placed TT hold worst -31 ps over 1633 endpoints
+HRSTA_ALL wp19_placed TT setup worst -1091 ps over 12 endpoints (worst at acc_subsystem/n289)
+08:31 PM STOP: placed typical worst -1091 ps at 1000 ps before any repair (the clock tree stage repair recovers a few hundred ps; below -500 it will not close)

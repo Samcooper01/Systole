@@ -1,0 +1,348 @@
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:n1[2]
+	bbox = (0.0000, 2.4720) - (0.0000, 2.4960) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:n5[2]
+	bbox = (0.0000, 5.1600) - (0.0000, 5.1840) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:n7[9]
+	bbox = (0.0000, 10.8240) - (0.0000, 10.8480) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:n11[1]
+	bbox = (0.0000, 18.8400) - (0.0000, 18.8640) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n13[4]
+	bbox = (0.0000, 23.9280) - (0.0000, 23.9520) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n13[13]
+	bbox = (0.0000, 25.2240) - (0.0000, 25.2480) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n32[15]
+	bbox = (0.0000, 69.2880) - (0.0000, 69.3120) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n38[9]
+	bbox = (0.0000, 73.6080) - (0.0000, 73.6320) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n38[11]
+	bbox = (0.0000, 73.8960) - (0.0000, 73.9200) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n464[7]
+	bbox = (0.0000, 177.5760) - (0.0000, 177.6000) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n473[3]
+	bbox = (0.0000, 197.7360) - (0.0000, 197.7600) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:n477[1]
+	bbox = (0.0000, 206.6640) - (0.0000, 206.6880) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_1_io_resp_bits_out_38_bits[14]
+	bbox = (0.0000, 425.4000) - (0.0000, 425.4240) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_1_io_resp_bits_out_48_bits[8]
+	bbox = (0.0000, 447.5280) - (0.0000, 447.5520) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_1_io_resp_bits_out_49_bits[0]
+	bbox = (0.0000, 448.6800) - (0.0000, 448.7040) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_1_io_resp_bits_out_61_bits[6]
+	bbox = (0.0000, 477.2400) - (0.0000, 477.2640) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_1_io_resp_bits_out_82_bits[4]
+	bbox = (0.0000, 525.2880) - (0.0000, 525.3120) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:reader_resp_bits_data[1882]
+	bbox = (689.2210, 303.0480) - (689.2330, 303.0720) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[36]
+	bbox = (689.2330, 37.1760) - (689.2330, 37.2000) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[721]
+	bbox = (689.2330, 135.8160) - (689.2330, 135.8400) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[979]
+	bbox = (689.2330, 173.0160) - (689.2330, 173.0400) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1543]
+	bbox = (689.2330, 254.1840) - (689.2330, 254.2080) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1678]
+	bbox = (689.2330, 273.6240) - (689.2330, 273.6480) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1706]
+	bbox = (689.2330, 277.6560) - (689.2330, 277.6800) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1761]
+	bbox = (689.2330, 285.5760) - (689.2330, 285.6000) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1762]
+	bbox = (689.2330, 285.7200) - (689.2330, 285.7440) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:reader_resp_bits_data[1771]
+	bbox = (689.2330, 287.0640) - (689.2330, 287.0880) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1815]
+	bbox = (689.2330, 293.3520) - (689.2330, 293.3760) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1817]
+	bbox = (689.2330, 293.6400) - (689.2330, 293.6640) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:reader_resp_bits_data[1881]
+	bbox = (689.2330, 302.9040) - (689.2330, 302.9280) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:reader_resp_bits_data[1882]
+	bbox = (689.2330, 303.0480) - (689.2330, 303.0720) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[1883]
+	bbox = (689.2330, 303.1920) - (689.2330, 303.2160) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:reader_resp_bits_data[1995]
+	bbox = (689.2330, 319.3200) - (689.2330, 319.3440) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:reader_resp_bits_data[2010]
+	bbox = (689.2330, 321.4800) - (689.2330, 321.5040) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:n322[11]
+	bbox = (689.2330, 341.4480) - (689.2330, 341.4720) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_1_bits[4]
+	bbox = (16.2480, 0.0000) - (16.2720, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_2_bits[4]
+	bbox = (17.4000, 0.0000) - (17.4240, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_3_bits[1]
+	bbox = (18.1200, 0.0000) - (18.1440, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_3_bits[4]
+	bbox = (18.5520, 0.0000) - (18.5760, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_10_bits[5]
+	bbox = (26.7600, 0.0000) - (26.7840, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_12_bits[5]
+	bbox = (29.0160, 0.0000) - (29.0400, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_17_bits[0]
+	bbox = (34.1040, 0.0000) - (34.1280, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_22_bits[2]
+	bbox = (40.1520, 0.0000) - (40.1760, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_29_bits[4]
+	bbox = (48.4800, 0.0000) - (48.4800, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_29_bits[4]
+	bbox = (48.4800, 0.0000) - (48.4800, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_vsm_io_resp_bits_out_29_bits[4]
+	bbox = (48.5040, 0.0000) - (48.5040, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_vsm_io_resp_bits_out_29_bits[4]
+	bbox = (48.5040, 0.0000) - (48.5040, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0320, 0.6830) - (118.0320, 0.7090) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0320, 0.6830) - (118.0320, 0.7200) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0320, 0.6830) - (118.0560, 0.7090) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0320, 0.6830) - (118.0560, 0.7200) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0560, 0.6830) - (118.0560, 0.7090) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0560, 0.6830) - (118.0560, 0.7200) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6610) - (124.2240, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6610) - (124.2480, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6720) - (124.2240, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6720) - (124.2480, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6830) - (124.2240, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6830) - (124.2240, 0.7070) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6830) - (124.2480, 0.7070) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2480, 0.6610) - (124.2480, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2480, 0.6720) - (124.2480, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2480, 0.6830) - (124.2480, 0.6830) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2480, 0.6830) - (124.2480, 0.7070) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_99_bits[7]
+	bbox = (129.5520, 0.0000) - (129.5520, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_99_bits[7]
+	bbox = (129.5520, 0.0000) - (129.5520, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_99_bits[7]
+	bbox = (129.5760, 0.0000) - (129.5760, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_99_bits[7]
+	bbox = (129.5760, 0.0000) - (129.5760, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_105_bits[5]
+	bbox = (136.1760, 0.0000) - (136.1760, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_vsm_io_resp_bits_out_105_bits[5]
+	bbox = (136.1760, 0.0000) - (136.1760, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_vsm_io_resp_bits_out_105_bits[5]
+	bbox = (136.2000, 0.0000) - (136.2000, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_vsm_io_resp_bits_out_105_bits[5]
+	bbox = (136.2000, 0.0000) - (136.2000, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_data_3_30_bits[6]
+	bbox = (354.7680, 0.0000) - (354.7680, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_data_3_30_bits[6]
+	bbox = (354.7680, 0.0000) - (354.7680, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_data_3_30_bits[6]
+	bbox = (354.7920, 0.0000) - (354.7920, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_data_3_30_bits[6]
+	bbox = (354.7920, 0.0000) - (354.7920, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_data_3_31_bits[0]
+	bbox = (355.0560, 0.0000) - (355.0560, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_data_3_31_bits[0]
+	bbox = (355.0560, 0.0000) - (355.0560, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_data_3_31_bits[0]
+	bbox = (355.0800, 0.0000) - (355.0800, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_data_3_31_bits[0]
+	bbox = (355.0800, 0.0000) - (355.0800, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_0_bits[8]
+	bbox = (357.3360, 0.0000) - (357.3600, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.3760, 0.0000) - (377.3760, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.3760, 0.0000) - (377.3760, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.3760, 0.0000) - (377.3760, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.3760, 0.0000) - (377.3760, 0.0350) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.4000, 0.0000) - (377.4000, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.4000, 0.0000) - (377.4000, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.4000, 0.0000) - (377.4000, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_9_bits[3]
+	bbox = (377.4000, 0.0000) - (377.4000, 0.0350) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_10_bits[10]
+	bbox = (380.6880, 0.0000) - (380.6880, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_10_bits[10]
+	bbox = (380.6880, 0.0000) - (380.6880, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_10_bits[10]
+	bbox = (380.7120, 0.0000) - (380.7120, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_0_10_bits[10]
+	bbox = (380.7120, 0.0000) - (380.7120, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_8_bits[2]
+	bbox = (522.3840, 0.0000) - (522.3840, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_8_bits[2]
+	bbox = (522.3840, 0.0000) - (522.3840, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_8_bits[2]
+	bbox = (522.4080, 0.0000) - (522.4080, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_8_bits[2]
+	bbox = (522.4080, 0.0000) - (522.4080, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_24_bits[2]
+	bbox = (559.2720, 0.0000) - (559.2960, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_28_bits[15]
+	bbox = (570.3600, 0.0000) - (570.3840, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_2_29_bits[7]
+	bbox = (571.5120, 0.0000) - (571.5360, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_16_bits[12]
+	bbox = (616.0080, 0.0000) - (616.0320, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_18_bits[3]
+	bbox = (619.2720, 0.0000) - (619.2960, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_23_bits[8]
+	bbox = (631.5120, 0.0000) - (631.5360, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_24_bits[0]
+	bbox = (632.6640, 0.0000) - (632.6880, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_25_bits[4]
+	bbox = (635.5680, 0.0000) - (635.5680, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_25_bits[4]
+	bbox = (635.5680, 0.0000) - (635.5680, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_25_bits[4]
+	bbox = (635.5920, 0.0000) - (635.5920, 0.0000) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_25_bits[4]
+	bbox = (635.5920, 0.0000) - (635.5920, 0.0280) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:_acc_scale_unit_io_out_bits_full_data_3_25_bits[14]
+	bbox = (637.0320, 0.0000) - (637.0560, 0.0000) on Layer M5
+violation type: Short
+	srcs: net:_vsm_io_resp_bits_out_27_bits[3] net:_vsm_io_resp_bits_out_26_bits[6]
+	bbox = (46.0320, 0.4790) - (46.0560, 0.5630) on Layer M5
+violation type: Short
+	srcs: net:_vsm_io_resp_bits_out_51_bits[4] net:_vsm_io_resp_bits_out_51_bits[3]
+	bbox = (73.8240, 0.3730) - (73.8480, 0.4670) on Layer M5
+violation type: Short
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6610) - (124.2480, 0.6830) on Layer M5
+violation type: Short
+	srcs: obstruction:  obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_95_bits[2]
+	bbox = (124.2240, 0.6720) - (124.2480, 0.6830) on Layer M5
+violation type: Short
+	srcs: net:_vsm_io_resp_bits_out_114_bits[5] net:_vsm_io_resp_bits_out_114_bits[4]
+	bbox = (146.5440, 0.3090) - (146.5680, 0.3970) on Layer M5
+violation type: Short
+	srcs: net:_vsm_io_resp_bits_out_116_bits[1] net:_vsm_io_resp_bits_out_116_bits[0]
+	bbox = (148.2720, 0.3390) - (148.2960, 0.4270) on Layer M5
+violation type: Lef58SpacingEndOfLine
+	srcs: obstruction:  obstruction:  obstruction:  net:_vsm_io_resp_bits_out_89_bits[7]
+	bbox = (118.0320, 0.6830) - (118.0560, 0.7090) on Layer M5

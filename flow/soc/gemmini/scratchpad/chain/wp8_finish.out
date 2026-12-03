@@ -1,0 +1,5 @@
+02:50:14 AM detailed placement again with a 200 um search window (3 resizer buffers had landed on the moved macro)
+03:50:14 AM STOP: detailed placement failed
+[ERROR DPL-0036] Detailed placement failed inside DPL.
+make[1]: *** [Makefile:476: do-3_5_place_dp] Error 1
+make: *** [Makefile:476: /home/sam/Geetus2.0/Systole/flow/_probe/Scratchpad_fake/results/asap7/Scratchpad/base/3_5_place_dp.odb] Error 2

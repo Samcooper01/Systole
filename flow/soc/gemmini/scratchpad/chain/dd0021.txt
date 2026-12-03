@@ -1,0 +1,64 @@
+> +                                                                             // Systole (patch 0021, default off): each scratchpad bank's arbitrated write is
+> +                                                                             // registered before the SRAM; reads refused in the decide and land cycles
+> +                                                                             spad_write_registered: Boolean = false,
+> +      // Systole (patch 0021): with spad_write_registered each bank's arbitrated write (execute, move-in or zero
+> +      // write: address, data, mask, valid) is registered and reaches the SRAM one cycle later, so the
+> +      // arbitration's per-bank selects fan out over the 1024 data bits next to their source instead of across
+> +      // the SRAM row. Reads stay exact: a bank refuses reads in the cycle its write is decided as well as in the
+> +      // cycle the registered write lands (before: only the cycle the write fired), so every read returns what
+> +      // it returned before, at most one cycle later.
+> +      val spad_wr_decided = Wire(Vec(sp_banks, Bool()))
+> +        // reads refused while this bank writes: the cycle the write fires, and with patch 0021 also the cycle it
+> +        // is decided (the bank itself refuses execute reads while a write fires when single-ported)
+> +        val rd_block = if (config.spad_write_registered) spad_wr_decided(i) || bio.write.fire
+> +          else bio.write.fire && config.sp_singleported.B
+> -          !(bio.write.fire && config.sp_singleported.B) &&
+> +          !rd_block &&
+> -        bio.read.req.valid := exread || dmawrite
+> -        ex_read_req.ready := bio.read.req.ready
+> +        bio.read.req.valid := (exread && !(rd_block && config.spad_write_registered.B)) || dmawrite
+> +        ex_read_req.ready := bio.read.req.ready && !(rd_block && config.spad_write_registered.B)
+> -        bio.write.valid := exwrite || dmaread || zerowrite
+> +        // the arbitrated write; with spad_write_registered (patch 0021) it reaches the bank one cycle later
+> +        val wr_valid = Wire(Bool())
+> +        val wr_addr = Wire(UInt(bio.write.addr.getWidth.W))
+> +        val wr_data = Wire(UInt(bio.write.data.getWidth.W))
+> +        val wr_mask = Wire(Vec(bio.write.mask.length, Bool()))
+> +        wr_valid := exwrite || dmaread || zerowrite
+> +        spad_wr_decided(i) := wr_valid
+> -          bio.write.addr := io.srams.write(i).addr
+> -          bio.write.data := io.srams.write(i).data
+> -          bio.write.mask := io.srams.write(i).mask
+> +          wr_addr := io.srams.write(i).addr
+> +          wr_data := io.srams.write(i).data
+> +          wr_mask := io.srams.write(i).mask
+> -          bio.write.addr := laddr.sp_row()
+< +          bio.write.data := mvin_rep_out.bits.out.asUInt
+< +          bio.write.mask := mvin_rep_out.bits.mask take ((spad_w / (aligned_to * 8)) max 1)
+> +          wr_addr := laddr.sp_row()
+> +          wr_data := mvin_rep_out.bits.out.asUInt
+> +          wr_mask := mvin_rep_out.bits.mask take ((spad_w / (aligned_to * 8)) max 1)
+< +          bio.write.addr := zero_writer_rep_out.bits.laddr.sp_row()
+> -          bio.write.data := 0.U
+< +          bio.write.mask := zero_writer_rep_out.bits.mask
+> +          wr_addr := zero_writer_rep_out.bits.laddr.sp_row()
+> +          wr_data := 0.U
+> +          wr_mask := zero_writer_rep_out.bits.mask
+> -          bio.write.addr := DontCare
+> -          bio.write.data := DontCare
+> -          bio.write.mask := DontCare
+> +          wr_addr := DontCare
+> +          wr_data := DontCare
+> +          wr_mask := DontCare
+> +        }
+> +        if (config.spad_write_registered) {
+> +          // plain registers, loaded every cycle (no enable): the bank's write valid never fans out over the data
+> +          bio.write.valid := RegNext(wr_valid, false.B)
+> +          bio.write.addr := RegNext(wr_addr)
+> +          bio.write.data := RegNext(wr_data)
+> +          bio.write.mask := RegNext(wr_mask)
+> +        } else {
+> +          bio.write.valid := wr_valid
+> +          bio.write.addr := wr_addr
+> +          bio.write.data := wr_data
+> +          bio.write.mask := wr_mask

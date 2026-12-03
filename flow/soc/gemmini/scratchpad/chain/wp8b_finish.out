@@ -1,0 +1,35 @@
+04:40:30 AM detailed placement again; stranded resizer buffers moved off the macro and the global-placement blockage removed first
+04:48:58 AM placed; slow-corner gate
+04:49:31 AM GATE DONE; congestion estimate
+RUDY wp8b supply 128.5 um/um2 (M2-M7), 585029 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp8b channel   bins  705  mean 0.13  p50 0.08  p90 0.36  p99 0.66  max 1.20  bins>0.7: 6
+RUDY wp8b left_side bins  204  mean 0.13  p50 0.08  p90 0.32  p99 0.47  max 0.54  bins>0.7: 0
+RUDY wp8b right_side bins  204  mean 0.08  p50 0.02  p90 0.19  p99 0.99  max 1.25  bins>0.7: 4
+RUDY wp8b die       bins 2042  mean 0.13  p50 0.06  p90 0.38  p99 0.79  max 1.25  bins>0.7: 26
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   762  worst   -684.1  reader.beatPacker/buffer[*]$_DFFE_PP_
+FAM   320  worst   -749.8  reader_resp_ram_1_data[*]$_DFFE_PP_
+FAM   288  worst  -1010.0  write_norm_q.ram_ext/Memory[*][*]$_DFFE_PP_
+FAM   275  worst   -763.5  reader_resp_ram_0_data[*]$_DFFE_PP_
+FAM   205  worst   -701.0  writer_req_writer_req_q.ram_ext/Memory[*][*]$_DFFE_PP_
+FAM    87  worst   -676.3  writer/tlb_q.ram[*]$_DFFE_PP_
+FAM    32  worst   -742.5  reader.core/req_vaddr[*]$_DFFE_PP_
+FAM    12  worst  -1221.8  acc_subsystem
+FAM     4  worst   -657.1  writer/req_vaddr[*]$_DFFE_PP_
+FAILING beyond -900 ps (gate): 308 endpoints
+CAUSE 4 OTHER                                                           308 endpoints  worst  -1222 ps
+EVICT moved 39747 standard cells off macros
+04:51:01 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 10722; beyond -700: 431
+GHZ   4055 worst   -764  reader_resp_ram_N_data[*]$_DFFE_PP_
+GHZ   2048 worst   -684  reader.beatPacker/buffer[*]$_DFFE_PP_
+GHZ   1892 worst   -701  writer_req_writer_req_q.ram_ext/Memory[*][*]$_DFFE_PP_
+GHZ    957 worst   -536  spad_mems_0.q/ram[*]$_DFFE_PP_
+GHZ    584 worst   -517  spad_mems_1.q/ram[*]$_DFFE_PP_
+GHZ    501 worst   -608  reader_resp_ram_N_mask_N$_DFFE_PP_
+GHZ    288 worst   -954  write_norm_q.ram_ext/Memory[*][*]$_DFFE_PP_
+GHZ    137 worst   -676  writer/tlb_q.ram[*]$_DFFE_PP_
+GHZ     38 worst   -742  reader.core/req_vaddr[*]$_DFFE_PP_
+GHZ     32 worst   -657  writer/req_vaddr[*]$_DFFE_PP_
+GHZ     24 worst   -583  reader_resp_ram_N_addr[*]$_DFFE_PP_
+04:53:39 AM WP8B DONE

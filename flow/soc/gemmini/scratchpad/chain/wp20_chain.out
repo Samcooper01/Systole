@@ -1,0 +1,53 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+08:41 PM WP20 START: shell from the 0025 partition on the budgeted fake macro (accsub_fake_abs_v6)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+08:41 PM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+09:07 PM placement, seed 2
+HRSTA wp20_placed SS (clock 900 ps): worst -914 ps, endpoints with negative slack 8918; hold worst -15 ps
+HRSTA_PATH -914 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[18]$_DFFE_PP_/D
+HRSTA_PATH -913 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[38]$_DFFE_PP_/D
+HRSTA_PATH -910 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[30]$_DFFE_PP_/D
+HRSTA_ALL wp20_placed SS hold worst -15 ps over 2026 endpoints
+HRSTA_ALL wp20_placed SS setup worst -914 ps over 8918 endpoints (worst at dma_read_pipe/ram[18]$_DFFE_PP_/D)
+HRSTA wp20_placed TT (clock 1000 ps): worst -356 ps, endpoints with negative slack 1697; hold worst -32 ps
+HRSTA_PATH -356 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[38]$_DFFE_PP_/D
+HRSTA_PATH -355 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[18]$_DFFE_PP_/D
+HRSTA_PATH -354 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[30]$_DFFE_PP_/D
+HRSTA_ALL wp20_placed TT hold worst -32 ps over 3652 endpoints
+HRSTA_ALL wp20_placed TT setup worst -356 ps over 1697 endpoints (worst at dma_read_pipe/ram[38]$_DFFE_PP_/D)
+10:00 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1627 left_strip 1616 sram_gap01 1616 sram_gap23 1635 sram_bottom 1623 sram_gap12 1616 acc 1650
+[INFO RSZ-0032] Inserted 14203 hold buffers.
+HRSTA wp20_cts SS (clock 900 ps): worst -723 ps, endpoints with negative slack 7325; hold worst -108 ps
+HRSTA_PATH -723 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D
+HRSTA_PATH -720 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/maybe_full$_SDFFE_PP0N_/D
+HRSTA_PATH -716 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFE_PP0P_/D
+HRSTA_ALL wp20_cts SS hold worst -108 ps over 4044 endpoints
+HRSTA_ALL wp20_cts SS setup worst -723 ps over 7325 endpoints (worst at write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D)
+HRSTA wp20_cts TT (clock 1000 ps): worst -331 ps, endpoints with negative slack 34; hold worst -118 ps
+HRSTA_PATH -331 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D
+HRSTA_PATH -326 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFE_PP0P_/D
+HRSTA_PATH -325 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/maybe_full$_SDFFE_PP0N_/D
+HRSTA_ALL wp20_cts TT hold worst -118 ps over 4138 endpoints
+HRSTA_ALL wp20_cts TT setup worst -331 ps over 34 endpoints (worst at write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D)
+10:38 PM typical-corner hold repair
+HOLD_TT before: hold worst -118 ps over 4138 endpoints; setup worst -331 ps
+[INFO RSZ-0046] Found 4138 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 32774 hold buffers.
+HOLD_TT after: hold worst 0 ps over 19 endpoints; setup worst -331 ps
+10:43 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp20_final SS (clock 900 ps): worst -723 ps, endpoints with negative slack 7325; hold worst -0 ps
+HRSTA_PATH -723 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D
+HRSTA_PATH -720 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/maybe_full$_SDFFE_PP0N_/D
+HRSTA_PATH -716 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFE_PP0P_/D
+HRSTA_ALL wp20_final SS hold worst -0 ps over 1 endpoints
+HRSTA_ALL wp20_final SS setup worst -723 ps over 7325 endpoints (worst at write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D)
+HRSTA wp20_final TT (clock 1000 ps): worst -331 ps, endpoints with negative slack 34; hold worst -0 ps
+HRSTA_PATH -331 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D
+HRSTA_PATH -326 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFE_PP0P_/D
+HRSTA_PATH -325 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> write_norm_q/maybe_full$_SDFFE_PP0N_/D
+HRSTA_ALL wp20_final TT hold worst -0 ps over 19 endpoints
+HRSTA_ALL wp20_final TT setup worst -331 ps over 34 endpoints (worst at write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D)
+10:52 PM WP20 DONE

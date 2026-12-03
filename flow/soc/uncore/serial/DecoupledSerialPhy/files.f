@@ -1,0 +1,15 @@
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/fabric/async/AsyncResetSynchronizerPrimitiveShiftReg_d3_i0.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/fabric/async/AsyncResetSynchronizerShiftReg_w1_d3_i0_1.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/fabric/async/AsyncValidSync.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/AsyncQueue.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/AsyncQueueSink_Phit.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/AsyncQueueSource_Phit.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/AsyncResetSynchronizerShiftReg_w4_d3_i0.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/ClockCrossingReg_w32.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/DecoupledSerialPhy.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/FlitToPhit_f32_p32.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/PhitArbiter_p32_f32_n5.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/PhitDemux_p32_f32_n5.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/PhitToFlit_p32_f32.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/Queue8_Flit.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/serial/ram_flit_8x32.sv

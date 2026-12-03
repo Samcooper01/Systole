@@ -1,0 +1,109 @@
+{
+  "run_id": "01-rocket-trim/00-default",
+  "date": "2026-08-08",
+  "stage": "A",
+  "campaign": "rocket-trim",
+  "hypothesis": "Full-characterization baseline: default Rocket (fat core) + default Gemmini (16x16 int8 array) builds, runs a real matmul correctly, and is measured. Every trim in this campaign is gated against this row.",
+  "baseline_ref": "self",
+
+  "config": {
+    "base": "AbstractConfig",
+    "core": "WithNBigCores(1)",
+    "accelerator": "DefaultGemminiConfig",
+    "delta_from_previous": "origin: default Rocket + Gemmini (16x16 systolic array), SystemBusWidth 128",
+    "params": {
+      "gemmini_mesh": "16x16 (meshRows=16, meshColumns=16, tileRows=1, tileColumns=1)",
+      "gemmini_input_type": "int8",
+      "isa": "rv64imafdc (full FPU present)",
+      "l1_icache": "16 KB, 64 sets",
+      "l1_dcache": "16 KB, 64 sets",
+      "l2": "512 KB, 1024 sets, 12 MSHRs",
+      "system_bus_width_bits": 128
+    }
+  },
+
+  "provenance": {
+    "chipyard_version": "1.11.0",
+    "repo_commit": "TODO",
+    "seed": 0,
+    "tool_versions": { "sim": "verilator (chipyard .conda-env)" }
+  },
+
+  "durations_sec": {
+    "_comment": "wall-clock TOOL cost per stage (not chip performance)",
+    "config": 3,
+    "build": 840,
+    "sim": 3387,
+    "synth": null,
+    "pnr": null
+  },
+
+  "gates": {
+    "functional": "PASS",
+    "software_runs_on_isa": "PASS",
+    "no_hang": "PASS",
+    "cycles_not_worse": "n/a",
+    "utilization_held": "n/a",
+    "bandwidth_held": "n/a",
+    "fmax_closes_target": "TODO"
+  },
+
+  "workload": {
+    "kernel": "gemmini matmul: tiled_matmul_ws_perf (perf) + matmul_ws (correctness)",
+    "shape": "128 x 256 x 256 (I x J x K), perf test",
+    "regime": "prefill (dense matmul)",
+    "precision": "int8"
+  },
+
+  "functional": {
+    "suite": "matmul_ws (all activation/scale/operand combinations) + tiled_matmul_ws_perf",
+    "tests_passed": 1,
+    "tests_total": 1,
+    "reference": "gemmini self-check (in-test CPU golden)",
+    "match": "bit-exact",
+    "completed": true
+  },
+
+  "performance": {
+    "total_cycles": 37491,
+    "array_utilization_pct": 87,
+    "mfu_pct": 87,
+    "dma_bytes_read": 557056,
+    "dma_bytes_written": 32768,
+    "dma_bytes_total": 589824,
+    "bytes_per_cycle": 15.73,
+    "sustained_bandwidth_gbps": null,
+    "bandwidth_note": "measured as bytes/cycle from Gemmini DMA counters; gbps = bytes_per_cycle x frequency, pending synthesis Fmax; Verilator memory is idealized so this is DMA-path bandwidth, not realistic DRAM"
+  },
+
+  "area": {
+    "source": "TODO",
+    "total_mm2": null,
+    "core_mm2": null,
+    "core_share_pct": null
+  },
+
+  "timing": {
+    "target_mhz": null,
+    "fmax_mhz": null,
+    "closed": null
+  },
+
+  "power": {
+    "source": "TODO",
+    "total_mw": null,
+    "core_mw": null,
+    "core_share_pct": null
+  },
+
+  "figure_of_merit": {
+    "tops": null,
+    "tops_per_w": null,
+    "tokens_per_s": null,
+    "tokens_per_s_per_w": null,
+    "energy_per_token_nj": null
+  },
+
+  "decision": "keep",
+  "notes": "Baseline up: 128x256x256 int8 matmul, 37491 cycles, 87% array utilization (ideal 32768). DMA: 557056 B read + 32768 B written = 589824 B total, 15.7 B/cycle (GB/s pending synthesis frequency). matmul_ws correctness PASS. Sim wall-clock: perf 1449 s + correctness 1938 s. build ~840 s (approx, manual build). PPA pending synthesis (Stage B)."
+}

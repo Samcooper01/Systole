@@ -1,0 +1,56 @@
+10:47:32 AM wp11_s2phi START: patch 0024 (half-rate DMA), global placement random seed 2, variant phi (MAX_PLACE_STEP_COEF=1.03)
+10:47:33 AM global placement with the fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 18952 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 57348 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 18331 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 98675 insts
+UNFENCE removed 6 groups, 6 regions, released 184820 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  884/ 895/ 899  x p5/p50/p95 =  457/ 469/ 496
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  907/ 956/1041  x p5/p50/p95 =  563/ 669/ 761
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  851/ 879/ 898  x p5/p50/p95 =  509/ 667/ 734
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1006/1030/1042  x p5/p50/p95 =  323/ 361/ 430
+reader FLOPS                       n=  9914  y p5/p50/p95 =  785/ 955/1042  x p5/p50/p95 =  810/ 844/ 904
+read_issue_q FLOPS                 n=   257  y p5/p50/p95 =  805/ 830/ 866  x p5/p50/p95 =  813/ 816/ 821
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  901/ 919/ 937  x p5/p50/p95 =  162/ 166/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  874/ 877/ 880  x p5/p50/p95 =  780/ 784/ 788
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  841/ 873/ 895  x p5/p50/p95 =  747/ 769/ 802
+11:30:49 AM detailed placement
+EVICT moved 19529 standard cells off macros
+EVICT removed 1 placement blockages before detailed placement
+11:48:42 AM placed; slow-corner worst register-to-register paths (two-cycle paths inside the region)
+PLACE_R2R -1274.1 hr_phase$_SDFF_PP0_/QN -> write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/D
+PLACE_R2R -1270.2 hr_phase$_SDFF_PP0_/QN -> write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_/D
+PLACE_R2R -1267.3 hr_phase$_SDFF_PP0_/QN -> write_norm_q/enq_ptr_value[1]$_SDFFCE_PP0P_/D
+PLACE_R2R -1265.3 hr_phase$_SDFF_PP0_/QN -> write_norm_q/maybe_full$_SDFFCE_PP0P_/D
+PLACE_R2R -1263.2 hr_phase$_SDFF_PP0_/QN -> write_norm_q/enq_ptr_value[0]$_SDFFCE_PP0P_/D
+PLACE_R2R -969.0 hr_phase$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+PLACE_R2R -962.5 mvin_scale_acc_out_deq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n257[8]
+PLACE_R2R -939.9 hr_phase$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/ce_in
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM  1385  worst   -780.3  reader_resp_ram_1_data[*]$_DFFE_PP_
+FAM   296  worst   -693.1  reader/beatPacker/buffer[*]$_DFFE_PP_
+FAM   200  worst   -678.4  reader_resp_ram_0_data[*]$_DFFE_PP_
+FAM    15  worst   -962.5  acc_subsystem
+FAM     4  worst   -646.0  writer_req_q/ram_0_data[*]$_DFFE_PP_
+FAM     4  worst   -645.9  writer_req_q/ram_1_data[*]$_DFFE_PP_
+FAM     3  worst   -734.0  bank_ios_2_write_data_REG[*]$_DFF_P_
+FAM     2  worst  -1267.3  write_norm_q/enq_ptr_value[*]$_SDFFCE_PP0P_
+FAM     2  worst   -969.0  spad_mems_2.mem.mem_ext/phys
+11:50:02 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 12275; beyond -700: 99
+GHZ   3577 worst   -735  reader_resp_ram_N_data[*]$_DFFE_PP_
+GHZ   2048 worst   -708  reader/beatPacker/buffer[*]$_DFFE_PP_
+GHZ   1022 worst   -599  dma_read_pipe_2/ram[*]$_DFFE_PP_
+GHZ    937 worst   -598  spad_mems_3.q/ram[*]$_DFFE_PP_
+GHZ    641 worst   -651  writer_req_q/ram_N_data[*]$_DFFE_PP_
+GHZ    549 worst   -606  mvin_scale_acc_out_ram_N_out_N_bits[*]$_DFFE_PP_
+GHZ    498 worst   -700  reader_resp_ram_N_mask_N$_DFFE_PP_
+GHZ    433 worst   -519  spad_mems_2.q/ram[*]$_DFFE_PP_
+GHZ    348 worst   -519  dma_read_pipe/ram[*]$_DFFE_PP_
+GHZ    227 worst   -720  bank_ios_N_write_data_REG[*]$_DFF_P_
+GHZ    220 worst   -643  reader/xactTracker/entries_N_bits_scale[*]$_DFFE_PP_
+GHZ    220 worst   -563  reader/xactTracker/entries_N_bits_len[*]$_DFFE_PP_
+GHZ    217 worst   -642  reader/xactTracker/entries_N_bits_repeats[*]$_DFFE_PP_
+12:12:28 PM wp11_s2phi DONE

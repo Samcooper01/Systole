@@ -1,0 +1,11 @@
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/accumulator/AccumulatorScale.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/accumulator/Pipeline_2.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/accumulator/RecFNToRecFN_128.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/accumulator/RecFNToRecFN_384.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/accumulator/RoundAnyRawFNToRecFN_ie5_is11_oe4_os4.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/accumulator/RoundAnyRawFNToRecFN_ie8_is24_oe5_os11.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/systolic/MulFullRawFN_128.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/systolic/MulRawFN_128.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/systolic/MulRecFN_128.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/systolic/RoundAnyRawFNToRecFN_ie5_is13_oe5_os11.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/systolic/RoundRawFNToRecFN_e5_s11.sv

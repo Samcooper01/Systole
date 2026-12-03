@@ -1,0 +1,11 @@
+# Systole: detokenize. Turn the generated token numbers back into text.
+# Stage 6 of the inference loop.
+# render:  d2 detokenize.d2 detokenize.svg
+direction: down
+
+ids: "generated token numbers\n(Paris, period, end)" {shape: text}
+strip: "drop control tokens\n(remove the end token)"
+detok: "detokenize\nlook up each token's text piece and join\n(the reverse of tokenize)"
+text: "reply text: \"Paris.\"" {shape: text}
+
+ids -> strip -> detok -> text

@@ -1,0 +1,50 @@
+parent Scratchpad enable hr_ce
+instance reader StreamReader enable hr_ce_reader
+instance writer StreamWriter enable hr_ce_writer
+instance zero_writer ZeroWriter enable hr_ce_zero_writer
+instance zero_writer_pixel_repeater PixelRepeater enable hr_ce_zero_writer_pixel_repeater
+instance mvin_scale_pixel_repeater PixelRepeater_1 enable hr_ce_mvin_scale_pixel_repeater
+instance read_issue_q Queue2_ScratchpadMemReadRequest enable hr_ce_read_issue_q
+instance write_dispatch_q_q Queue2_ScratchpadMemWriteRequest enable hr_ce_write_dispatch_q_q
+instance write_issue_q Queue2_ScratchpadMemWriteRequest enable hr_ce_write_issue_q
+instance dma_read_pipe Queue1_ScratchpadReadResp_4 enable hr_ce_dma_read_pipe
+instance dma_read_pipe_1 Queue1_ScratchpadReadResp_4 enable hr_ce_dma_read_pipe_1
+instance dma_read_pipe_2 Queue1_ScratchpadReadResp_4 enable hr_ce_dma_read_pipe_2
+instance dma_read_pipe_3 Queue1_ScratchpadReadResp_4 enable hr_ce_dma_read_pipe_3
+module Arbiter2_TLBundleAWithInfo combinational
+module Arbiter3_TLBundleAWithInfo combinational
+module BeatMerger gated
+module CompareRecFN combinational
+module PixelRepeater gated
+module PixelRepeater_1 gated
+module Queue1_ScratchpadReadResp_4 gated
+module Queue1_TLBundleAWithInfo gated
+module Queue1_TLBundleAWithInfo_2 gated
+module Queue1_TLBundleAWithInfo_3 gated
+module Queue2_ScratchpadMemReadRequest gated
+module Queue2_ScratchpadMemWriteRequest gated
+module RecFNToRecFN combinational
+module StreamReader gated
+module StreamReaderCore gated
+module StreamWriter gated
+module XactTracker gated
+module ZeroWriter gated
+module ram_2x244 gated
+module ram_2x319 gated
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/BeatMerger.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/BeatMerger.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/PixelRepeater.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/PixelRepeater.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/PixelRepeater_1.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/PixelRepeater_1.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Queue1_ScratchpadReadResp_4.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Queue1_ScratchpadReadResp_4.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Queue1_TLBundleAWithInfo.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Queue1_TLBundleAWithInfo.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Queue1_TLBundleAWithInfo_2.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Queue1_TLBundleAWithInfo_2.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Queue1_TLBundleAWithInfo_3.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Queue1_TLBundleAWithInfo_3.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Queue2_ScratchpadMemReadRequest.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Queue2_ScratchpadMemReadRequest.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Queue2_ScratchpadMemWriteRequest.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Queue2_ScratchpadMemWriteRequest.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/Scratchpad.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/Scratchpad.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/StreamReader.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/StreamReader.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/StreamReaderCore.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/StreamReaderCore.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/StreamWriter.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/StreamWriter.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/XactTracker.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/XactTracker.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/ZeroWriter.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/ZeroWriter.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/ram_2x244.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/ram_2x244.sv
+changed /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/gen-collateral/ram_2x319.sv -> /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckHalfRateConfig/hr_region/ram_2x319.sv

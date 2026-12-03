@@ -1,0 +1,18 @@
+# Systole: the decoder-only Large Language Model inference loop (the front-page map).
+# From a prompt to a reply. Every stage gets its own detailed diagram over time.
+# render:  d2 inference-loop.d2 inference-loop.svg
+direction: down
+
+prompt: "prompt text" {shape: text}
+tokenize: tokenize
+embed: embed
+prefill: "prefill\nrun the whole prompt through the N blocks,\nfill the Key/Value cache"
+predict: "predict next token\nlast vector, then head, then softmax, then sample"
+check: "end token or length limit?" {shape: diamond}
+detokenize: detokenize
+reply: "reply text" {shape: text}
+
+prompt -> tokenize -> embed -> prefill -> predict -> check
+check -> predict: "no: append the token and run it\nthrough the N blocks using the cache" {style.stroke: "#a5641f"}
+check -> detokenize: "yes"
+detokenize -> reply

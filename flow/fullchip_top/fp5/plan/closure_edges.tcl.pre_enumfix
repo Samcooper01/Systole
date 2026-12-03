@@ -1,0 +1,44 @@
+# 2026-11-17: clock plan closure, one round. Applies the plan (PLANFILE) and its exceptions in full static timing
+# (typical corner, ideal clocks, no wires), then writes every setup path with slack below TSET and every hold path
+# with slack below -HB as constraint-graph edges with their ZERO-SKEW slack (setup: s0 = s - (L_cap - L_launch);
+# hold: h0 = h - (L_launch - L_cap)), so the next solve sees exactly what this plan violated. Outputs
+# OUT_max.tsv and OUT_min.tsv (launch, capture, slack) and summary lines "CLOSURE ...".
+source $::env(ORFS)/flow/platforms/asap7/liberty_suppressions.tcl
+foreach l $::env(TT_LIBS) { read_liberty $l }
+# (2026-11-17) minimum-analysis macro libraries (flow/common/write_min_model.sh): earliest clock-to-output and feedthrough delays, for honest hold
+if {[info exists ::env(TT_MINLIBS)]} { foreach l $::env(TT_MINLIBS) { read_liberty -min $l } }
+read_db $::env(ODB)
+if {[info exists ::env(PRE)]} { source $::env(PRE) }
+read_sdc $::env(SDC)
+if {[info exists ::env(CASE_SDC)]} { source $::env(CASE_SDC) }
+source $::env(PLAN)/plan_exceptions.sdc
+proc node {pin} { if {[catch {set c [get_cells -of_objects $pin]}] || [llength $c] == 0} { return PORT }; return [get_full_name $c] }
+set L [dict create]; set n 0
+set f [open $::env(PLANFILE)]; gets $f
+while {[gets $f line] >= 0} {
+  lassign [split $line \t] nd lat mac
+  if {abs($lat) < 0.5} { continue }
+  dict set L $nd $lat
+  set c [get_cells $nd]; set cps [get_pins -of_objects $c -filter "is_register_clock"]
+  if {[llength $cps]} { set_clock_latency $lat $cps; incr n }
+}
+close $f
+proc lat {nd} { if {[dict exists $::L $nd]} { return [dict get $::L $nd] }; return 0.0 }
+puts "CLOSURE latencies applied: $n"
+report_worst_slack -max -digits 1
+report_worst_slack -min -digits 1
+set TSET $::env(TSET); set HB $::env(HB)
+foreach {mode lim} [list max $TSET min [expr {-$HB}]] {
+  set E [dict create]; set np 0
+  foreach p [find_timing_paths -path_delay $mode -slack_max $lim -group_path_count 1000000 -endpoint_path_count $::env(KPER) -unique_paths_to_endpoint] {
+    set a [node [get_property $p startpoint]]; set b [node [get_property $p endpoint]]
+    if {$a eq "PORT" || $b eq "PORT"} { continue }
+    set s [get_property $p slack]; if {$s eq "" || $s > 1e29} { continue }
+    incr np
+    if {$mode eq "max"} { set s0 [expr {$s - ([lat $b] - [lat $a])}] } else { set s0 [expr {$s - ([lat $a] - [lat $b])}] }
+    set k "$a\t$b"; if {![dict exists $E $k] || $s0 < [dict get $E $k]} { dict set E $k $s0 }
+  }
+  set o [open $::env(OUT)_$mode.tsv w]; dict for {k s} $E { puts $o "$k\t[format %.1f $s]" }; close $o
+  puts "CLOSURE $mode: paths below limit $np, edges [dict size $E]"
+}
+exit

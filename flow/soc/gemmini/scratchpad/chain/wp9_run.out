@@ -1,0 +1,55 @@
+05:06:25 AM WP9 START: patch 0023, full clean, synthesis, floorplan v4
+05:29:39 AM synthesis + floorplan v4 ok; RegQueue instances in the synthesized shell: 5623
+05:29:39 AM global placement with four fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 19073 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 54013 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 23255 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 94650 insts
+UNFENCE removed 6 groups, 6 regions, released 182519 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  886/ 896/ 899  x p5/p50/p95 =  457/ 475/ 533
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  907/ 927/1039  x p5/p50/p95 =  569/ 684/ 768
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  840/ 879/ 898  x p5/p50/p95 =  520/ 682/ 735
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1011/1031/1042  x p5/p50/p95 =  322/ 368/ 443
+reader FLOPS                       n=  9849  y p5/p50/p95 =  745/ 942/1042  x p5/p50/p95 =  810/ 856/ 911
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 =  745/ 745/ 745  x p5/p50/p95 =  832/ 857/ 880
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  923/ 936/ 951  x p5/p50/p95 =  155/ 165/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  765/ 772/ 788  x p5/p50/p95 =  804/ 804/ 804
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  814/ 858/ 894  x p5/p50/p95 =  747/ 767/ 801
+06:02:21 AM write path, pixel repeater (channel) and reader (right strip, x p5 810) in place; detailed placement
+06:16:26 AM placed; slow-corner gate
+06:16:59 AM GATE DONE; congestion estimate
+RUDY wp9 supply 128.5 um/um2 (M2-M7), 588738 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp9  channel   bins  705  mean 0.11  p50 0.05  p90 0.34  p99 0.54  max 0.60  bins>0.7: 0
+RUDY wp9  left_side bins  204  mean 0.12  p50 0.05  p90 0.36  p99 0.60  max 0.66  bins>0.7: 0
+RUDY wp9  right_side bins  204  mean 0.14  p50 0.03  p90 0.45  p99 0.95  max 1.02  bins>0.7: 12
+RUDY wp9  die       bins 2042  mean 0.13  p50 0.06  p90 0.38  p99 0.85  max 1.09  bins>0.7: 37
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   951  worst  -1379.4  writer_req_q/ram_0_data[*]$_DFFE_PP_
+FAM   931  worst  -1362.2  writer_req_q/ram_1_data[*]$_DFFE_PP_
+FAM    43  worst   -749.6  writer/tlb_q.ram[*]$_DFFE_PP_
+FAM    37  worst  -1206.8  acc_subsystem
+FAM    23  worst   -755.4  reader.core/req_vaddr[*]$_DFFE_PP_
+FAM     2  worst   -819.2  write_norm_q/enq_ptr_value[*]$_SDFFE_PP0P_
+FAM     1  worst  -1060.6  mvin_scale_acc_out_deq_ptr$_SDFF_PP0_
+FAM     1  worst  -1095.9  mvin_rep_out_deq_ptr$_SDFF_PP0_
+FAM     1  worst   -892.8  reader_resp_maybe_full$_SDFFE_PP0N_
+FAILING beyond -900 ps (gate): 1399 endpoints
+CAUSE 4 OTHER                                                          1399 endpoints  worst  -1379 ps
+EVICT moved 44085 standard cells off macros
+EVICT removed 1 placement blockages before detailed placement
+06:18:27 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 7031; beyond -700: 2152
+GHZ   2048 worst  -1333  writer_req_q/ram_N_data[*]$_DFFE_PP_
+GHZ   2048 worst   -700  reader.beatPacker/buffer[*]$_DFFE_PP_
+GHZ   1655 worst   -602  reader_resp_ram_N_data[*]$_DFFE_PP_
+GHZ    506 worst   -513  spad_mems_0.q/ram[*]$_DFFE_PP_
+GHZ    268 worst  -1207  acc_subsystem
+GHZ    144 worst   -750  writer/tlb_q.ram[*]$_DFFE_PP_
+GHZ    128 worst   -597  dma_read_pipe_1/ram[*]$_DFFE_PP_
+GHZ     38 worst   -755  reader.core/req_vaddr[*]$_DFFE_PP_
+GHZ     32 worst   -681  writer/req_vaddr[*]$_DFFE_PP_
+GHZ     21 worst   -494  reader.xactTracker/entries_N_bits_bytes_to_read[*]$_DFFE_PP_
+GHZ     16 worst   -675  reader.io_resp_bits_len_r[*]$_DFFE_PP_
+06:24:21 AM WP9 DONE

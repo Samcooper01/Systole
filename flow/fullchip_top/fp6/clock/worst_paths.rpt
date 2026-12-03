@@ -1,0 +1,1004 @@
+Startpoint: system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.clint_domain.intsource.reg_0.io_q[1]$_DFF_PN0_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6782  6782   clock network delay (propagated)
+          34     0  6782 ^ system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    74    67  6848 v system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    16    25  6873 v load_slew136895/Y (BUFx6f_ASAP7_75t_SL)
+     1    13    25  6899 v wire136894/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  6928 v wire136893/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    31  6958 v wire136892/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    35  6994 v wire136891/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7028 v wire136890/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7062 v wire136889/Y (BUFx8_ASAP7_75t_SL)
+     2    15    35  7097 v wire136888/Y (BUFx8_ASAP7_75t_SL)
+     1    14    28  7125 v wire136887/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7153 v wire136886/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7181 v wire136885/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  7210 v wire136884/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    34  7244 v wire136883/Y (BUFx8_ASAP7_75t_SL)
+     1    15    35  7279 v wire136882/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7313 v wire136881/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7348 v wire136880/Y (BUFx8_ASAP7_75t_SL)
+     2    15    34  7382 v wire136879/Y (BUFx8_ASAP7_75t_SL)
+     6    81    45  7427 ^ _0731322_/Y (INVx2_ASAP7_75t_SL)
+     5    14    27  7454 ^ load_slew99477/Y (BUFx12f_ASAP7_75t_SL)
+     2    18    23  7478 ^ _0731323_/Y (BUFx3_ASAP7_75t_SL)
+     3    12    16  7494 ^ load_slew82054/Y (BUFx16f_ASAP7_75t_SL)
+     3    15    48  7542 ^ wire82051/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    58  7600 ^ _0731324_/Y (BUFx8_ASAP7_75t_SL)
+     2    15    17  7617 ^ wire80790/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    44  7661 ^ wire80783/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    85  7746 ^ wire80782/Y (BUFx16f_ASAP7_75t_SL)
+     4    22    85  7831 ^ wire80781/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    91  7922 ^ wire80780/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    84  8006 ^ wire80779/Y (BUFx16f_ASAP7_75t_SL)
+     3    21    84  8091 ^ wire80778/Y (BUFx16f_ASAP7_75t_SL)
+     2    39    96  8187 ^ _0731325_/Y (BUFx8_ASAP7_75t_SL)
+     1    17    48  8235 ^ wire76975/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    86  8321 ^ wire76974/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    87  8408 ^ wire76973/Y (BUFx16f_ASAP7_75t_SL)
+     7    21    85  8493 ^ wire76972/Y (BUFx16f_ASAP7_75t_SL)
+     3    20    87  8580 ^ wire76971/Y (BUFx16f_ASAP7_75t_SL)
+     1    20    87  8667 ^ wire76970/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    50  8717 ^ wire76969/Y (BUFx16f_ASAP7_75t_SL)
+          39    11  8728 ^ system.clint_domain.intsource.reg_0.io_q[1]$_DFF_PN0_/RESETN (DFFASRHQNx1_ASAP7_75t_SL)
+                    8728   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              6639  7639   clock network delay (propagated)
+                69  7708   clock reconvergence pessimism
+                    7708 ^ system.clint_domain.intsource.reg_0.io_q[1]$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+                 9  7717   library recovery time
+                    7717   data required time
+----------------------------------------------------------------
+                    7717   data required time
+                   -8728   data arrival time
+----------------------------------------------------------------
+                   -1011   slack (VIOLATED)
+
+
+Startpoint: system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.plic_domain.intsource.reg_0.io_q$_DFF_PN0_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6782  6782   clock network delay (propagated)
+          34     0  6782 ^ system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    74    67  6848 v system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    16    25  6873 v load_slew136895/Y (BUFx6f_ASAP7_75t_SL)
+     1    13    25  6899 v wire136894/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  6928 v wire136893/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    31  6958 v wire136892/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    35  6994 v wire136891/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7028 v wire136890/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7062 v wire136889/Y (BUFx8_ASAP7_75t_SL)
+     2    15    35  7097 v wire136888/Y (BUFx8_ASAP7_75t_SL)
+     1    14    28  7125 v wire136887/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7153 v wire136886/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7181 v wire136885/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  7210 v wire136884/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    34  7244 v wire136883/Y (BUFx8_ASAP7_75t_SL)
+     1    15    35  7279 v wire136882/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7313 v wire136881/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7348 v wire136880/Y (BUFx8_ASAP7_75t_SL)
+     2    15    34  7382 v wire136879/Y (BUFx8_ASAP7_75t_SL)
+     6    81    45  7427 ^ _0731322_/Y (INVx2_ASAP7_75t_SL)
+     5    14    27  7454 ^ load_slew99477/Y (BUFx12f_ASAP7_75t_SL)
+     2    18    23  7478 ^ _0731323_/Y (BUFx3_ASAP7_75t_SL)
+     3    12    16  7494 ^ load_slew82054/Y (BUFx16f_ASAP7_75t_SL)
+     3    15    48  7542 ^ wire82051/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    58  7600 ^ _0731324_/Y (BUFx8_ASAP7_75t_SL)
+     2    15    17  7617 ^ wire80790/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    44  7661 ^ wire80783/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    85  7746 ^ wire80782/Y (BUFx16f_ASAP7_75t_SL)
+     4    22    85  7831 ^ wire80781/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    91  7922 ^ wire80780/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    84  8006 ^ wire80779/Y (BUFx16f_ASAP7_75t_SL)
+     3    21    84  8091 ^ wire80778/Y (BUFx16f_ASAP7_75t_SL)
+     2    39    96  8187 ^ _0731325_/Y (BUFx8_ASAP7_75t_SL)
+     1    17    48  8235 ^ wire76975/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    86  8321 ^ wire76974/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    87  8408 ^ wire76973/Y (BUFx16f_ASAP7_75t_SL)
+     7    21    85  8493 ^ wire76972/Y (BUFx16f_ASAP7_75t_SL)
+     3    20    87  8580 ^ wire76971/Y (BUFx16f_ASAP7_75t_SL)
+     1    20    87  8667 ^ wire76970/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    50  8717 ^ wire76969/Y (BUFx16f_ASAP7_75t_SL)
+          42    12  8729 ^ system.plic_domain.intsource.reg_0.io_q$_DFF_PN0_/RESETN (DFFASRHQNx1_ASAP7_75t_SL)
+                    8729   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              6640  7640   clock network delay (propagated)
+                69  7709   clock reconvergence pessimism
+                    7709 ^ system.plic_domain.intsource.reg_0.io_q$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+                11  7720   library recovery time
+                    7720   data required time
+----------------------------------------------------------------
+                    7720   data required time
+                   -8729   data arrival time
+----------------------------------------------------------------
+                   -1009   slack (VIOLATED)
+
+
+Startpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_122_0_bits[15]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6776  6776   clock network delay (propagated)
+           8     0  6776 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_122_0_bits[15]$_DFF_P_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    45    48  6823 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_122_0_bits[15]$_DFF_P_/QN (DFFHQNx1_ASAP7_75t_SL)
+     1    14     8  6831 v _1369870_/Y (INVx4_ASAP7_75t_SL)
+     1     7    15  6846 v wire82966/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6859 v wire82965/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6873 v wire82964/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6886 v wire82963/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6899 v wire82962/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6912 v wire82961/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6926 v wire82960/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6939 v wire82959/Y (BUFx16f_ASAP7_75t_SL)
+     1   114    56  6995 v wire82958/Y (BUFx16f_ASAP7_75t_SL)
+     1  1880 17900 24895 v wire82957/Y (BUFx16f_ASAP7_75t_SL)
+     1   100   250 25144 v wire82956/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    89 25233 v wire82955/Y (BUFx16f_ASAP7_75t_SL)
+     1    19    77 25310 v wire82954/Y (BUFx16f_ASAP7_75t_SL)
+     1    19    77 25387 v wire82953/Y (BUFx16f_ASAP7_75t_SL)
+     1    19    77 25464 v wire82952/Y (BUFx16f_ASAP7_75t_SL)
+     1   114   116 25580 v wire82951/Y (BUFx16f_ASAP7_75t_SL)
+     1  2162 17330 42909 v wire82950/Y (BUFx16f_ASAP7_75t_SL)
+     1   117   211 43120 v wire82949/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    30 43151 v wire82948/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    15 43166 v wire82947/Y (BUFx16f_ASAP7_75t_SL)
+     1    15    20 43185 v wire82946/Y (BUFx24_ASAP7_75t_SL)
+         561   177 43362 v system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/io_acc_write_0_bits_data_3_26_bits[15] (Scratchpad)
+                   43362   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              5787  6787   clock network delay (propagated)
+                76  6862   clock reconvergence pessimism
+                    6862 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/clock (Scratchpad)
+               854  7717   library setup time
+                    7717   data required time
+----------------------------------------------------------------
+                    7717   data required time
+                   -43362   data arrival time
+----------------------------------------------------------------
+                   -35646   slack (VIOLATED)
+
+
+Startpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_126_0_bits[10]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6778  6778   clock network delay (propagated)
+          27     0  6778 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_126_0_bits[10]$_DFF_P_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    49    52  6830 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_126_0_bits[10]$_DFF_P_/QN (DFFHQNx1_ASAP7_75t_SL)
+     1    21    12  6842 v _1174664_/Y (INVx4_ASAP7_75t_SL)
+     1    10    20  6862 v wire84664/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27  6888 v wire84663/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26  6915 v wire84662/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26  6941 v wire84661/Y (BUFx16f_ASAP7_75t_SL)
+     1    48    44  6985 v wire84660/Y (BUFx16f_ASAP7_75t_SL)
+     1   343  2964  9949 v wire84659/Y (BUFx16f_ASAP7_75t_SL)
+     1    29    80 10030 v wire84658/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    46 10076 v wire84657/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10121 v wire84656/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    44 10166 v wire84655/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    46 10211 v wire84654/Y (BUFx16f_ASAP7_75t_SL)
+     1    13    44 10255 v wire84653/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10300 v wire84652/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10345 v wire84651/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10390 v wire84650/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10435 v wire84649/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    44 10480 v wire84648/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10525 v wire84647/Y (BUFx16f_ASAP7_75t_SL)
+     1    13    44 10569 v wire84646/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10614 v wire84645/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10659 v wire84644/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10704 v wire84643/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    46 10749 v wire84642/Y (BUFx16f_ASAP7_75t_SL)
+     1   124    90 10839 v wire84641/Y (BUFx16f_ASAP7_75t_SL)
+     1  2444 20860 31699 v wire84640/Y (BUFx16f_ASAP7_75t_SL)
+     1   128   249 31949 v wire84639/Y (BUFx16f_ASAP7_75t_SL)
+     1    17    43 31992 v wire84638/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    28 32020 v wire84637/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32047 v wire84636/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32074 v wire84635/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26 32100 v wire84634/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32127 v wire84633/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26 32153 v wire84632/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32180 v wire84631/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32207 v wire84630/Y (BUFx16f_ASAP7_75t_SL)
+     1    27    38 32245 v wire84629/Y (BUFx24_ASAP7_75t_SL)
+        2008   634 32878 v system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/io_acc_write_0_bits_data_3_30_bits[10] (Scratchpad)
+                   32878   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              5787  6787   clock network delay (propagated)
+                76  6862   clock reconvergence pessimism
+                    6862 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/clock (Scratchpad)
+               769  7632   library setup time
+                    7632   data required time
+----------------------------------------------------------------
+                    7632   data required time
+                   -32878   data arrival time
+----------------------------------------------------------------
+                   -25247   slack (VIOLATED)
+
+
+Startpoint: system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_
+            (rising edge-triggered flip-flop clocked by jtag_clock')
+Endpoint: system.tlDM.dmOuter.dmiBypass.bar.bypass_reg$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by jtag_clock)
+Path Group: jtag_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+              5000  5000   clock jtag_clock' (rise edge)
+                90  5090   clock network delay (propagated)
+           9     0  5090 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    24    41  5131 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     4    28    27  5157 ^ _0805270_/Y (AND3x1_ASAP7_75t_SL)
+     5    38    30  5187 ^ _0805271_/Y (AND3x1_ASAP7_75t_SL)
+     8    43    20  5207 v _0805273_/Y (NAND2x1_ASAP7_75t_SL)
+     3    23    34  5241 v _0805274_/Y (OR4x1_ASAP7_75t_SL)
+     6    43    23  5264 ^ _0805275_/Y (NAND2x1_ASAP7_75t_SL)
+     3    12    19  5283 ^ _0805276_/Y (OA21x2_ASAP7_75t_SL)
+     1    10    15  5299 ^ _0805281_/Y (AND3x1_ASAP7_75t_SL)
+     3    14    16  5315 ^ _0805282_/Y (BUFx2_ASAP7_75t_SL)
+     1    12     7  5321 v _1300838_/Y (NAND2x1_ASAP7_75t_SL)
+     1    44    37  5359 v _1412992_/SN (HAxp5_ASAP7_75t_SL)
+     2    43    45  5403 v _1410176_/SN (FAx1_ASAP7_75t_SL)
+     2    16    25  5428 v _1357569_/Y (AO21x1_ASAP7_75t_SL)
+     1    17     9  5437 ^ _1357570_/Y (NAND2x1_ASAP7_75t_SL)
+     1     8    15  5451 ^ _1357571_/Y (OA21x2_ASAP7_75t_SL)
+           8     0  5452 ^ system.tlDM.dmOuter.dmiBypass.bar.bypass_reg$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                    5452   data arrival time
+
+             10000 10000   clock jtag_clock (rise edge)
+                73 10073   clock network delay (propagated)
+                 2 10075   clock reconvergence pessimism
+                   10075 ^ system.tlDM.dmOuter.dmiBypass.bar.bypass_reg$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -7 10068   library setup time
+                   10068   data required time
+----------------------------------------------------------------
+                   10068   data required time
+                   -5452   data arrival time
+----------------------------------------------------------------
+                    4616   slack (MET)
+
+
+Startpoint: system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_
+            (rising edge-triggered flip-flop clocked by jtag_clock')
+Endpoint: system.tlDM.dmOuter.asource.nodeIn_d_sink.io_deq_bits_deq_bits_reg.io_q[13]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by jtag_clock)
+Path Group: jtag_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+              5000  5000   clock jtag_clock' (rise edge)
+                90  5090   clock network delay (propagated)
+           9     0  5090 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    24    41  5131 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     4    28    27  5157 ^ _0805270_/Y (AND3x1_ASAP7_75t_SL)
+     5    38    30  5187 ^ _0805271_/Y (AND3x1_ASAP7_75t_SL)
+     8    43    20  5207 v _0805273_/Y (NAND2x1_ASAP7_75t_SL)
+     3    23    34  5241 v _0805274_/Y (OR4x1_ASAP7_75t_SL)
+     6    43    23  5264 ^ _0805275_/Y (NAND2x1_ASAP7_75t_SL)
+     3    12    19  5283 ^ _0805276_/Y (OA21x2_ASAP7_75t_SL)
+     3    18    18  5301 ^ _1297453_/Y (AND2x2_ASAP7_75t_SL)
+     1    14     9  5310 v _1297454_/Y (NAND2x1_ASAP7_75t_SL)
+     2    17    24  5334 ^ _1297455_/Y (XNOR2x2_ASAP7_75t_SL)
+     8    29    34  5367 v _1297456_/Y (XNOR2x2_ASAP7_75t_SL)
+     8    70    37  5404 ^ _1297457_/Y (NAND2x1_ASAP7_75t_SL)
+    10    48    37  5441 ^ _1297507_/Y (BUFx2_ASAP7_75t_SL)
+     1    19     8  5449 v _1297510_/Y (AOI21x1_ASAP7_75t_SL)
+          19     0  5449 v system.tlDM.dmOuter.asource.nodeIn_d_sink.io_deq_bits_deq_bits_reg.io_q[13]$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                    5449   data arrival time
+
+             10000 10000   clock jtag_clock (rise edge)
+                72 10072   clock network delay (propagated)
+                 2 10074   clock reconvergence pessimism
+                   10074 ^ system.tlDM.dmOuter.asource.nodeIn_d_sink.io_deq_bits_deq_bits_reg.io_q[13]$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -4 10070   library setup time
+                   10070   data required time
+----------------------------------------------------------------
+                   10070   data required time
+                   -5449   data arrival time
+----------------------------------------------------------------
+                    4621   slack (MET)
+
+
+Startpoint: _1416443_ (rising edge-triggered flip-flop clocked by proc_clock)
+Endpoint: system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[0][2]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by proc_clock)
+Path Group: proc_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock proc_clock (rise edge)
+              6762  6762   clock network delay (propagated)
+          23     0  6762 ^ _1416443_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    16    36  6797 ^ _1416443_/QN (DFFHQNx1_ASAP7_75t_SL)
+     9    41    27  6824 ^ _0762586_/Y (BUFx2_ASAP7_75t_SL)
+    10    44    35  6859 ^ _0762587_/Y (BUFx2_ASAP7_75t_SL)
+    10    39    31  6890 ^ _0762588_/Y (BUFx2_ASAP7_75t_SL)
+    10    45    33  6923 ^ _0865449_/Y (BUFx2_ASAP7_75t_SL)
+     1    26    13  6936 v _0865453_/Y (NAND2x1_ASAP7_75t_SL)
+     1    30    24  6961 v _0865454_/Y (OA21x2_ASAP7_75t_SL)
+     1    11    24  6984 v wire28552/Y (BUFx12f_ASAP7_75t_SL)
+     1    14    47  7032 v wire28551/Y (BUFx12f_ASAP7_75t_SL)
+     1    13    47  7079 v wire28550/Y (BUFx12f_ASAP7_75t_SL)
+     2    13    45  7124 v wire28549/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    36  7160 v wire28548/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7194 v wire28547/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7226 v wire28546/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    34  7260 v wire28545/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7294 v wire28544/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7327 v wire28543/Y (BUFx12f_ASAP7_75t_SL)
+     1    26    41  7368 v wire28542/Y (BUFx12f_ASAP7_75t_SL)
+     1    63   535  7903 v wire28541/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    25  7928 v wire28540/Y (BUFx12f_ASAP7_75t_SL)
+     1     9    19  7947 v wire28539/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    29  7976 v wire28538/Y (BUFx12f_ASAP7_75t_SL)
+     1    15    56  8031 v wire28537/Y (BUFx12f_ASAP7_75t_SL)
+     1    28    61  8092 v wire28536/Y (BUFx24_ASAP7_75t_SL)
+     2     9   495  8588 v system.tile_prci_domain.element_reset_domain_rockettile.dcache/auto_out_e_bits_sink[2] (DCache)
+     1    12  9322 17909 v _1369415_/Y (AO21x1_ASAP7_75t_SL)
+          12     0 17909 v system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[0][2]$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                   17909   data arrival time
+
+              2000  2000   clock proc_clock (rise edge)
+              6634  8634   clock network delay (propagated)
+               119  8753   clock reconvergence pessimism
+                    8753 ^ system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[0][2]$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -3  8750   library setup time
+                    8750   data required time
+----------------------------------------------------------------
+                    8750   data required time
+                   -17909   data arrival time
+----------------------------------------------------------------
+                   -9159   slack (VIOLATED)
+
+
+Startpoint: _1416443_ (rising edge-triggered flip-flop clocked by proc_clock)
+Endpoint: system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[1][2]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by proc_clock)
+Path Group: proc_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock proc_clock (rise edge)
+              6762  6762   clock network delay (propagated)
+          23     0  6762 ^ _1416443_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    16    36  6797 ^ _1416443_/QN (DFFHQNx1_ASAP7_75t_SL)
+     9    41    27  6824 ^ _0762586_/Y (BUFx2_ASAP7_75t_SL)
+    10    44    35  6859 ^ _0762587_/Y (BUFx2_ASAP7_75t_SL)
+    10    39    31  6890 ^ _0762588_/Y (BUFx2_ASAP7_75t_SL)
+    10    45    33  6923 ^ _0865449_/Y (BUFx2_ASAP7_75t_SL)
+     1    26    13  6936 v _0865453_/Y (NAND2x1_ASAP7_75t_SL)
+     1    30    24  6961 v _0865454_/Y (OA21x2_ASAP7_75t_SL)
+     1    11    24  6984 v wire28552/Y (BUFx12f_ASAP7_75t_SL)
+     1    14    47  7032 v wire28551/Y (BUFx12f_ASAP7_75t_SL)
+     1    13    47  7079 v wire28550/Y (BUFx12f_ASAP7_75t_SL)
+     2    13    45  7124 v wire28549/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    36  7160 v wire28548/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7194 v wire28547/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7226 v wire28546/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    34  7260 v wire28545/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7294 v wire28544/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7327 v wire28543/Y (BUFx12f_ASAP7_75t_SL)
+     1    26    41  7368 v wire28542/Y (BUFx12f_ASAP7_75t_SL)
+     1    63   535  7903 v wire28541/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    25  7928 v wire28540/Y (BUFx12f_ASAP7_75t_SL)
+     1     9    19  7947 v wire28539/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    29  7976 v wire28538/Y (BUFx12f_ASAP7_75t_SL)
+     1    15    56  8031 v wire28537/Y (BUFx12f_ASAP7_75t_SL)
+     1    28    61  8092 v wire28536/Y (BUFx24_ASAP7_75t_SL)
+     2     9   495  8588 v system.tile_prci_domain.element_reset_domain_rockettile.dcache/auto_out_e_bits_sink[2] (DCache)
+     1    12  9321 17909 v _1369413_/Y (AO21x1_ASAP7_75t_SL)
+          12     0 17909 v system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[1][2]$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                   17909   data arrival time
+
+              2000  2000   clock proc_clock (rise edge)
+              6634  8634   clock network delay (propagated)
+               119  8753   clock reconvergence pessimism
+                    8753 ^ system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[1][2]$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -2  8751   library setup time
+                    8751   data required time
+----------------------------------------------------------------
+                    8751   data required time
+                   -17909   data arrival time
+----------------------------------------------------------------
+                   -9158   slack (VIOLATED)
+
+
+Startpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by serial_clock)
+Endpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by serial_clock)
+Path Group: serial_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock serial_clock (rise edge)
+                64    64   clock network delay (propagated)
+          11     0    64 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     1    25    40   104 v system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    20    13   117 ^ _1369388_/Y (INVx1_ASAP7_75t_SL)
+          20     0   118 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PN0_/D (DFFASRHQNx1_ASAP7_75t_SL)
+                     118   data arrival time
+
+              4000  4000   clock serial_clock (rise edge)
+                63  4063   clock network delay (propagated)
+                 2  4065   clock reconvergence pessimism
+                    4065 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+               -13  4052   library setup time
+                    4052   data required time
+----------------------------------------------------------------
+                    4052   data required time
+                    -118   data arrival time
+----------------------------------------------------------------
+                    3934   slack (MET)
+
+
+Startpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_2$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by serial_clock)
+Endpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by serial_clock)
+Path Group: serial_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock serial_clock (rise edge)
+                66    66   clock network delay (propagated)
+          13     0    66 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_2$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     1    20    37   102 v system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_2$_DFF_PN0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    14    10   112 ^ _1369398_/Y (INVx1_ASAP7_75t_SL)
+          14     0   112 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/D (DFFASRHQNx1_ASAP7_75t_SL)
+                     112   data arrival time
+
+              4000  4000   clock serial_clock (rise edge)
+                62  4062   clock network delay (propagated)
+                 1  4063   clock reconvergence pessimism
+                    4063 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+               -13  4050   library setup time
+                    4050   data required time
+----------------------------------------------------------------
+                    4050   data required time
+                    -112   data arrival time
+----------------------------------------------------------------
+                    3938   slack (MET)
+
+
+Startpoint: system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.clint_domain.intsource.reg_0.io_q[1]$_DFF_PN0_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6782  6782   clock network delay (propagated)
+          34     0  6782 ^ system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    74    67  6848 v system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    16    25  6873 v load_slew136895/Y (BUFx6f_ASAP7_75t_SL)
+     1    13    25  6899 v wire136894/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  6928 v wire136893/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    31  6958 v wire136892/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    35  6994 v wire136891/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7028 v wire136890/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7062 v wire136889/Y (BUFx8_ASAP7_75t_SL)
+     2    15    35  7097 v wire136888/Y (BUFx8_ASAP7_75t_SL)
+     1    14    28  7125 v wire136887/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7153 v wire136886/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7181 v wire136885/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  7210 v wire136884/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    34  7244 v wire136883/Y (BUFx8_ASAP7_75t_SL)
+     1    15    35  7279 v wire136882/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7313 v wire136881/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7348 v wire136880/Y (BUFx8_ASAP7_75t_SL)
+     2    15    34  7382 v wire136879/Y (BUFx8_ASAP7_75t_SL)
+     6    81    45  7427 ^ _0731322_/Y (INVx2_ASAP7_75t_SL)
+     5    14    27  7454 ^ load_slew99477/Y (BUFx12f_ASAP7_75t_SL)
+     2    18    23  7478 ^ _0731323_/Y (BUFx3_ASAP7_75t_SL)
+     3    12    16  7494 ^ load_slew82054/Y (BUFx16f_ASAP7_75t_SL)
+     3    15    48  7542 ^ wire82051/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    58  7600 ^ _0731324_/Y (BUFx8_ASAP7_75t_SL)
+     2    15    17  7617 ^ wire80790/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    44  7661 ^ wire80783/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    85  7746 ^ wire80782/Y (BUFx16f_ASAP7_75t_SL)
+     4    22    85  7831 ^ wire80781/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    91  7922 ^ wire80780/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    84  8006 ^ wire80779/Y (BUFx16f_ASAP7_75t_SL)
+     3    21    84  8091 ^ wire80778/Y (BUFx16f_ASAP7_75t_SL)
+     2    39    96  8187 ^ _0731325_/Y (BUFx8_ASAP7_75t_SL)
+     1    17    48  8235 ^ wire76975/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    86  8321 ^ wire76974/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    87  8408 ^ wire76973/Y (BUFx16f_ASAP7_75t_SL)
+     7    21    85  8493 ^ wire76972/Y (BUFx16f_ASAP7_75t_SL)
+     3    20    87  8580 ^ wire76971/Y (BUFx16f_ASAP7_75t_SL)
+     1    20    87  8667 ^ wire76970/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    50  8717 ^ wire76969/Y (BUFx16f_ASAP7_75t_SL)
+          39    11  8728 ^ system.clint_domain.intsource.reg_0.io_q[1]$_DFF_PN0_/RESETN (DFFASRHQNx1_ASAP7_75t_SL)
+                    8728   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              6639  7639   clock network delay (propagated)
+                69  7708   clock reconvergence pessimism
+                    7708 ^ system.clint_domain.intsource.reg_0.io_q[1]$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+                 9  7717   library recovery time
+                    7717   data required time
+----------------------------------------------------------------
+                    7717   data required time
+                   -8728   data arrival time
+----------------------------------------------------------------
+                   -1011   slack (VIOLATED)
+
+
+Startpoint: system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.plic_domain.intsource.reg_0.io_q$_DFF_PN0_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6782  6782   clock network delay (propagated)
+          34     0  6782 ^ system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    74    67  6848 v system.chipyard_prcictrl_domain.resetSynchronizer.nodeOut_member_allClocks_uncore_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PP0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    16    25  6873 v load_slew136895/Y (BUFx6f_ASAP7_75t_SL)
+     1    13    25  6899 v wire136894/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  6928 v wire136893/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    31  6958 v wire136892/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    35  6994 v wire136891/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7028 v wire136890/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7062 v wire136889/Y (BUFx8_ASAP7_75t_SL)
+     2    15    35  7097 v wire136888/Y (BUFx8_ASAP7_75t_SL)
+     1    14    28  7125 v wire136887/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7153 v wire136886/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    28  7181 v wire136885/Y (BUFx6f_ASAP7_75t_SL)
+     1    14    29  7210 v wire136884/Y (BUFx6f_ASAP7_75t_SL)
+     1    15    34  7244 v wire136883/Y (BUFx8_ASAP7_75t_SL)
+     1    15    35  7279 v wire136882/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7313 v wire136881/Y (BUFx8_ASAP7_75t_SL)
+     1    15    34  7348 v wire136880/Y (BUFx8_ASAP7_75t_SL)
+     2    15    34  7382 v wire136879/Y (BUFx8_ASAP7_75t_SL)
+     6    81    45  7427 ^ _0731322_/Y (INVx2_ASAP7_75t_SL)
+     5    14    27  7454 ^ load_slew99477/Y (BUFx12f_ASAP7_75t_SL)
+     2    18    23  7478 ^ _0731323_/Y (BUFx3_ASAP7_75t_SL)
+     3    12    16  7494 ^ load_slew82054/Y (BUFx16f_ASAP7_75t_SL)
+     3    15    48  7542 ^ wire82051/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    58  7600 ^ _0731324_/Y (BUFx8_ASAP7_75t_SL)
+     2    15    17  7617 ^ wire80790/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    44  7661 ^ wire80783/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    85  7746 ^ wire80782/Y (BUFx16f_ASAP7_75t_SL)
+     4    22    85  7831 ^ wire80781/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    91  7922 ^ wire80780/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    84  8006 ^ wire80779/Y (BUFx16f_ASAP7_75t_SL)
+     3    21    84  8091 ^ wire80778/Y (BUFx16f_ASAP7_75t_SL)
+     2    39    96  8187 ^ _0731325_/Y (BUFx8_ASAP7_75t_SL)
+     1    17    48  8235 ^ wire76975/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    86  8321 ^ wire76974/Y (BUFx16f_ASAP7_75t_SL)
+     1    22    87  8408 ^ wire76973/Y (BUFx16f_ASAP7_75t_SL)
+     7    21    85  8493 ^ wire76972/Y (BUFx16f_ASAP7_75t_SL)
+     3    20    87  8580 ^ wire76971/Y (BUFx16f_ASAP7_75t_SL)
+     1    20    87  8667 ^ wire76970/Y (BUFx16f_ASAP7_75t_SL)
+     4    14    50  8717 ^ wire76969/Y (BUFx16f_ASAP7_75t_SL)
+          42    12  8729 ^ system.plic_domain.intsource.reg_0.io_q$_DFF_PN0_/RESETN (DFFASRHQNx1_ASAP7_75t_SL)
+                    8729   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              6640  7640   clock network delay (propagated)
+                69  7709   clock reconvergence pessimism
+                    7709 ^ system.plic_domain.intsource.reg_0.io_q$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+                11  7720   library recovery time
+                    7720   data required time
+----------------------------------------------------------------
+                    7720   data required time
+                   -8729   data arrival time
+----------------------------------------------------------------
+                   -1009   slack (VIOLATED)
+
+
+Startpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_122_0_bits[15]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6776  6776   clock network delay (propagated)
+           8     0  6776 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_122_0_bits[15]$_DFF_P_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    45    48  6823 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_122_0_bits[15]$_DFF_P_/QN (DFFHQNx1_ASAP7_75t_SL)
+     1    14     8  6831 v _1369870_/Y (INVx4_ASAP7_75t_SL)
+     1     7    15  6846 v wire82966/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6859 v wire82965/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6873 v wire82964/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6886 v wire82963/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6899 v wire82962/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6912 v wire82961/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6926 v wire82960/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    13  6939 v wire82959/Y (BUFx16f_ASAP7_75t_SL)
+     1   114    56  6995 v wire82958/Y (BUFx16f_ASAP7_75t_SL)
+     1  1880 17900 24895 v wire82957/Y (BUFx16f_ASAP7_75t_SL)
+     1   100   250 25144 v wire82956/Y (BUFx16f_ASAP7_75t_SL)
+     1    21    89 25233 v wire82955/Y (BUFx16f_ASAP7_75t_SL)
+     1    19    77 25310 v wire82954/Y (BUFx16f_ASAP7_75t_SL)
+     1    19    77 25387 v wire82953/Y (BUFx16f_ASAP7_75t_SL)
+     1    19    77 25464 v wire82952/Y (BUFx16f_ASAP7_75t_SL)
+     1   114   116 25580 v wire82951/Y (BUFx16f_ASAP7_75t_SL)
+     1  2162 17330 42909 v wire82950/Y (BUFx16f_ASAP7_75t_SL)
+     1   117   211 43120 v wire82949/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    30 43151 v wire82948/Y (BUFx16f_ASAP7_75t_SL)
+     1     7    15 43166 v wire82947/Y (BUFx16f_ASAP7_75t_SL)
+     1    15    20 43185 v wire82946/Y (BUFx24_ASAP7_75t_SL)
+         561   177 43362 v system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/io_acc_write_0_bits_data_3_26_bits[15] (Scratchpad)
+                   43362   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              5787  6787   clock network delay (propagated)
+                76  6862   clock reconvergence pessimism
+                    6862 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/clock (Scratchpad)
+               854  7717   library setup time
+                    7717   data required time
+----------------------------------------------------------------
+                    7717   data required time
+                   -43362   data arrival time
+----------------------------------------------------------------
+                   -35646   slack (VIOLATED)
+
+
+Startpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_126_0_bits[10]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock core_clock (rise edge)
+              6778  6778   clock network delay (propagated)
+          27     0  6778 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_126_0_bits[10]$_DFF_P_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    49    52  6830 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.port_bits_data_126_0_bits[10]$_DFF_P_/QN (DFFHQNx1_ASAP7_75t_SL)
+     1    21    12  6842 v _1174664_/Y (INVx4_ASAP7_75t_SL)
+     1    10    20  6862 v wire84664/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27  6888 v wire84663/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26  6915 v wire84662/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26  6941 v wire84661/Y (BUFx16f_ASAP7_75t_SL)
+     1    48    44  6985 v wire84660/Y (BUFx16f_ASAP7_75t_SL)
+     1   343  2964  9949 v wire84659/Y (BUFx16f_ASAP7_75t_SL)
+     1    29    80 10030 v wire84658/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    46 10076 v wire84657/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10121 v wire84656/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    44 10166 v wire84655/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    46 10211 v wire84654/Y (BUFx16f_ASAP7_75t_SL)
+     1    13    44 10255 v wire84653/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10300 v wire84652/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10345 v wire84651/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10390 v wire84650/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10435 v wire84649/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    44 10480 v wire84648/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10525 v wire84647/Y (BUFx16f_ASAP7_75t_SL)
+     1    13    44 10569 v wire84646/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10614 v wire84645/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10659 v wire84644/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    45 10704 v wire84643/Y (BUFx16f_ASAP7_75t_SL)
+     1    14    46 10749 v wire84642/Y (BUFx16f_ASAP7_75t_SL)
+     1   124    90 10839 v wire84641/Y (BUFx16f_ASAP7_75t_SL)
+     1  2444 20860 31699 v wire84640/Y (BUFx16f_ASAP7_75t_SL)
+     1   128   249 31949 v wire84639/Y (BUFx16f_ASAP7_75t_SL)
+     1    17    43 31992 v wire84638/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    28 32020 v wire84637/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32047 v wire84636/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32074 v wire84635/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26 32100 v wire84634/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32127 v wire84633/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    26 32153 v wire84632/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32180 v wire84631/Y (BUFx16f_ASAP7_75t_SL)
+     1    10    27 32207 v wire84630/Y (BUFx16f_ASAP7_75t_SL)
+     1    27    38 32245 v wire84629/Y (BUFx24_ASAP7_75t_SL)
+        2008   634 32878 v system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/io_acc_write_0_bits_data_3_30_bits[10] (Scratchpad)
+                   32878   data arrival time
+
+              1000  1000   clock core_clock (rise edge)
+              5787  6787   clock network delay (propagated)
+                76  6862   clock reconvergence pessimism
+                    6862 ^ system.tile_prci_domain.element_reset_domain_rockettile.gemmini.spad.hw/clock (Scratchpad)
+               769  7632   library setup time
+                    7632   data required time
+----------------------------------------------------------------
+                    7632   data required time
+                   -32878   data arrival time
+----------------------------------------------------------------
+                   -25247   slack (VIOLATED)
+
+
+Startpoint: system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_
+            (rising edge-triggered flip-flop clocked by jtag_clock')
+Endpoint: system.tlDM.dmOuter.dmiBypass.bar.bypass_reg$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by jtag_clock)
+Path Group: jtag_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+              5000  5000   clock jtag_clock' (rise edge)
+                90  5090   clock network delay (propagated)
+           9     0  5090 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    24    41  5131 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     4    28    27  5157 ^ _0805270_/Y (AND3x1_ASAP7_75t_SL)
+     5    38    30  5187 ^ _0805271_/Y (AND3x1_ASAP7_75t_SL)
+     8    43    20  5207 v _0805273_/Y (NAND2x1_ASAP7_75t_SL)
+     3    23    34  5241 v _0805274_/Y (OR4x1_ASAP7_75t_SL)
+     6    43    23  5264 ^ _0805275_/Y (NAND2x1_ASAP7_75t_SL)
+     3    12    19  5283 ^ _0805276_/Y (OA21x2_ASAP7_75t_SL)
+     1    10    15  5299 ^ _0805281_/Y (AND3x1_ASAP7_75t_SL)
+     3    14    16  5315 ^ _0805282_/Y (BUFx2_ASAP7_75t_SL)
+     1    12     7  5321 v _1300838_/Y (NAND2x1_ASAP7_75t_SL)
+     1    44    37  5359 v _1412992_/SN (HAxp5_ASAP7_75t_SL)
+     2    43    45  5403 v _1410176_/SN (FAx1_ASAP7_75t_SL)
+     2    16    25  5428 v _1357569_/Y (AO21x1_ASAP7_75t_SL)
+     1    17     9  5437 ^ _1357570_/Y (NAND2x1_ASAP7_75t_SL)
+     1     8    15  5451 ^ _1357571_/Y (OA21x2_ASAP7_75t_SL)
+           8     0  5452 ^ system.tlDM.dmOuter.dmiBypass.bar.bypass_reg$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                    5452   data arrival time
+
+             10000 10000   clock jtag_clock (rise edge)
+                73 10073   clock network delay (propagated)
+                 2 10075   clock reconvergence pessimism
+                   10075 ^ system.tlDM.dmOuter.dmiBypass.bar.bypass_reg$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -7 10068   library setup time
+                   10068   data required time
+----------------------------------------------------------------
+                   10068   data required time
+                   -5452   data arrival time
+----------------------------------------------------------------
+                    4616   slack (MET)
+
+
+Startpoint: system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_
+            (rising edge-triggered flip-flop clocked by jtag_clock')
+Endpoint: system.tlDM.dmOuter.asource.nodeIn_d_sink.io_deq_bits_deq_bits_reg.io_q[13]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by jtag_clock)
+Path Group: jtag_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+              5000  5000   clock jtag_clock' (rise edge)
+                90  5090   clock network delay (propagated)
+           9     0  5090 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     2    24    41  5131 ^ system.dtm.tapIO_controllerInternal.io_output_instruction[1]$_DFFE_NN0P_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     4    28    27  5157 ^ _0805270_/Y (AND3x1_ASAP7_75t_SL)
+     5    38    30  5187 ^ _0805271_/Y (AND3x1_ASAP7_75t_SL)
+     8    43    20  5207 v _0805273_/Y (NAND2x1_ASAP7_75t_SL)
+     3    23    34  5241 v _0805274_/Y (OR4x1_ASAP7_75t_SL)
+     6    43    23  5264 ^ _0805275_/Y (NAND2x1_ASAP7_75t_SL)
+     3    12    19  5283 ^ _0805276_/Y (OA21x2_ASAP7_75t_SL)
+     3    18    18  5301 ^ _1297453_/Y (AND2x2_ASAP7_75t_SL)
+     1    14     9  5310 v _1297454_/Y (NAND2x1_ASAP7_75t_SL)
+     2    17    24  5334 ^ _1297455_/Y (XNOR2x2_ASAP7_75t_SL)
+     8    29    34  5367 v _1297456_/Y (XNOR2x2_ASAP7_75t_SL)
+     8    70    37  5404 ^ _1297457_/Y (NAND2x1_ASAP7_75t_SL)
+    10    48    37  5441 ^ _1297507_/Y (BUFx2_ASAP7_75t_SL)
+     1    19     8  5449 v _1297510_/Y (AOI21x1_ASAP7_75t_SL)
+          19     0  5449 v system.tlDM.dmOuter.asource.nodeIn_d_sink.io_deq_bits_deq_bits_reg.io_q[13]$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                    5449   data arrival time
+
+             10000 10000   clock jtag_clock (rise edge)
+                72 10072   clock network delay (propagated)
+                 2 10074   clock reconvergence pessimism
+                   10074 ^ system.tlDM.dmOuter.asource.nodeIn_d_sink.io_deq_bits_deq_bits_reg.io_q[13]$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -4 10070   library setup time
+                   10070   data required time
+----------------------------------------------------------------
+                   10070   data required time
+                   -5449   data arrival time
+----------------------------------------------------------------
+                    4621   slack (MET)
+
+
+Startpoint: _1416443_ (rising edge-triggered flip-flop clocked by proc_clock)
+Endpoint: system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[0][2]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by proc_clock)
+Path Group: proc_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock proc_clock (rise edge)
+              6762  6762   clock network delay (propagated)
+          23     0  6762 ^ _1416443_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    16    36  6797 ^ _1416443_/QN (DFFHQNx1_ASAP7_75t_SL)
+     9    41    27  6824 ^ _0762586_/Y (BUFx2_ASAP7_75t_SL)
+    10    44    35  6859 ^ _0762587_/Y (BUFx2_ASAP7_75t_SL)
+    10    39    31  6890 ^ _0762588_/Y (BUFx2_ASAP7_75t_SL)
+    10    45    33  6923 ^ _0865449_/Y (BUFx2_ASAP7_75t_SL)
+     1    26    13  6936 v _0865453_/Y (NAND2x1_ASAP7_75t_SL)
+     1    30    24  6961 v _0865454_/Y (OA21x2_ASAP7_75t_SL)
+     1    11    24  6984 v wire28552/Y (BUFx12f_ASAP7_75t_SL)
+     1    14    47  7032 v wire28551/Y (BUFx12f_ASAP7_75t_SL)
+     1    13    47  7079 v wire28550/Y (BUFx12f_ASAP7_75t_SL)
+     2    13    45  7124 v wire28549/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    36  7160 v wire28548/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7194 v wire28547/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7226 v wire28546/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    34  7260 v wire28545/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7294 v wire28544/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7327 v wire28543/Y (BUFx12f_ASAP7_75t_SL)
+     1    26    41  7368 v wire28542/Y (BUFx12f_ASAP7_75t_SL)
+     1    63   535  7903 v wire28541/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    25  7928 v wire28540/Y (BUFx12f_ASAP7_75t_SL)
+     1     9    19  7947 v wire28539/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    29  7976 v wire28538/Y (BUFx12f_ASAP7_75t_SL)
+     1    15    56  8031 v wire28537/Y (BUFx12f_ASAP7_75t_SL)
+     1    28    61  8092 v wire28536/Y (BUFx24_ASAP7_75t_SL)
+     2     9   495  8588 v system.tile_prci_domain.element_reset_domain_rockettile.dcache/auto_out_e_bits_sink[2] (DCache)
+     1    12  9322 17909 v _1369415_/Y (AO21x1_ASAP7_75t_SL)
+          12     0 17909 v system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[0][2]$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                   17909   data arrival time
+
+              2000  2000   clock proc_clock (rise edge)
+              6634  8634   clock network delay (propagated)
+               119  8753   clock reconvergence pessimism
+                    8753 ^ system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[0][2]$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -3  8750   library setup time
+                    8750   data required time
+----------------------------------------------------------------
+                    8750   data required time
+                   -17909   data arrival time
+----------------------------------------------------------------
+                   -9159   slack (VIOLATED)
+
+
+Startpoint: _1416443_ (rising edge-triggered flip-flop clocked by proc_clock)
+Endpoint: system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[1][2]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by proc_clock)
+Path Group: proc_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock proc_clock (rise edge)
+              6762  6762   clock network delay (propagated)
+          23     0  6762 ^ _1416443_/CLK (DFFHQNx1_ASAP7_75t_SL)
+     1    16    36  6797 ^ _1416443_/QN (DFFHQNx1_ASAP7_75t_SL)
+     9    41    27  6824 ^ _0762586_/Y (BUFx2_ASAP7_75t_SL)
+    10    44    35  6859 ^ _0762587_/Y (BUFx2_ASAP7_75t_SL)
+    10    39    31  6890 ^ _0762588_/Y (BUFx2_ASAP7_75t_SL)
+    10    45    33  6923 ^ _0865449_/Y (BUFx2_ASAP7_75t_SL)
+     1    26    13  6936 v _0865453_/Y (NAND2x1_ASAP7_75t_SL)
+     1    30    24  6961 v _0865454_/Y (OA21x2_ASAP7_75t_SL)
+     1    11    24  6984 v wire28552/Y (BUFx12f_ASAP7_75t_SL)
+     1    14    47  7032 v wire28551/Y (BUFx12f_ASAP7_75t_SL)
+     1    13    47  7079 v wire28550/Y (BUFx12f_ASAP7_75t_SL)
+     2    13    45  7124 v wire28549/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    36  7160 v wire28548/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7194 v wire28547/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7226 v wire28546/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    34  7260 v wire28545/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7294 v wire28544/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    33  7327 v wire28543/Y (BUFx12f_ASAP7_75t_SL)
+     1    26    41  7368 v wire28542/Y (BUFx12f_ASAP7_75t_SL)
+     1    63   535  7903 v wire28541/Y (BUFx12f_ASAP7_75t_SL)
+     1    11    25  7928 v wire28540/Y (BUFx12f_ASAP7_75t_SL)
+     1     9    19  7947 v wire28539/Y (BUFx12f_ASAP7_75t_SL)
+     1    12    29  7976 v wire28538/Y (BUFx12f_ASAP7_75t_SL)
+     1    15    56  8031 v wire28537/Y (BUFx12f_ASAP7_75t_SL)
+     1    28    61  8092 v wire28536/Y (BUFx24_ASAP7_75t_SL)
+     2     9   495  8588 v system.tile_prci_domain.element_reset_domain_rockettile.dcache/auto_out_e_bits_sink[2] (DCache)
+     1    12  9321 17909 v _1369413_/Y (AO21x1_ASAP7_75t_SL)
+          12     0 17909 v system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[1][2]$_DFFE_PP_/D (DFFHQNx1_ASAP7_75t_SL)
+                   17909   data arrival time
+
+              2000  2000   clock proc_clock (rise edge)
+              6634  8634   clock network delay (propagated)
+               119  8753   clock reconvergence pessimism
+                    8753 ^ system.tile_prci_domain.buffer.nodeOut_e_q.ram_sink_ext.Memory[1][2]$_DFFE_PP_/CLK (DFFHQNx1_ASAP7_75t_SL)
+                -2  8751   library setup time
+                    8751   data required time
+----------------------------------------------------------------
+                    8751   data required time
+                   -17909   data arrival time
+----------------------------------------------------------------
+                   -9158   slack (VIOLATED)
+
+
+Startpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by serial_clock)
+Endpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by serial_clock)
+Path Group: serial_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock serial_clock (rise edge)
+                64    64   clock network delay (propagated)
+          11     0    64 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     1    25    40   104 v system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    20    13   117 ^ _1369388_/Y (INVx1_ASAP7_75t_SL)
+          20     0   118 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PN0_/D (DFFASRHQNx1_ASAP7_75t_SL)
+                     118   data arrival time
+
+              4000  4000   clock serial_clock (rise edge)
+                63  4063   clock network delay (propagated)
+                 2  4065   clock reconvergence pessimism
+                    4065 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.io_q$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+               -13  4052   library setup time
+                    4052   data required time
+----------------------------------------------------------------
+                    4052   data required time
+                    -118   data arrival time
+----------------------------------------------------------------
+                    3934   slack (MET)
+
+
+Startpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_2$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by serial_clock)
+Endpoint: system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by serial_clock)
+Path Group: serial_clock
+Path Type: max
+
+Fanout  Slew Delay  Time   Description
+----------------------------------------------------------------
+                 0     0   clock serial_clock (rise edge)
+                66    66   clock network delay (propagated)
+          13     0    66 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_2$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+     1    20    37   102 v system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_2$_DFF_PN0_/QN (DFFASRHQNx1_ASAP7_75t_SL)
+     1    14    10   112 ^ _1369398_/Y (INVx1_ASAP7_75t_SL)
+          14     0   112 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/D (DFFASRHQNx1_ASAP7_75t_SL)
+                     112   data arrival time
+
+              4000  4000   clock serial_clock (rise edge)
+                62  4062   clock network delay (propagated)
+                 1  4063   clock reconvergence pessimism
+                    4063 ^ system.serial_tl_domain.phy_io_outer_reset_catcher.io_sync_reset_chain.output_chain.sync_1$_DFF_PN0_/CLK (DFFASRHQNx1_ASAP7_75t_SL)
+               -13  4050   library setup time
+                    4050   data required time
+----------------------------------------------------------------
+                    4050   data required time
+                    -112   data arrival time
+----------------------------------------------------------------
+                    3938   slack (MET)
+
+

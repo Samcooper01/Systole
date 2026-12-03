@@ -1,0 +1,16 @@
+# Systole: decode. Generate one token at a time, reusing the Key/Value cache.
+# Stage 5 of the inference loop.
+# render:  d2 decode.d2 decode.svg
+direction: down
+
+start: "first token from predict" {shape: text}
+append: "append the token to the sequence"
+embed: "embed just the one new token"
+blocks: "run it through the N blocks\n(attention reads the Key/Value cache,\nappends this token's Key and Value)"
+predict: "predict next token\n(head, softmax, sample)"
+check: "end token or length limit?" {shape: diamond}
+done: "stop, go to detokenize" {shape: text}
+
+start -> append -> embed -> blocks -> predict -> check
+check -> append: "no: the new token"
+check -> done: "yes"

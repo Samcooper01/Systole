@@ -1,0 +1,23 @@
+10:08:24 PM continuing: zero-writer module and repeater are in the reader strip (x 823-834); the stop counted its unfenced output queue
+10:22:23 PM placed; slow-corner gate
+10:22:56 PM GATE DONE; congestion estimate
+RUDY wp4 supply 128.5 um/um2 (M2-M7), 552650 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp4  channel   bins  329  mean 0.22  p50 0.17  p90 0.49  p99 1.12  max 1.17  bins>0.7: 19
+RUDY wp4  left_side bins  204  mean 0.14  p50 0.06  p90 0.38  p99 0.56  max 0.58  bins>0.7: 0
+RUDY wp4  top_band  bins  376  mean 0.01  p50 0.00  p90 0.05  p99 0.07  max 0.13  bins>0.7: 0
+RUDY wp4  die       bins 2042  mean 0.13  p50 0.04  p90 0.36  p99 1.12  max 1.61  bins>0.7: 58
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM  1144  worst  -2549.1  reader.beatPacker/buffer[*]$_DFFE_PP_
+FAM   437  worst  -2061.3  spad_mems_2.mem.mem_ext/phys
+FAM    17  worst  -1258.9  reader.core/req_vaddr[*]$_DFFE_PP_
+FAM    16  worst  -1729.9  reader.io_resp_bits_len_r[*]$_DFFE_PP_
+FAM    16  worst  -1714.3  reader.io_resp_bits_scale_r[*]$_DFFE_PP_
+FAM    16  worst  -1739.3  reader.io_resp_bits_repeats_r[*]$_DFFE_PP_
+FAM    13  worst  -1596.8  reader.beatPacker/req_bits_addr[*]$_DFFE_PP_
+FAM    13  worst  -1610.1  reader.beatPacker/req_bits_block_stride[*]$_DFFE_PP_
+FAM    11  worst  -1606.8  reader.beatPacker/req_bits_spad_row_offset[*]$_DFFE_PP_
+FAILING beyond -900 ps (gate): 5477 endpoints
+CAUSE 1 reader beat-packer loop (start or end in reader.beatPacker)    1513 endpoints  worst  -2549 ps
+CAUSE 2 SRAM write data (end at an SRAM pin)                            720 endpoints  worst  -2061 ps
+CAUSE 4 OTHER                                                          3244 endpoints  worst  -3216 ps
+10:24:27 PM WP4 DONE

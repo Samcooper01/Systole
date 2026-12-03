@@ -1,0 +1,20 @@
+03:50:00 PM wp13_s4phi START: patch 0024 (half-rate DMA), global placement random seed 4, variant phi (MAX_PLACE_STEP_COEF=1.03)
+03:50:00 PM global placement with the fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 18952 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 56434 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 18331 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 98503 insts
+UNFENCE removed 6 groups, 6 regions, released 183826 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   395  y p5/p50/p95 =  886/ 894/ 899  x p5/p50/p95 =  457/ 471/ 521
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  906/ 926/1010  x p5/p50/p95 =  564/ 660/ 774
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  849/ 878/ 898  x p5/p50/p95 =  496/ 673/ 735
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1009/1030/1042  x p5/p50/p95 =  325/ 368/ 431
+reader FLOPS                       n=  9934  y p5/p50/p95 =  822/ 956/1042  x p5/p50/p95 =  810/ 866/ 924
+read_issue_q FLOPS                 n=   257  y p5/p50/p95 =  850/ 866/ 953  x p5/p50/p95 =  819/ 834/ 923
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  922/ 982/1017  x p5/p50/p95 =  165/ 168/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  824/ 827/ 847  x p5/p50/p95 =  796/ 800/ 804
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  818/ 861/ 895  x p5/p50/p95 =  746/ 780/ 801
+04:29:27 PM detailed placement
+05:29:27 PM STOP: detailed placement failed

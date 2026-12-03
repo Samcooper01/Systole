@@ -1,0 +1,51 @@
+# Systole, Pass 0: high-level LLM (Large Language Model) inference pipeline.
+# Functional block diagram. The starting canvas; later passes refine this
+# toward a logical chip diagram (single reused datapath + four hardware blocks).
+#
+# render:  d2 transformer-pipeline.d2 transformer-pipeline.svg
+# Outer flow is top-down; only the transformer block runs left-to-right,
+# so the pipeline stays narrow (no horizontal scroll) and reads tall.
+direction: down
+
+text: "prompt text" {shape: text}
+
+tokenizer: Tokenizer {tooltip: "text -> token IDs"}
+embedding: "Embedding (+ position)" {tooltip: "IDs -> vectors"}
+
+block: "Transformer Block   (x N)" {
+  style.stroke-dash: 3
+  direction: right
+
+  in: "residual stream in" {shape: text}
+
+  # ---- attention sublayer: normalize -> attention -> add, with a residual skip ----
+  n1: normalize
+  attn: "Multi-Head Attention"
+  a1: "+" {shape: circle}
+  in -> n1 -> attn -> a1
+  in -> a1: "residual skip" {style.stroke-dash: 4}
+
+  # ---- feed-forward sublayer: normalize -> feed-forward -> add, with a residual skip ----
+  n2: normalize
+  ffn: "Feed-Forward Network"
+  a2: "+" {shape: circle}
+  a1 -> n2 -> ffn -> a2
+  a1 -> a2: "residual skip" {style.stroke-dash: 4}
+
+  out: "residual stream out" {shape: text}
+  a2 -> out
+}
+
+head: "Language-Model Head" {tooltip: "vector -> scores over the vocabulary"}
+sampler: Sampler {tooltip: "scores -> next token"}
+out: "next token" {shape: text}
+
+# ---- top-level pipeline ----
+text -> tokenizer -> embedding -> block.in
+block.out -> head -> sampler -> out
+
+# ---- the autoregressive loop ----
+sampler -> tokenizer: "append token (autoregressive loop)" {
+  style.stroke-dash: 4
+  style.stroke: "#a5641f"
+}

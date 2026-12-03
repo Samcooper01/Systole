@@ -1,0 +1,5 @@
+10:08 AM region constraint ok (34535 registers, 19 groups; it prints in the synthesis log); three placement seeds side by side
+10:08 AM seed 1 launched (pid 1130963)
+10:10 AM seed 2 launched (pid 1132893)
+10:12 AM seed 3 launched (pid 1134409)
+10:14 AM CHAIN DONE (seeds running; results in wp11_s<seed>_result.log)

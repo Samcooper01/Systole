@@ -1,0 +1,85 @@
+
+# Python bytecode cache
+**/__pycache__/
+# Build intermediates (e.g. the hierarchy-explorer artifact fragment)
+build/
+# Gemmini test-build spam (regenerable; the imagenet targets dump tens of MB of errors)
+**/*_build_tests.log
+**/*_2_tests.log
+**/stock_2b_baremetal.log
+__pycache__/
+
+# ---- physical-design build outputs (2026-10-15 handoff): gigabytes, regenerable from the configs ----
+flow/**/results/
+flow/**/logs/
+flow/**/reports/
+flow/**/objects/
+flow/**/run.log
+flow/**/summary.log
+flow/_superseded/
+flow/_probe/*/results/
+flow/_probe/*/logs/
+flow/_probe/*/objects/
+flow/_probe/*/reports/
+flow/_probe/*/run.log
+flow/_probe/accsub_fake_abs*/6_final.gds
+flow/repair_retry/
+flow/slvt_blocks/
+flow/run_all_blocks.out
+flow/overnight_blocks_summary.txt
+flow/upfront_status.txt
+runs/
+cts_trials/
+prev_route_*/
+*.bak
+*.bak2
+*.orig
+rtl/patches/*/out/
+# chain scratch (symlink views the partition builds, rebuilt by chain/partition_v2.sh)
+flow/soc/gemmini/scratchpad/chain/rtl_view_*/
+# parked experiment results inside block dirs, previous abstracts, the fake-abstract timing models (regenerable
+# from the parked 1015 build with tools/fake_abstract.py + tools/rename_lib_pins.py)
+flow/**/_superseded*/
+flow/**/abstract_prev/
+flow/**/*.odb
+flow/**/*.spef
+flow/**/*.gds
+flow/**/*.def
+flow/_probe/*/*.lib
+flow/_probe/*/*.lef
+flow/soc/gemmini/systolic/_experiments/**/*.png
+
+# ---- full-chip work (2026-12-02): generated netlists, timing models, layouts and analysis dumps ----
+# superseded full-chip RTL configurations (the top was built from ...TwoClockSpadPortsConfig)
+rtl/fullchip/_prev/
+rtl/fullchip/SystoleFP8SaturnMesh1L0Config/
+rtl/fullchip/SystoleFP8SaturnMesh1L0TwoClockConfig/
+rtl/fullchip/SystoleFP8SaturnMesh1L0TwoClockSpadRdConfig/
+# Verilator build objects and the generated gate-level Mesh model
+flow/fullchip/mesh_cosim/obj/
+flow/fullchip/mesh_cosim/src/GLD_*.sv
+flow/fullchip/**/*.out
+# synthesized top netlists (rebuilt by glue_synth + prep_netlist.sh)
+flow/fullchip_top/*/ChipTop_glue.v
+# timing-path dumps and extracted timing models (rebuilt by the plan scripts)
+flow/fullchip_top/**/plan/*.tsv
+flow/fullchip_top/**/*.lib
+flow/fullchip_top/**/*.out
+flow/fullchip_top/fp6/route/cc11/
+flow/**/*.oas
+flow/**/*.png
+# accumulator abstracts and budget models from the Scratchpad experiments (the closed v11j macro ships elsewhere)
+flow/soc/gemmini/scratchpad/chain/*.lef
+flow/soc/gemmini/scratchpad/chain/v11e_exact/
+flow/soc/gemmini/scratchpad/chain/budget/**/*.lib
+flow/**/_stuck_route_*/
+flow/_probe/minmodels/
+flow/fullchip_top/**/*.tsv
+flow/fullchip_top/**/*.lef
+flow/_probe/**/*.lib
+flow/_probe/**/*.lef
+flow/_probe/pin_loop/*/3_place.sdc
+flow/_probe/scratchpad_export4/min/
+flow/fullchip/conv_check/*.txt
+*.bak_*
+tools/*.pre_*

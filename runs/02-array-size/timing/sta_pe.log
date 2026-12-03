@@ -1,0 +1,117 @@
+OpenSTA 2.3.1 4f13a213e1 Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+==== worst max-delay paths (reg-to-reg / in-to-reg / reg-to-out) ====
+Startpoint: io_in_control_dataflow (input port clocked by clk)
+Endpoint: io_out_b[19] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ input external delay
+   0.0000    0.0000 ^ io_in_control_dataflow (in)
+  68.2587   68.2587 v _1379_/Y (INVx1_ASAP7_75t_R)
+  41.9102  110.1689 ^ _1920_/Y (OAI22xp33_ASAP7_75t_R)
+  23.0577  133.2267 v _1922_/Y (AOI211xp5_ASAP7_75t_R)
+  42.9195  176.1461 ^ _1928_/Y (A2O1A1O1Ixp25_ASAP7_75t_R)
+  27.3792  203.5254 v _2003_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  40.7829  244.3083 ^ _2015_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  33.5267  277.8350 v _2031_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  37.2390  315.0740 ^ _2040_/Y (OAI21xp33_ASAP7_75t_R)
+  15.3171  330.3911 v _2041_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+   0.0000  330.3911 v io_out_b[19] (out)
+           330.3911   data arrival time
+
+1000.0000 1000.0000   clock clk (rise edge)
+   0.0000 1000.0000   clock network delay (ideal)
+   0.0000 1000.0000   clock reconvergence pessimism
+   0.0000 1000.0000   output external delay
+          1000.0000   data required time
+-------------------------------------------------------------
+          1000.0000   data required time
+          -330.3911   data arrival time
+-------------------------------------------------------------
+           669.6089   slack (MET)
+
+
+Startpoint: io_in_control_dataflow (input port clocked by clk)
+Endpoint: io_out_b[18] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ input external delay
+   0.0000    0.0000 ^ io_in_control_dataflow (in)
+  68.2587   68.2587 v _1379_/Y (INVx1_ASAP7_75t_R)
+  41.9102  110.1689 ^ _1920_/Y (OAI22xp33_ASAP7_75t_R)
+  23.0577  133.2267 v _1922_/Y (AOI211xp5_ASAP7_75t_R)
+  42.9195  176.1461 ^ _1928_/Y (A2O1A1O1Ixp25_ASAP7_75t_R)
+  27.3792  203.5254 v _2003_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  40.7829  244.3083 ^ _2015_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  33.5267  277.8350 v _2031_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  16.0074  293.8424 ^ _2034_/Y (OAI31xp33_ASAP7_75t_R)
+   0.0000  293.8424 ^ io_out_b[18] (out)
+           293.8424   data arrival time
+
+1000.0000 1000.0000   clock clk (rise edge)
+   0.0000 1000.0000   clock network delay (ideal)
+   0.0000 1000.0000   clock reconvergence pessimism
+   0.0000 1000.0000   output external delay
+          1000.0000   data required time
+-------------------------------------------------------------
+          1000.0000   data required time
+          -293.8424   data arrival time
+-------------------------------------------------------------
+           706.1576   slack (MET)
+
+
+Startpoint: io_in_control_shift[1] (input port clocked by clk)
+Endpoint: io_out_c[0] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 v input external delay
+   0.0000    0.0000 v io_in_control_shift[1] (in)
+  59.9330   59.9330 ^ _2075_/Y (OAI21xp33_ASAP7_75t_R)
+  25.9565   85.8895 v _2077_/Y (AOI22xp33_ASAP7_75t_R)
+  25.7193  111.6088 v _2078_/Y (AO21x1_ASAP7_75t_R)
+  12.1609  123.7697 ^ _2079_/Y (OAI211xp5_ASAP7_75t_R)
+  14.5197  138.2894 v _2091_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  25.0200  163.3095 v _2092_/Y (AO21x1_ASAP7_75t_R)
+  18.1782  181.4876 ^ _2183_/Y (OAI211xp5_ASAP7_75t_R)
+  19.7790  201.2666 ^ _2273_/Y (AO21x1_ASAP7_75t_R)
+  10.3600  211.6266 v _2276_/Y (OAI221xp5_ASAP7_75t_R)
+   0.0000  211.6266 v io_out_c[0] (out)
+           211.6266   data arrival time
+
+1000.0000 1000.0000   clock clk (rise edge)
+   0.0000 1000.0000   clock network delay (ideal)
+   0.0000 1000.0000   clock reconvergence pessimism
+   0.0000 1000.0000   output external delay
+          1000.0000   data required time
+-------------------------------------------------------------
+          1000.0000   data required time
+          -211.6266   data arrival time
+-------------------------------------------------------------
+           788.3734   slack (MET)
+
+
+===================== SUMMARY =====================
+REF_PERIOD_PS   1000.00
+WORST_SLACK_PS  669.61
+MIN_PERIOD_PS   330.39
+FMAX_GHZ        3.027
+==================================================

@@ -1,0 +1,14 @@
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MacUnit.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MulAddRecFNToRaw_postMul_e5_s11.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MulAddRecFNToRaw_preMul_e5_s11.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MulAddRecFN_e5_s11.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MulFullRawFN_128.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MulRawFN_128.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/MulRecFN_128.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/PE_16384.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/RecFNToRecFN_256.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/RecFNToRecFN_768.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/RoundAnyRawFNToRecFN_ie4_is4_oe5_os11.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/RoundAnyRawFNToRecFN_ie5_is13_oe5_os11.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/RoundRawFNToRecFN_e5_s11.sv
+/home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8SaturnHier816Config/gen-collateral/Tile.sv

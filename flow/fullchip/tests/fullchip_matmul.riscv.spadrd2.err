@@ -1,0 +1,28 @@
+== Loading device model file '/home/sam/chipyard-saturn/generators/testchipip/src/main/resources/dramsim2_ini/DDR3_micron_64M_8B_x4_sg15.ini' == 
+== Loading system model file '/home/sam/chipyard-saturn/generators/testchipip/src/main/resources/dramsim2_ini/system.ini' == 
+===== MemorySystem 0 =====
+CH. 0 TOTAL_STORAGE : 4096MB | 1 Ranks | 16 Devices per rank
+DRAMSim2 Clock Frequency =666666666Hz, CPU Clock Frequency=500000000Hz
+	Command being timed: "timeout 7200 /home/sam/chipyard-saturn/sims/verilator/simulator-chipyard.harness-SystoleFP8SaturnMesh1L0TwoClockSpadRdConfig +permissive +dramsim +dramsim_ini_dir=/home/sam/chipyard-saturn/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=200000000 +loadmem=/home/sam/Geetus2.0/Systole/flow/fullchip/tests/fullchip_matmul.riscv +permissive-off /home/sam/Geetus2.0/Systole/flow/fullchip/tests/fullchip_matmul.riscv"
+	User time (seconds): 1780.73
+	System time (seconds): 0.61
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:41.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 55296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2957
+	Voluntary context switches: 65
+	Involuntary context switches: 4789
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

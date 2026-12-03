@@ -1,0 +1,10 @@
+# Chisel working trees the generated RTL and the check models come from (captured 2026-10-15)
+chipyard root: /home/sam/chipyard-saturn  0acc1e1 firesim hotpatch: skip ec2 metadata on local
+generators/gemmini: 8c3f992 Merge pull request #392 from ucb-bar/modular remote=https://github.com/ucb-bar/gemmini.git
+generators/chipyard: 0acc1e1 firesim hotpatch: skip ec2 metadata on local remote=https://github.com/ucb-bar/chipyard.git
+generators/rocket-chip: 55bcad0f5 Merge pull request #2407 from albert-magyar/complete-rational-crossing remote=https://github.com/chipsalliance/rocket-chip.git
+generators/saturn: dfe75de Add pipelinedVatClear option to avoid over-eager vat release remote=https://github.com/ucb-bar/saturn-vectors.git
+generators/gemmini/software/gemmini-rocc-tests: 7c540b3 fix counter test & gemmini_params.h remote=https://github.com/ucb-bar/gemmini-rocc-tests.git
+# added 2026-11-15 (patch 0030)
+generators/rocket-chip-inclusive-cache: 85420cf Merge pull request #39 from moniriki/kmoniri/control_invalidate_feature remote=https://github.com/chipsalliance/rocket-chip-inclusive-cache.git
+generators/testchipip: 26f821b Merge pull request #272 from kelly-tou/master remote=https://github.com/ucb-bar/testchipip.git

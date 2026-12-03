@@ -1,0 +1,43 @@
+02:11:27 AM wp16_s2phi START: patch 0024 (half-rate DMA), global placement random seed 2, variant phi (MAX_PLACE_STEP_COEF=1.03)
+02:11:27 AM global placement with the fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 18952 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 60536 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 23263 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 98735 insts
+UNFENCE removed 6 groups, 6 regions, released 192408 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   395  y p5/p50/p95 =  883/ 895/ 899  x p5/p50/p95 =  456/ 471/ 497
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4222  y p5/p50/p95 =  906/ 930/1010  x p5/p50/p95 =  563/ 655/ 757
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  851/ 879/ 898  x p5/p50/p95 =  492/ 668/ 734
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1010/1032/1042  x p5/p50/p95 =  323/ 362/ 422
+reader FLOPS                       n=  9934  y p5/p50/p95 =  834/ 956/1042  x p5/p50/p95 =  810/ 864/ 923
+read_issue_q FLOPS                 n=   257  y p5/p50/p95 =  824/ 863/ 960  x p5/p50/p95 =  813/ 824/ 915
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  923/ 935/ 960  x p5/p50/p95 =  156/ 167/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  845/ 846/ 848  x p5/p50/p95 =  769/ 779/ 779
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  816/ 862/ 896  x p5/p50/p95 =  746/ 778/ 800
+02:44:33 AM detailed placement
+EVICT moved 21316 standard cells off macros
+EVICT removed 1 placement blockages before detailed placement
+03:05:04 AM placed; slow-corner worst register-to-register paths (two-cycle paths inside the region)
+PLACE_R2R -489.6 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n223
+PLACE_R2R -484.0 acc_subsystem/_acc_mems_0_io_read_resp_valid -> acc_subsystem/norm_unit_passthru_q_io_enq_valid
+PLACE_R2R -458.8 mvin_rep_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n220
+PLACE_R2R -375.2 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[72]$_DFFE_PP_/D
+PLACE_R2R -371.5 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[82]$_DFFE_PP_/D
+PLACE_R2R -369.1 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[96]$_DFFE_PP_/D
+PLACE_R2R -369.1 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[70]$_DFFE_PP_/D
+PLACE_R2R -367.6 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[67]$_DFFE_PP_/D
+FAILING endpoints beyond -900 ps (capped at 2000): 1268
+FAM   219  worst   -375.2  dma_read_pipe_1/ram[*]$_DFFE_PP_
+FAM   218  worst   -350.6  ex_read_pipe_1/ram[*]$_DFFE_PP_
+FAM   150  worst   -213.7  dma_read_pipe/ram[*]$_DFFE_PP_
+FAM   125  worst   -193.4  ex_read_pipe/ram[*]$_DFFE_PP_
+FAM    87  worst    -19.1  spad_mems_1.q/ram[*]$_DFFE_PP_
+FAM    82  worst    -12.7  spad_mems_3.q/ram[*]$_DFFE_PP_
+FAM    39  worst    -13.0  spad_mems_2.q/ram[*]$_DFFE_PP_
+FAM    16  worst    -23.1  ex_read_pipe_3/ram[*]$_DFFE_PP_
+FAM     9  worst   -489.6  acc_subsystem
+03:07:08 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 0; beyond -700: 0
+03:10:38 AM wp16_s2phi DONE

@@ -1,0 +1,13 @@
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/MaxPeriodFibonacciLFSR.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/BTB.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/Frontend.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/ICache.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/ITLB.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/PMPChecker_s2.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/ShiftQueue.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/rockettile_icache_data_arrays_0.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/rockettile_icache_data_arrays_1.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/rockettile_icache_tag_array.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/frontend/table_512x1.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/tlb/OptimizationBarrier_TLBEntryData.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/tlb/PMAChecker.sv

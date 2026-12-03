@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="5">
+<title>Systole synthesis monitor</title>
+<style>
+ body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;background:#fdf6e3;color:#073642}
+ h1{font-size:20px;margin:0 0 4px} .sub{color:#657b83;font-size:13px;margin-bottom:16px}
+ table{border-collapse:collapse;width:100%;margin-bottom:20px}
+ th,td{padding:8px 10px;border-bottom:1px solid #eee8d5;text-align:left}
+ th{font-size:12px;text-transform:uppercase;color:#657b83}
+</style></head><body>
+<h1>Systole synthesis monitor</h1>
+<div class="sub">Per-block Yosys to ASAP7 (RVT), area-oriented. Auto-refreshes every 5 seconds. Last update: 16:31:39</div>
+<table>
+ <tr><th>Block</th><th>Status</th><th>Elapsed</th><th>Cells</th><th>Area (square micrometers)</th></tr>
+ <tr>
+      <td style='font-weight:600'>Rocket</td>
+      <td><span style="background:#2aa198;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">CLOSED</span></td>
+      <td style='text-align:right'>31s</td>
+      <td style='text-align:right'>35072</td>
+      <td style='text-align:right'>3648.090960</td>
+    </tr><tr>
+      <td style='font-weight:600'>FPU</td>
+      <td><span style="background:#2aa198;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">CLOSED</span></td>
+      <td style='text-align:right'>36s</td>
+      <td style='text-align:right'>58702</td>
+      <td style='text-align:right'>5568.218640</td>
+    </tr><tr>
+      <td style='font-weight:600'>Gemmini</td>
+      <td><span style="background:#dc322f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">FAILED</span></td>
+      <td style='text-align:right'>1379s</td>
+      <td style='text-align:right'></td>
+      <td style='text-align:right'></td>
+    </tr><tr>
+      <td style='font-weight:600'>RocketTile</td>
+      <td><span style="background:#2aa198;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">CLOSED</span></td>
+      <td style='text-align:right'>4515s</td>
+      <td style='text-align:right'>1269784</td>
+      <td style='text-align:right'>129096.758340</td>
+    </tr>
+</table>
+<h2 style="font-size:15px">Reports</h2>
+<details style='margin:8px 0'><summary style='cursor:pointer;font-weight:600'>Rocket report</summary><pre style='background:#073642;color:#93a1a1;padding:10px;overflow:auto;max-height:340px;font-size:12px'>     AOI211xp5_ASAP7_75t_R         236
+     AOI21xp33_ASAP7_75t_R        1730
+     AOI221xp5_ASAP7_75t_R          48
+     AOI22xp33_ASAP7_75t_R          96
+     AOI311xp33_ASAP7_75t_R        177
+     AOI31xp33_ASAP7_75t_R         166
+     AOI321xp33_ASAP7_75t_R          6
+     AOI32xp33_ASAP7_75t_R         153
+     AOI33xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R         4112
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R            1552
+     MAJIxp5_ASAP7_75t_R           582
+     MAJx2_ASAP7_75t_R             125
+     NAND2xp33_ASAP7_75t_R        4697
+     NAND3xp33_ASAP7_75t_R         408
+     NAND4xp25_ASAP7_75t_R         253
+     NAND5xp2_ASAP7_75t_R           62
+     NOR2xp33_ASAP7_75t_R         3814
+     NOR3xp33_ASAP7_75t_R          382
+     NOR4xp25_ASAP7_75t_R          295
+     NOR5xp2_ASAP7_75t_R            75
+     O2A1O1Ixp33_ASAP7_75t_R      1731
+     OA211x2_ASAP7_75t_R            50
+     OA21x2_ASAP7_75t_R            132
+     OA222x2_ASAP7_75t_R            20
+     OA22x2_ASAP7_75t_R              6
+     OA33x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R        1172
+     OAI21xp33_ASAP7_75t_R        5056
+     OAI221xp5_ASAP7_75t_R         215
+     OAI222xp33_ASAP7_75t_R        102
+     OAI22xp33_ASAP7_75t_R         573
+     OAI311xp33_ASAP7_75t_R        544
+     OAI31xp33_ASAP7_75t_R          81
+     OAI321xp33_ASAP7_75t_R          7
+     OAI32xp33_ASAP7_75t_R          41
+     OAI33xp33_ASAP7_75t_R           3
+     OR2x2_ASAP7_75t_R            1445
+     OR3x1_ASAP7_75t_R             161
+     OR4x1_ASAP7_75t_R             120
+     OR5x1_ASAP7_75t_R              33
+     XNOR2xp5_ASAP7_75t_R         1720
+     XOR2xp5_ASAP7_75t_R           846
+   Chip area for module &#x27;\Rocket&#x27;: 3648.090960</pre></details><details style='margin:8px 0'><summary style='cursor:pointer;font-weight:600'>FPU report</summary><pre style='background:#073642;color:#93a1a1;padding:10px;overflow:auto;max-height:340px;font-size:12px'>     AOI211xp5_ASAP7_75t_R         895
+     AOI21xp33_ASAP7_75t_R        4150
+     AOI221xp5_ASAP7_75t_R          71
+     AOI222xp33_ASAP7_75t_R          4
+     AOI22xp33_ASAP7_75t_R         154
+     AOI311xp33_ASAP7_75t_R        145
+     AOI31xp33_ASAP7_75t_R         273
+     AOI321xp33_ASAP7_75t_R         34
+     AOI32xp33_ASAP7_75t_R          54
+     AOI33xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R         3847
+     INVx1_ASAP7_75t_R            3139
+     MAJIxp5_ASAP7_75t_R          1284
+     MAJx2_ASAP7_75t_R             508
+     NAND2xp33_ASAP7_75t_R        8024
+     NAND3xp33_ASAP7_75t_R        1404
+     NAND4xp25_ASAP7_75t_R         147
+     NAND5xp2_ASAP7_75t_R           72
+     NOR2xp33_ASAP7_75t_R         6805
+     NOR3xp33_ASAP7_75t_R          531
+     NOR4xp25_ASAP7_75t_R          998
+     NOR5xp2_ASAP7_75t_R            53
+     O2A1O1Ixp33_ASAP7_75t_R      2215
+     OA211x2_ASAP7_75t_R           104
+     OA21x2_ASAP7_75t_R            393
+     OA222x2_ASAP7_75t_R             8
+     OA22x2_ASAP7_75t_R             18
+     OA33x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R        1616
+     OAI21xp33_ASAP7_75t_R        6076
+     OAI221xp5_ASAP7_75t_R         184
+     OAI222xp33_ASAP7_75t_R         11
+     OAI22xp33_ASAP7_75t_R        1440
+     OAI311xp33_ASAP7_75t_R        153
+     OAI31xp33_ASAP7_75t_R         222
+     OAI321xp33_ASAP7_75t_R         20
+     OAI32xp33_ASAP7_75t_R         155
+     OAI33xp33_ASAP7_75t_R          52
+     OR2x2_ASAP7_75t_R             479
+     OR3x1_ASAP7_75t_R             255
+     OR4x1_ASAP7_75t_R            1111
+     OR5x1_ASAP7_75t_R              20
+     XNOR2xp5_ASAP7_75t_R         3795
+     XOR2xp5_ASAP7_75t_R          2746
+   Chip area for module &#x27;\FPU&#x27;: 5568.218640</pre></details><details style='margin:8px 0'><summary style='cursor:pointer;font-weight:600'>Gemmini report</summary><em>no report yet</em></details><details style='margin:8px 0'><summary style='cursor:pointer;font-weight:600'>RocketTile report</summary><pre style='background:#073642;color:#93a1a1;padding:10px;overflow:auto;max-height:340px;font-size:12px'>     AOI32xp33_ASAP7_75t_R         802
+     AOI33xp33_ASAP7_75t_R         176
+     DFFHQNx1_ASAP7_75t_R       113678
+     HB1xp67_ASAP7_75t_R            12
+     INVx1_ASAP7_75t_R           94050
+     MAJIxp5_ASAP7_75t_R         37456
+     MAJx2_ASAP7_75t_R            9853
+     NAND2xp33_ASAP7_75t_R      135664
+     NAND3xp33_ASAP7_75t_R       28362
+     NAND4xp25_ASAP7_75t_R       16445
+     NAND5xp2_ASAP7_75t_R         3770
+     NOR2xp33_ASAP7_75t_R       107900
+     NOR3xp33_ASAP7_75t_R        21473
+     NOR4xp25_ASAP7_75t_R         9629
+     NOR5xp2_ASAP7_75t_R          1896
+     O2A1O1Ixp33_ASAP7_75t_R     24879
+     OA211x2_ASAP7_75t_R          4229
+     OA21x2_ASAP7_75t_R          12468
+     OA222x2_ASAP7_75t_R           693
+     OA22x2_ASAP7_75t_R            590
+     OA31x2_ASAP7_75t_R             23
+     OA33x2_ASAP7_75t_R             41
+     OAI211xp5_ASAP7_75t_R       28755
+     OAI21xp33_ASAP7_75t_R      163375
+     OAI221xp5_ASAP7_75t_R        8229
+     OAI222xp33_ASAP7_75t_R        926
+     OAI22xp33_ASAP7_75t_R       12970
+     OAI311xp33_ASAP7_75t_R       2636
+     OAI31xp33_ASAP7_75t_R        5172
+     OAI321xp33_ASAP7_75t_R        129
+     OAI32xp33_ASAP7_75t_R        1033
+     OAI33xp33_ASAP7_75t_R          39
+     OR2x2_ASAP7_75t_R           25900
+     OR3x1_ASAP7_75t_R           13340
+     OR4x1_ASAP7_75t_R            5876
+     OR5x1_ASAP7_75t_R             804
+     XNOR2xp5_ASAP7_75t_R       112440
+     XOR2xp5_ASAP7_75t_R         58553
+     data_arrays_0_0_ext             4
+     data_arrays_0_ext               2
+     mem_0_ext                       2
+     mem_ext                         4
+     tag_array_0_ext                 1
+     tag_array_ext                   1
+   Chip area for top module &#x27;\RocketTile&#x27;: 129096.758340</pre></details>
+</body></html>

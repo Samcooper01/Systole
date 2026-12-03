@@ -1,0 +1,11 @@
+read_liberty -lib /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+read_verilog -DSYNTHESIS /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleConfig/gen-collateral/plusarg_reader.v /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleConfig/gen-collateral/EICG_wrapper.v
+read_verilog /home/sam/eda/build/sram_blackboxes.v
+read_verilog /home/sam/eda/build/SystoleConfig.v
+hierarchy -top Rocket
+synth -top Rocket -flatten
+dfflibmap -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+abc -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+setundef -zero
+clean -purge
+tee -o /home/sam/Geetus2.0/Systole/runs/01-rocket-trim/00-default/synth/blocks/Rocket.rpt stat -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib

@@ -1,0 +1,13 @@
+# Synthesize the compute processing element PE_256 (multiply-accumulate + accumulators)
+# to ASAP7 RVT and write a gate-level netlist for static timing.
+# PE_256 is small, so flatten to get a complete reg-to-reg critical path.
+read_liberty -lib /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+read_verilog -DSYNTHESIS /home/sam/eda/build/SystoleConfig.v
+hierarchy -top PE_256
+synth -top PE_256 -flatten
+dfflibmap -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+abc -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+setundef -zero
+clean -purge
+tee -o /home/sam/Geetus2.0/Systole/runs/02-array-size/timing/PE_256.rpt stat -liberty /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+write_verilog -noattr /home/sam/Geetus2.0/Systole/runs/02-array-size/timing/PE_256.netlist.v

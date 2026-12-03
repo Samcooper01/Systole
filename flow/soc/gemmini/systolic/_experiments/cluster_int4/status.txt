@@ -1,0 +1,23 @@
+[2026-09-19 12:57:36] === INT CLUSTER 4x4 harden START ===
+[2026-09-19 12:57:36] >> make synth
+[2026-09-19 12:57:45]    synth -> 0
+[2026-09-19 12:57:45] >> make floorplan
+[2026-09-19 12:58:15]    floorplan -> 0
+[2026-09-19 12:58:15] >> make place
+[2026-09-19 13:00:08]    place -> 0
+[2026-09-19 13:00:08]    GATE PPL-0070 = 0
+? ; place peak Peak memory: 457320
+[2026-09-19 13:00:08] >> make cts
+[2026-09-19 13:00:20]    cts -> 0
+[2026-09-19 13:00:20] >> make route
+[2026-09-19 13:09:03]    route -> 0
+[2026-09-19 13:09:03] === ROUTE OK ===
+[2026-09-19 13:09:03] >> make finish
+[2026-09-19 13:09:32]    finish -> 2
+[2026-09-19 13:09:32] finish nonzero
+[2026-09-19 13:09:32]    FMAX(SS): core_clock period_min = 1433.28 fmax = 697.70
+[2026-09-19 13:09:32]    DRC: 16
+[2026-09-19 13:09:32] === INT CLUSTER DONE ===
+[2026-09-19 13:09:43] carve: carve_pin_obs: PEClusterInt4.lef: 480 pins; same-layer carves + 416 adjacent-layer via landings (544 skipped: real metal present); 1584 OBS rects split; real-metal DEF read
+[2026-09-19 13:09:49] abstract: yes
+[2026-09-19 13:09:49] === C1 REHARDEN DONE ===

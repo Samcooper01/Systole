@@ -1,0 +1,22 @@
+09:43 AM regen + repartition
+collateral closure: 88 files
+added /home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/Queue1_ScratchpadReadResp_5.sv
+8 refreshed, 1 added; full list 105 files
+patch 0007 applied to BeatMerger.sv
+patch 0007 re-applied to BeatMerger.sv and re-proven
+1601 ports (678 inputs, 923 outputs)
+macro closure: 36 files; staged pieces: 4
+shell closure: 52 files; queues left in shell: 0
+submodules: 0 old, 0 new, 0 differ
+top instances identical: True (8)
+boundary internal pins identical: True (2147)
+MACRO SAME
+09:46 AM macro unchanged; matching the fake macro's timing models to the boundary names
+ss: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+tt: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+ff: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+pins per edge: {'L': 4662, 'R': 2405, 'T': 0, 'B': 4449} (capacity 7158)
+09:46 AM the half-rate region on the shell closure
+hr_region: 15 instances, 24 module types in the region (20 gated, 25 clocked blocks), 21 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+09:46 AM synthesis + floorplan (full clean: the shell RTL changed)
+10:08 AM STOP: the region constraint found  registers in 0 groups (expected 15 instances + 4 inline queues)

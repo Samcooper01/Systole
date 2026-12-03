@@ -1,0 +1,36 @@
+# Blocks the monitor shows, one path per line relative to flow/.
+# The layout mirrors the RTL hierarchy in rtl/soc/ (module's directory + module name).
+# Superseded experiments live in soc/gemmini/systolic/_experiments and are deliberately absent.
+# Empty or delete this file to list everything again.
+
+# --- the systolic array ladder (only the Mesh is a top-level macro; the rest nest inside it)
+soc/gemmini/systolic/PE_int_slvt
+soc/gemmini/systolic/cluster_int4_slvt
+soc/gemmini/systolic/cluster_int16_slvt_defcts
+soc/gemmini/systolic/cluster_int64_v5
+soc/gemmini/systolic/mesh_int128_v2
+
+# --- every other block of the chip, in RTL hierarchy order
+soc/core/dcache/DCache
+soc/core/fpu/FPU
+soc/core/frontend/Frontend
+soc/core/frontend/ITLB
+soc/core/ptw/PTW
+soc/core/rocket/CSRFile
+soc/core/rocket/Rocket
+soc/core/vector/Compactor_4
+soc/core/vector/VectorBackend
+soc/core/vector/VectorMemUnit
+soc/gemmini/dma/BeatMerger
+soc/gemmini/execute/AlwaysOutTransposer
+soc/gemmini/frontend/ReservationStation
+soc/gemmini/loop/LoopConv
+soc/gemmini/loop/LoopMatmul
+soc/gemmini/scratchpad/accumulator/AccumulatorMem
+soc/gemmini/scratchpad/accumulator/AccumulatorScale
+soc/gemmini/scratchpad/Scratchpad
+soc/gemmini/tlb/DTLB_2
+soc/uncore/clint/CLINT
+soc/uncore/debug/TLDebugModuleInner
+soc/uncore/plic/TLPLIC
+soc/uncore/serial/DecoupledSerialPhy

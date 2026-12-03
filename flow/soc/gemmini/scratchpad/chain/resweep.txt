@@ -1,0 +1,2 @@
+soc/gemmini/scratchpad/accumulator/AccumulatorSubsystem
+soc/gemmini/scratchpad/accumulator/AccumulatorMem

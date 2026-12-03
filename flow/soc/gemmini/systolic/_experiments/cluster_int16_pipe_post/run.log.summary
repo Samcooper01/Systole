@@ -1,0 +1,9 @@
+[2026-09-20 10:55:45] === C2 with REGISTERED block boundaries (entry 27 test) ===
+[2026-09-20 10:56:07] synth done
+[2026-09-20 10:56:49] floorplan done
+[2026-09-20 11:01:56] place done
+[2026-09-20 11:02:22] cts done
+[2026-09-20 11:03:25] route nonzero
+   Error: global_route.tcl, 150 DPL-0033
+   make[1]: *** [Makefile:548: do-5_1_grt] Error 1
+   make: *** [Makefile:548: /home/sam/Geetus2.0/Systole/flow/soc/gemmini/systolic/cluster_int16_pipe_post/results/asap7/PEClusterInt16/base/5_1_grt.odb] Error 2

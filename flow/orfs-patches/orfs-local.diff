@@ -1,0 +1,38 @@
+diff --git a/flow/platforms/asap7/setRC.tcl b/flow/platforms/asap7/setRC.tcl
+index 6442190..8a0895c 100644
+--- a/flow/platforms/asap7/setRC.tcl
++++ b/flow/platforms/asap7/setRC.tcl
+@@ -5,6 +5,17 @@ set_layer_rc -layer M4 -resistance 1.80365E-02 -capacitance 1.89434E-01
+ set_layer_rc -layer M5 -resistance 1.89936E-02 -capacitance 1.71593E-01
+ set_layer_rc -layer M6 -resistance 1.18797E-02 -capacitance 1.76146E-01
+ set_layer_rc -layer M7 -resistance 1.25097E-02 -capacitance 1.47030E-01
++# --- M8/M9 added for designs that route above M7 (e.g. Systole Tile). ------------
++# Stock ORFS stops at M7; ASAP7 defines M8/M9 as real 80 nm-pitch routing layers,
++# but the golden parasitics live only in the encrypted Calibre RCX deck. These
++# values are DERIVED, not read: min width 40 nm, aspect ratio 2:1 (ASAP7 paper) ->
++# ~80 nm thick, so resistance is scaled from the calibrated M7 by cross-sectional
++# area (M7 32x64 nm vs M8/M9 40x80 nm, ratio 0.64) with a small margin for the Cu
++# resistivity floor, giving ~9.0e-3 ohm/um. Capacitance is set near M7 (flat with
++# height); it only matters for signals, and these layers carry no power here.
++# Designs left at the default MAX_ROUTING_LAYER=M7 never see these lines.
++set_layer_rc -layer M8 -resistance 9.00E-03 -capacitance 1.45000E-01
++set_layer_rc -layer M9 -resistance 9.00E-03 -capacitance 1.45000E-01
+ 
+ set_wire_rc -signal -resistance 3.23151E-02 -capacitance 1.73323E-01
+ set_wire_rc -clock -resistance 5.13971E-02 -capacitance 1.44549E-01
+diff --git a/flow/scripts/synth_preamble.tcl b/flow/scripts/synth_preamble.tcl
+index af43512..f57d7d6 100644
+--- a/flow/scripts/synth_preamble.tcl
++++ b/flow/scripts/synth_preamble.tcl
+@@ -137,7 +137,10 @@ proc read_design_sources { } {
+   }
+ }
+ 
+-if { $::env(ABC_AREA) } {
++if { [env_var_exists_and_non_empty ABC_SCRIPT] } {
++  puts "learned-synth: using custom ABC script $::env(ABC_SCRIPT)."
++  set abc_script $::env(ABC_SCRIPT)
++} elseif { $::env(ABC_AREA) } {
+   puts "Using ABC area script."
+   set abc_script $::env(SCRIPTS_DIR)/abc_area.script
+ } else {

@@ -1,0 +1,71 @@
+
+11. Printing statistics.
+
+=== Rocket ===
+
+   Number of wires:              34210
+   Number of wire bits:          35892
+   Number of public wires:         204
+   Number of public wire bits:    1886
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              35072
+     A2O1A1Ixp33_ASAP7_75t_R      1069
+     A2O1A1O1Ixp25_ASAP7_75t_R     118
+     AND2x2_ASAP7_75t_R            216
+     AND3x1_ASAP7_75t_R            103
+     AND4x1_ASAP7_75t_R             22
+     AND5x1_ASAP7_75t_R              6
+     AO21x1_ASAP7_75t_R            461
+     AO221x1_ASAP7_75t_R             1
+     AO22x1_ASAP7_75t_R              2
+     AO32x1_ASAP7_75t_R             42
+     AO33x2_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R         236
+     AOI21xp33_ASAP7_75t_R        1730
+     AOI221xp5_ASAP7_75t_R          48
+     AOI22xp33_ASAP7_75t_R          96
+     AOI311xp33_ASAP7_75t_R        177
+     AOI31xp33_ASAP7_75t_R         166
+     AOI321xp33_ASAP7_75t_R          6
+     AOI32xp33_ASAP7_75t_R         153
+     AOI33xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R         4112
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R            1552
+     MAJIxp5_ASAP7_75t_R           582
+     MAJx2_ASAP7_75t_R             125
+     NAND2xp33_ASAP7_75t_R        4697
+     NAND3xp33_ASAP7_75t_R         408
+     NAND4xp25_ASAP7_75t_R         253
+     NAND5xp2_ASAP7_75t_R           62
+     NOR2xp33_ASAP7_75t_R         3814
+     NOR3xp33_ASAP7_75t_R          382
+     NOR4xp25_ASAP7_75t_R          295
+     NOR5xp2_ASAP7_75t_R            75
+     O2A1O1Ixp33_ASAP7_75t_R      1731
+     OA211x2_ASAP7_75t_R            50
+     OA21x2_ASAP7_75t_R            132
+     OA222x2_ASAP7_75t_R            20
+     OA22x2_ASAP7_75t_R              6
+     OA33x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R        1172
+     OAI21xp33_ASAP7_75t_R        5056
+     OAI221xp5_ASAP7_75t_R         215
+     OAI222xp33_ASAP7_75t_R        102
+     OAI22xp33_ASAP7_75t_R         573
+     OAI311xp33_ASAP7_75t_R        544
+     OAI31xp33_ASAP7_75t_R          81
+     OAI321xp33_ASAP7_75t_R          7
+     OAI32xp33_ASAP7_75t_R          41
+     OAI33xp33_ASAP7_75t_R           3
+     OR2x2_ASAP7_75t_R            1445
+     OR3x1_ASAP7_75t_R             161
+     OR4x1_ASAP7_75t_R             120
+     OR5x1_ASAP7_75t_R              33
+     XNOR2xp5_ASAP7_75t_R         1720
+     XOR2xp5_ASAP7_75t_R           846
+
+   Chip area for module '\Rocket': 3648.090960
+

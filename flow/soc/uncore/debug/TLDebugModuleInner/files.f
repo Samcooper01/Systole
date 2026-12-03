@@ -1,0 +1,9 @@
+/home/sam/Geetus2.0/Systole/rtl/sim/plusarg_reader.v
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/debug/Queue2_TLBundleD_a32d8s1k3z4u.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/debug/SBToTL.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/debug/TLDebugModuleInner.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/debug/TLMonitor_61.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/debug/TLMonitor_62.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/debug/ram_2x10.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/fabric/async/AsyncResetSynchronizerPrimitiveShiftReg_d3_i0.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/uncore/fabric/async/AsyncResetSynchronizerShiftReg_w1_d3_i0.sv

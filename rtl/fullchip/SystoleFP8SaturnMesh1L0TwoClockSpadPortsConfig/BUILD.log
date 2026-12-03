@@ -1,0 +1,11 @@
+11-17 12:51 PM BUILD START SystoleFP8SaturnMesh1L0TwoClockSpadPortsConfig -> /home/sam/Geetus2.0/Systole/rtl/fullchip/SystoleFP8SaturnMesh1L0TwoClockSpadPortsConfig (MESH=int)
+11-17 12:51 PM 1. copied 760 files from the elaboration
+UNREACHABLE: BeatMerger not under TestHarness once Scratchpad is cut (697 modules reached of 767 defined)
+11-17 12:51 PM 2. RTL-level patches applied: 0001 0002 0005 0006 0003; not applicable and not needed (module only under the dropped Scratchpad): 0007
+SPAD IMPORT: 82 modules renamed with HW_, 83 files, wrapper 706 ports mapped one to one, 524 hardened inputs the chip does not have tied to zero, 1 tied to one (io_acc_write_0_valid)
+11-17 12:51 PM 3. Scratchpad: hardened shell + macro sources imported as HW_*, behind the chip's port names
+MESH WRAPPER: 1152 hardened inputs mapped, 260 registered outputs (256 FP16 converters)
+11-17 12:51 PM 5. Mesh: the hardened integer array behind the generated wrapper (int8 in, FP16 out)
+two-clock transform done: Gemmini gated 6, registered 2, tile gated 5, tile clock tap _sbus_auto_fixedClockNode_anon_out_1_clock
+11-17 12:51 PM 6. two clocks: processor tile at 1 GHz / 2 (system.tile_clock_div), Gemmini and the uncore at 1 GHz, phase-aligned crossings
+11-17 12:51 PM BUILD DONE: 851 files in /home/sam/Geetus2.0/Systole/rtl/fullchip/SystoleFP8SaturnMesh1L0TwoClockSpadPortsConfig/fullchip.f

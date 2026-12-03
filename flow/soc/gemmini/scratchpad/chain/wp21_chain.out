@@ -1,0 +1,53 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+10:53 PM WP21 START: shell from the 0025 partition on the budgeted fake macro (accsub_fake_abs_v7)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+10:53 PM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+11:20 PM placement, seed 2
+HRSTA wp21_placed SS (clock 900 ps): worst -704 ps, endpoints with negative slack 6948; hold worst -15 ps
+HRSTA_PATH -704 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_PATH -689 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[2]$_DFFE_PP_/D
+HRSTA_PATH -688 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[3]$_DFFE_PP_/D
+HRSTA_ALL wp21_placed SS hold worst -15 ps over 3145 endpoints
+HRSTA_ALL wp21_placed SS setup worst -704 ps over 6948 endpoints (worst at spad_mems_0.mem.mem_ext/phys/we_in)
+HRSTA wp21_placed TT (clock 1000 ps): worst -235 ps, endpoints with negative slack 2011; hold worst -31 ps
+HRSTA_PATH -235 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_PATH -209 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/ce_in
+HRSTA_PATH -197 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[2]$_DFFE_PP_/D
+HRSTA_ALL wp21_placed TT hold worst -31 ps over 3854 endpoints
+HRSTA_ALL wp21_placed TT setup worst -235 ps over 2011 endpoints (worst at spad_mems_0.mem.mem_ext/phys/we_in)
+12:12 AM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1664 left_strip 1648 sram_gap01 1648 sram_bottom 1653 sram_gap23 1657 sram_gap12 1646 acc 1673
+[INFO RSZ-0032] Inserted 862 hold buffers.
+HRSTA wp21_cts SS (clock 900 ps): worst -486 ps, endpoints with negative slack 7235; hold worst -87 ps
+HRSTA_PATH -486 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -451 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -410 mvin_rep_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp21_cts SS hold worst -87 ps over 4126 endpoints
+HRSTA_ALL wp21_cts SS setup worst -486 ps over 7235 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+HRSTA wp21_cts TT (clock 1000 ps): worst -120 ps, endpoints with negative slack 8; hold worst -101 ps
+HRSTA_PATH -120 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -94 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -40 mvin_rep_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp21_cts TT hold worst -101 ps over 4137 endpoints
+HRSTA_ALL wp21_cts TT setup worst -120 ps over 8 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+12:38 AM typical-corner hold repair
+HOLD_TT before: hold worst -101 ps over 4137 endpoints; setup worst -120 ps
+[INFO RSZ-0046] Found 4137 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 32858 hold buffers.
+HOLD_TT after: hold worst 0 ps over 0 endpoints; setup worst -120 ps
+12:42 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp21_final SS (clock 900 ps): worst -486 ps, endpoints with negative slack 7235; hold worst 17 ps
+HRSTA_PATH -486 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -451 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -414 mvin_rep_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp21_final SS hold worst 17 ps over 0 endpoints
+HRSTA_ALL wp21_final SS setup worst -486 ps over 7235 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+HRSTA wp21_final TT (clock 1000 ps): worst -120 ps, endpoints with negative slack 8; hold worst 0 ps
+HRSTA_PATH -120 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -94 zero_writer_rep_out_deq_ptr_2$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -44 mvin_rep_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp21_final TT hold worst 0 ps over 0 endpoints
+HRSTA_ALL wp21_final TT setup worst -120 ps over 8 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+12:48 AM WP21 DONE

@@ -1,0 +1,9 @@
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/AMOALU.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/DCache.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/DCacheDataArray.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/MaxPeriodFibonacciLFSR.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/PMPChecker_s4.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/rockettile_dcache_data_arrays_0.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/dcache/rockettile_dcache_tag_array.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/tlb/OptimizationBarrier_TLBEntryData.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/tlb/PMAChecker.sv

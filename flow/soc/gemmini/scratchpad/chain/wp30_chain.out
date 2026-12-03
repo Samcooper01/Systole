@@ -1,0 +1,51 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+03:41 PM WP30 START at global placement (v7b: reader core by TileLink, reader response side beside the macro pins)
+03:41 PM placement, seed 2 (v7b)
+HRSTA wp30_placed SS (clock 900 ps): worst -278 ps, endpoints with negative slack 2029; hold worst -13 ps
+HRSTA_PATH -278 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_PATH -278 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_1$_SDFF_PP0_/D
+HRSTA_PATH -277 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_0$_SDFF_PP0_/D
+HRSTA_ALL wp30_placed SS hold worst -13 ps over 18 endpoints
+HRSTA_ALL wp30_placed SS setup worst -278 ps over 2029 endpoints (worst at reader_resp_deq_ptr_17$_SDFF_PP0_/D)
+HRSTA wp30_placed TT (clock 1000 ps): worst 63 ps, endpoints with negative slack 0; hold worst -29 ps
+HRSTA_PATH 63 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_PATH 64 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH 70 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_1$_SDFF_PP0_/D
+HRSTA_ALL wp30_placed TT hold worst -29 ps over 1273 endpoints
+HRSTA_ALL wp30_placed TT setup worst 63 ps over 0 endpoints (worst at reader_resp_deq_ptr_17$_SDFF_PP0_/D)
+04:34 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1671 left_strip 1673 sram_gap01 1667 sram_bottom 1664 sram_gap23 1672 sram_gap12 1660 acc 1689
+[INFO RSZ-0032] Inserted 2438 hold buffers.
+HRSTA wp30_cts SS (clock 900 ps): worst -306 ps, endpoints with negative slack 2703; hold worst -179 ps
+HRSTA_PATH -306 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -296 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH -288 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_ALL wp30_cts SS hold worst -179 ps over 3707 endpoints
+HRSTA_ALL wp30_cts SS setup worst -306 ps over 2703 endpoints (worst at acc_subsystem/n83)
+HRSTA wp30_cts TT (clock 1000 ps): worst 26 ps, endpoints with negative slack 0; hold worst -162 ps
+HRSTA_PATH 26 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH 32 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH 39 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_ALL wp30_cts TT hold worst -162 ps over 4088 endpoints
+HRSTA_ALL wp30_cts TT setup worst 26 ps over 0 endpoints (worst at acc_subsystem/n83)
+05:07 PM typical-corner setup then hold repair
+SETUP_HOLD_TT before: hold worst -162 ps over 4088 endpoints; setup worst 26 ps
+SETUP_HOLD_TT after setup repair: hold worst -162 ps over 4088 endpoints; setup worst 26 ps
+[INFO RSZ-0046] Found 4088 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 34550 hold buffers.
+SETUP_HOLD_TT after: hold worst -21 ps over 683 endpoints; setup worst 26 ps
+05:12 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp30_final SS (clock 900 ps): worst -306 ps, endpoints with negative slack 2699; hold worst 17 ps
+HRSTA_PATH -306 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -296 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH -288 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_ALL wp30_final SS hold worst 17 ps over 0 endpoints
+HRSTA_ALL wp30_final SS setup worst -306 ps over 2699 endpoints (worst at acc_subsystem/n83)
+HRSTA wp30_final TT (clock 1000 ps): worst 26 ps, endpoints with negative slack 0; hold worst -21 ps
+HRSTA_PATH 26 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH 32 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH 39 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_ALL wp30_final TT hold worst -21 ps over 683 endpoints
+HRSTA_ALL wp30_final TT setup worst 26 ps over 0 endpoints (worst at acc_subsystem/n83)
+05:18 PM WP30 CLOCK-TREE STAGE DONE

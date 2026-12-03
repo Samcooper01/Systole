@@ -1,0 +1,144 @@
+violation type: Lef58EolKeepOut
+	srcs: net:net574677
+	bbox = (899.1950, 1131.1740) - (899.2030, 1131.1740) on Layer M2
+violation type: Lef58EolKeepOut
+	srcs: net:net574677
+	bbox = (899.1950, 1131.1740) - (899.2030, 1131.1920) on Layer M2
+violation type: Lef58EolKeepOut
+	srcs: net:net574677
+	bbox = (899.1950, 1131.1920) - (899.2030, 1131.1920) on Layer M2
+violation type: Lef58EolKeepOut
+	srcs: net:net493934
+	bbox = (899.8790, 1131.1380) - (899.8870, 1131.1380) on Layer M2
+violation type: Lef58EolKeepOut
+	srcs: net:net493934
+	bbox = (899.8790, 1131.1380) - (899.8870, 1131.1560) on Layer M2
+violation type: Lef58EolKeepOut
+	srcs: net:net493934
+	bbox = (899.8790, 1131.1560) - (899.8870, 1131.1560) on Layer M2
+violation type: Lef58EolKeepOut
+	srcs: net:_030666_
+	bbox = (903.7440, 1124.4830) - (903.7440, 1124.4910) on Layer M3
+violation type: Lef58EolKeepOut
+	srcs: net:_030666_
+	bbox = (903.7440, 1124.4830) - (903.7620, 1124.4910) on Layer M3
+violation type: Lef58EolKeepOut
+	srcs: net:_030666_
+	bbox = (903.7620, 1124.4830) - (903.7620, 1124.4910) on Layer M3
+violation type: Lef58EolKeepOut
+	srcs: net:net517404
+	bbox = (206.8850, 1123.1520) - (206.9170, 1123.1520) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:net517404
+	bbox = (206.8850, 1123.1520) - (206.9170, 1123.1760) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:net517404
+	bbox = (206.8850, 1123.1760) - (206.9170, 1123.1760) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:net508398
+	bbox = (222.4190, 1123.1520) - (222.4330, 1123.1520) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:net508398
+	bbox = (222.4190, 1123.1520) - (222.4330, 1123.1760) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:net508398
+	bbox = (222.4190, 1123.1760) - (222.4330, 1123.1760) on Layer M4
+violation type: Lef58EolKeepOut
+	srcs: net:net476416
+	bbox = (201.4560, 1154.5310) - (201.4560, 1154.5490) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:net476416
+	bbox = (201.4560, 1154.5310) - (201.4800, 1154.5490) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:net476419
+	bbox = (201.4560, 1155.6350) - (201.4560, 1155.6370) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:net476419
+	bbox = (201.4560, 1155.6350) - (201.4800, 1155.6370) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:net476416
+	bbox = (201.4800, 1154.5310) - (201.4800, 1154.5490) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:net476419
+	bbox = (201.4800, 1155.6350) - (201.4800, 1155.6370) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:_021345_
+	bbox = (903.6960, 1131.2510) - (903.6960, 1131.2530) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:_021345_
+	bbox = (903.6960, 1131.2510) - (903.7200, 1131.2530) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:_021345_
+	bbox = (903.7200, 1131.2510) - (903.7200, 1131.2530) on Layer M5
+violation type: Lef58EolKeepOut
+	srcs: net:net494991 net:net495025
+	bbox = (897.1550, 1262.8160) - (897.1570, 1262.8480) on Layer M6
+violation type: Metal Spacing
+	srcs: net:net574677
+	bbox = (899.1950, 1131.1740) - (899.2030, 1131.1920) on Layer M2
+violation type: Metal Spacing
+	srcs: net:net493934
+	bbox = (899.8790, 1131.1380) - (899.8870, 1131.1560) on Layer M2
+violation type: Metal Spacing
+	srcs: net:_030666_
+	bbox = (903.7440, 1124.4830) - (903.7620, 1124.4910) on Layer M3
+violation type: Metal Spacing
+	srcs: net:net508398
+	bbox = (222.4190, 1123.1520) - (222.4330, 1123.1760) on Layer M4
+violation type: Metal Spacing
+	srcs: net:net476416
+	bbox = (201.4560, 1154.5310) - (201.4800, 1154.5490) on Layer M5
+violation type: Metal Spacing
+	srcs: net:net476419
+	bbox = (201.4560, 1155.6350) - (201.4800, 1155.6370) on Layer M5
+violation type: Metal Spacing
+	srcs: net:_021345_
+	bbox = (903.6960, 1131.2510) - (903.7200, 1131.2530) on Layer M5
+violation type: Lef58SpacingEndOfLine
+	srcs: net:net493934
+	bbox = (899.8790, 1131.1380) - (899.8870, 1131.1560) on Layer M2
+violation type: Lef58SpacingEndOfLine
+	srcs: net:_030666_
+	bbox = (903.7440, 1124.4830) - (903.7620, 1124.4910) on Layer M3
+violation type: Lef58SpacingEndOfLine
+	srcs: net:net517404
+	bbox = (206.8850, 1123.1520) - (206.9170, 1123.1760) on Layer M4
+violation type: Lef58SpacingEndOfLine
+	srcs: net:net508398
+	bbox = (222.4190, 1123.1520) - (222.4330, 1123.1760) on Layer M4
+violation type: Lef58SpacingEndOfLine
+	srcs: net:net476416
+	bbox = (201.4560, 1154.5310) - (201.4800, 1154.5490) on Layer M5
+violation type: Lef58SpacingEndOfLine
+	srcs: net:net476419
+	bbox = (201.4560, 1155.6350) - (201.4800, 1155.6370) on Layer M5
+violation type: Lef58SpacingEndOfLine
+	srcs: net:_021345_
+	bbox = (903.6960, 1131.2510) - (903.7200, 1131.2530) on Layer M5
+violation type: Corner Spacing
+	srcs: net:net521078 net:net521093
+	bbox = (309.2220, 1125.9170) - (309.2400, 1125.9310) on Layer M3
+violation type: Corner Spacing
+	srcs: net:net449206 net:net449046
+	bbox = (353.1060, 1122.1790) - (353.1240, 1122.1870) on Layer M3
+violation type: Corner Spacing
+	srcs: net:_vsm_io_resp_bits_out_102_bits\[1\] net:_vsm_io_resp_bits_out_84_bits\[2\]
+	bbox = (353.1060, 1127.8850) - (353.1240, 1127.8990) on Layer M3
+violation type: Corner Spacing
+	srcs: net:_021458_ net:net451918
+	bbox = (903.7260, 1130.6570) - (903.7440, 1130.6650) on Layer M3
+violation type: Corner Spacing
+	srcs: net:net479149 net:net459569
+	bbox = (206.5250, 1187.0160) - (206.5570, 1187.0400) on Layer M4
+violation type: Corner Spacing
+	srcs: net:net448052 net:net520472
+	bbox = (260.6690, 1123.1760) - (260.7010, 1123.2000) on Layer M4
+violation type: Corner Spacing
+	srcs: net:_acc_scale_unit_io_out_bits_full_data_0_7_bits\[0\] net:_acc_scale_unit_io_out_bits_full_data_0_9_bits\[9\]
+	bbox = (592.9130, 1127.1600) - (592.9450, 1127.1840) on Layer M4
+violation type: Corner Spacing
+	srcs: net:net454464 net:net517913
+	bbox = (201.4800, 1125.7790) - (201.5040, 1125.8130) on Layer M5
+violation type: Corner Spacing
+	srcs: net:net494991 net:net495025
+	bbox = (897.1550, 1262.8160) - (897.1570, 1262.8480) on Layer M6

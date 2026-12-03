@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:"Plex Mono"; src:url({{MONO6}}) format("woff2"); font-weight:600}
+  @font-face{font-family:"Plex Mono"; src:url({{MONO7}}) format("woff2"); font-weight:700}
+  @font-face{font-family:"Plex Sans"; src:url({{SANS4}}) format("woff2"); font-weight:400}
+  @font-face{font-family:"Plex Sans"; src:url({{SANS5}}) format("woff2"); font-weight:500}
+  @font-face{font-family:"Plex Sans"; src:url({{SANS6}}) format("woff2"); font-weight:600}
+  :root{--bg:#151a21; --panel:#1b222b; --line:#2f3946; --text:#e6ecf2; --muted:#9daab9; --accent:#6dc4a0; --amber:#dcaa66}
+  html,body{margin:0; width:{{W}}px; height:{{H}}px; overflow:hidden}
+  body{background-color:var(--bg); color:var(--text); font-family:"Plex Sans",sans-serif;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:32px 32px}
+  .b{display:flex; align-items:center; gap:{{GAP2}}px; width:100%; height:100%; box-sizing:border-box; padding:0 {{PAD}}px}
+  .txt{flex:1; min-width:0}
+  .eb{font:600 {{EB}}px "Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .eb::before{content:""; display:inline-block; width:.62em; height:.62em; background:var(--accent); margin-right:.6em; vertical-align:.02em}
+  h1{font:700 {{H1}}px/1 "Plex Mono",monospace; letter-spacing:-.045em; margin:{{GAP}}px 0 0}
+  .sub{font:500 {{SUB}}px/1.3 "Plex Sans",sans-serif; color:var(--muted); margin-top:{{GAPS}}px}
+  .stats{display:grid; grid-template-columns:repeat({{COLS}},1fr); gap:{{SGAP}}px; margin-top:{{GAP3}}px}
+  .s{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); padding:{{SPADY}}px {{SPADX}}px}
+  .s b{display:block; font:700 {{STAT}}px/1.05 "Plex Mono",monospace; letter-spacing:-.04em; color:var(--text)}
+  .s b em{font-style:normal; color:var(--accent); margin-left:.12em}
+  .s i{display:block; font:500 {{CAP}}px/1.3 "Plex Sans",sans-serif; font-style:normal; color:var(--muted); margin-top:4px}
+  .url{font:600 {{URL}}px "Plex Mono",monospace; color:var(--amber); margin-top:{{GAP3}}px; letter-spacing:-.01em}
+  .card{flex:none; width:{{CARDW}}px; background:var(--panel); border:1px solid var(--line); overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .bar{display:flex; justify-content:space-between; padding:7px 12px; border-bottom:1px solid var(--line);
+    font:600 {{BAR}}px "Plex Mono",monospace; color:var(--muted); letter-spacing:.02em}
+  .bar span:first-child{color:var(--accent)}
+  .chip{display:block; width:100%; aspect-ratio:2000/1516; background:#000 url({{CHIP}}) center/cover no-repeat}
+</style></head>
+<body><div class="b">
+  <div class="txt">
+    <div class="eb">Sam Cooper &middot; open-source silicon</div>
+    <h1>Systole</h1>
+    <div class="sub">Large language model inference accelerator, from architecture to a routed 7&nbsp;nm chip</div>
+    <div class="stats">
+      <div class="s"><b>34.7<em>M</em></b><i>standard cells of logic</i></div>
+      <div class="s"><b>1<em>GHz</em></b><i>every block, typical corner</i></div>
+      <div class="s"><b>128&times;128</b><i>systolic array</i></div>
+      <div class="s"><b>19.9<em>mm&sup2;</em></b><i>die, 7&nbsp;nm predictive</i></div>
+    </div>
+    <div class="url">samcooper01.github.io/Systole &#8594;</div>
+  </div>
+  <div class="card">
+    <div class="bar"><span>ROUTED CHIP</span><span>5128 &times; 3888 &micro;m</span></div>
+    <div class="chip"></div>
+  </div>
+</div></body></html>

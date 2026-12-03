@@ -1,0 +1,44 @@
+11:43 AM WP17 CTS TRY START: clock on M7 model, no trunk, no repair
+CLOCK RC: clock wires modeled on M7
+[INFO CTS-0098] Clock net "clock"
+[INFO CTS-0101]  Average sink wire length 1852.95 um
+[INFO CTS-0102]  Path depth 9 - 9
+[INFO CTS-0098] Clock net "clock_main"
+[INFO CTS-0101]  Average sink wire length 693.57 um
+[INFO CTS-0102]  Path depth 14 - 15
+[INFO CTS-0098] Clock net "clock_left_strip"
+[INFO CTS-0101]  Average sink wire length 179.82 um
+[INFO CTS-0102]  Path depth 5 - 6
+[INFO CTS-0098] Clock net "clock_sram_bottom"
+[INFO CTS-0101]  Average sink wire length 55.74 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0098] Clock net "clock_sram_gap23"
+[INFO CTS-0101]  Average sink wire length 422.39 um
+[INFO CTS-0102]  Path depth 8 - 9
+[INFO CTS-0098] Clock net "clock_sram_gap12"
+[INFO CTS-0101]  Average sink wire length 191.31 um
+[INFO CTS-0102]  Path depth 3 - 3
+[INFO CTS-0098] Clock net "clock_sram_gap01"
+[INFO CTS-0101]  Average sink wire length 345.93 um
+[INFO CTS-0102]  Path depth 8 - 9
+CLOCK BALANCE pass 1 target 1713: main 1299 sram_gap23 1076 left_strip 962 sram_gap01 1055 sram_bottom 961 sram_gap12 770 acc 1713
+CLOCK BALANCE pass 1: 23 delay buffers in front of main
+CLOCK BALANCE pass 1: 35 delay buffers in front of sram_gap23
+CLOCK BALANCE pass 1: 42 delay buffers in front of left_strip
+CLOCK BALANCE pass 1: 37 delay buffers in front of sram_gap01
+CLOCK BALANCE pass 1: 42 delay buffers in front of sram_bottom
+CLOCK BALANCE pass 1: 52 delay buffers in front of sram_gap12
+CLOCK BALANCE final: main 1945 sram_gap23 1937 left_strip 1932 sram_gap01 1938 sram_bottom 1930 sram_gap12 1933 acc 1929
+HRSTA wp17try_cts SS (clock 900 ps): worst -724 ps, endpoints with negative slack 3177; hold worst -151 ps
+HRSTA_PATH -724 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -693 mvin_rep_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n220
+HRSTA_PATH -682 write_norm_q/deq_ptr_value[1]$_SDFFE_PP0P_/QN -> acc_subsystem/norm_unit_passthru_q_io_enq_valid
+HRSTA_ALL wp17try_cts SS hold worst -151 ps over 11776 endpoints
+HRSTA_ALL wp17try_cts SS setup worst -724 ps over 3177 endpoints (worst at acc_subsystem/n223)
+HRSTA wp17try_cts TT (clock 1000 ps): worst -241 ps, endpoints with negative slack 47; hold worst -119 ps
+HRSTA_PATH -241 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -224 write_norm_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/norm_unit_passthru_q_io_enq_valid
+HRSTA_PATH -221 mvin_rep_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n220
+HRSTA_ALL wp17try_cts TT hold worst -119 ps over 12281 endpoints
+HRSTA_ALL wp17try_cts TT setup worst -241 ps over 47 endpoints (worst at acc_subsystem/n223)
+12:06 PM TRY DONE

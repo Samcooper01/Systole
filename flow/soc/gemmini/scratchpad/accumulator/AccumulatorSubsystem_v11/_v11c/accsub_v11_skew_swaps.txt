@@ -1,0 +1,2 @@
+clkbuf_leaf_2648_clock_regs BUFx24_ASAP7_75t_SL -> BUFx24_ASAP7_75t_L  endpoint -4.6 -> -0.7  sinks setup 673.7 hold 73.9  (acc_adders/m_97.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D)
+clkbuf_leaf_2648_clock_regs BUFx24_ASAP7_75t_L -> BUFx24_ASAP7_75t_R  endpoint -0.7 -> 6.7  sinks setup 665.1 hold 65.3  (acc_adders/m_97.io_sum_muladder/mulAddResult_mulAddC_s1_pipe_b[18]$_DFFE_PP_/D)

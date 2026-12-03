@@ -1,0 +1,14 @@
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Queue2_GemminiCmd_hr.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/ram_2x274_hr.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Arbiter5_RoCCCommand.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopConv.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopConvExecute.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopConvLdBias.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopConvLdInput.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopConvLdWeight.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopConvSt.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Pipeline_3.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Pipeline_4.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Pipeline_5.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Pipeline_6.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Pipeline_7.sv

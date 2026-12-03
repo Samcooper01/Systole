@@ -1,0 +1,71 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+07:57 AM WP33 RESUME at detailed placement (v7e: reader response side spread, the response queue's control beside the ready pins)
+07:57 AM detailed placement (v7e)
+EVICT moved 3475 standard cells off macros
+READER SPREAD moved 109684 cells: x 897..1077 -> even over 905..1077, y 1000..1500, per 20 um band
+READY CONE moved 82 cells (18 read-pointer flops) next to 2 ready pins at (897,1425)
+QUEUE CONTROL moved 73 cells (67 control flops and next-state gates, of them 64 next-state gates; 6 pin-side gates) into the cluster; 761 macro input pins within 60 um
+QUEUE CONTROL member _219718_ 1
+QUEUE CONTROL member _223933_ 1
+QUEUE CONTROL member _223942_ 1
+QUEUE CONTROL member _224980_ 1
+QUEUE CONTROL member _224984_ 1
+QUEUE CONTROL member place580726 1
+QUEUE CONTROL member place580721 1
+QUEUE CONTROL member place487690 1
+QUEUE CONTROL member place487685 1
+QUEUE CONTROL member _223945_ 1
+QUEUE CONTROL member _223946_ 1
+QUEUE CONTROL member place484854 1
+READER STRIP columns (%, 10 um from x 897): 5 20 21 21 21 20 21 20 21 21 21 20 21 21 21 21 21 20
+READER STRIP MAX 21
+HRSTA wp33_placed SS (clock 900 ps): worst -302 ps, endpoints with negative slack 5749; hold worst -13 ps
+HRSTA_PATH -302 reader/beatPacker/bytesSent[0]$_SDFFCE_PP0P_/QN -> reader_resp_ram_1_mask_105$_DFFE_PP_/D
+HRSTA_PATH -301 reader/beatPacker/bytesSent[0]$_SDFFCE_PP0P_/QN -> reader_resp_ram_0_mask_105$_DFFE_PP_/D
+HRSTA_PATH -296 reader/beatPacker/bytesSent[4]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1775]$_DFFE_PP_/D
+HRSTA_ALL wp33_placed SS hold worst -13 ps over 19 endpoints
+HRSTA_ALL wp33_placed SS setup worst -302 ps over 5749 endpoints (worst at reader_resp_ram_1_mask_105$_DFFE_PP_/D)
+HRSTA wp33_placed TT (clock 1000 ps): worst 88 ps, endpoints with negative slack 0; hold worst -30 ps
+HRSTA_PATH 88 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 115 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/ce_in
+HRSTA_PATH 132 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/ce_in
+HRSTA_ALL wp33_placed TT hold worst -30 ps over 1279 endpoints
+HRSTA_ALL wp33_placed TT setup worst 88 ps over 0 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+PINSLACK n83 556
+PINSLACK n77 583
+08:09 AM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1671 left_strip 1673 sram_gap01 1670 sram_bottom 1664 sram_gap23 1665 sram_gap12 1671 acc 1690
+[INFO RSZ-0032] Inserted 2174 hold buffers.
+HRSTA wp33_cts SS (clock 900 ps): worst -248 ps, endpoints with negative slack 6397; hold worst -144 ps
+HRSTA_PATH -248 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -235 write_scale_q/deq_ptr_value[1]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -230 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_ALL wp33_cts SS hold worst -144 ps over 3888 endpoints
+HRSTA_ALL wp33_cts SS setup worst -248 ps over 6397 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+HRSTA wp33_cts TT (clock 1000 ps): worst 101 ps, endpoints with negative slack 0; hold worst -150 ps
+HRSTA_PATH 101 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 106 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH 125 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_ALL wp33_cts TT hold worst -150 ps over 4081 endpoints
+HRSTA_ALL wp33_cts TT setup worst 101 ps over 0 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+09:31 AM typical-corner setup then hold repair
+SETUP_HOLD_TT before: hold worst -150 ps over 4081 endpoints; setup worst 101 ps
+SETUP_HOLD_TT after setup repair: hold worst -150 ps over 4081 endpoints; setup worst 101 ps
+[INFO RSZ-0046] Found 4081 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 37506 hold buffers.
+SETUP_HOLD_TT after: hold worst 0 ps over 14 endpoints; setup worst 101 ps
+09:36 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp33_final SS (clock 900 ps): worst -248 ps, endpoints with negative slack 6397; hold worst 17 ps
+HRSTA_PATH -248 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -235 write_scale_q/deq_ptr_value[1]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -230 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_ALL wp33_final SS hold worst 17 ps over 0 endpoints
+HRSTA_ALL wp33_final SS setup worst -248 ps over 6397 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+HRSTA wp33_final TT (clock 1000 ps): worst 101 ps, endpoints with negative slack 0; hold worst -0 ps
+HRSTA_PATH 101 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 106 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH 125 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_ALL wp33_final TT hold worst -0 ps over 14 endpoints
+HRSTA_ALL wp33_final TT setup worst 101 ps over 0 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+09:41 AM WP33 CLOCK-TREE STAGE DONE

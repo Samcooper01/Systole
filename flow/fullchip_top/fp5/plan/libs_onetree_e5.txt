@@ -1,0 +1,21 @@
+Rocket	plan/libs_onetree_e5/Rocket_tt.lib	mid_rise 123.6	spread_rise 18.2
+FPU	plan/libs_onetree_e5/FPU_tt.lib	mid_rise 136.3	spread_rise 24.4
+DCache	plan/libs_onetree_e5/DCache_tt.lib	mid_rise 136.1	spread_rise 18.4
+Frontend	plan/libs_onetree_e5/Frontend_tt.lib	mid_rise 132.9	spread_rise 81.6
+PTW	plan/libs_onetree_e5/PTW_tt.lib	mid_rise 76.1	spread_rise 12.0
+VectorBackend	plan/libs_onetree_e5/VectorBackend_tt.lib	mid_rise 281.9	spread_rise 37.3
+VectorMemUnit	plan/libs_onetree_e5/VectorMemUnit_tt.lib	mid_rise 107.8	spread_rise 20.0
+LoopConv	plan/libs_onetree_e5/LoopConv_tt.lib	mid_rise 183.7	spread_rise 37.5
+LoopMatmul	plan/libs_onetree_e5/LoopMatmul_tt.lib	mid_rise 94.2	spread_rise 16.2
+AlwaysOutTransposer	plan/libs_onetree_e5/AlwaysOutTransposer_tt.lib	mid_rise 369.0	spread_rise 41.0
+ReservationStation	plan/libs_onetree_e5/ReservationStation_tt.lib	mid_rise 128.9	spread_rise 19.9
+DTLB_2	plan/libs_onetree_e5/DTLB_2_tt.lib	mid_rise 67.4	spread_rise 9.5
+CLINT	plan/libs_onetree_e5/CLINT_tt.lib	mid_rise 80.4	spread_rise 10.3
+TLDebugModuleInner	plan/libs_onetree_e5/TLDebugModuleInner_tt.lib	mid_rise 70.0	spread_rise 11.7
+TLPLIC	plan/libs_onetree_e5/TLPLIC_tt.lib	mid_rise 57.7	spread_rise 8.5
+DecoupledSerialPhy	/home/sam/Geetus2.0/Systole/flow/soc/uncore/serial/DecoupledSerialPhy/results/asap7/DecoupledSerialPhy/base/DecoupledSerialPhy_tt.lib	no-entries
+MeshInt128	plan/libs_onetree_e5/MeshInt128_tt.lib	mid_rise 5664.4	spread_rise 469.4
+Scratchpad	plan/libs_onetree_e5/Scratchpad_tt.lib	mid_rise 877.7	spread_rise 677.7
+cc_banks_0_ext	/home/sam/eda/srams_systole/cc_banks_0_ext/cc_banks_0_ext.lib	no-entries
+cc_dir_ext	/home/sam/eda/srams_systole/cc_dir_ext/cc_dir_ext.lib	no-entries
+mem_1_ext	/home/sam/eda/srams_systole/mem_1_ext/mem_1_ext.lib	no-entries

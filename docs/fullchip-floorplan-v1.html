@@ -1,0 +1,223 @@
+<title>Systole Floorplan v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+/* Layout: one reading column; the to-scale die drawing is the centerpiece, then numbers, timing, and the decision. */
+:root {
+  --bg: #f6f7f5; --panel: #ffffff; --fg: #1b2420; --muted: #5d6a64; --rule: #d5dbd7;
+  --accent: #1f6f5c; --warn: #a3471c; --ok: #2d7a3f;
+  --array: #c9dfd6; --array-line: #3f7f6a;
+  --mem: #e7d9c4; --mem-line: #8a6a3d;
+  --core: #d6dcef; --core-line: #4a5a92;
+  --vec: #e4d3e8; --vec-line: #7b4f86;
+  --ctl: #f0e3b8; --ctl-line: #8a7424;
+  --unc: #dcdcdc; --unc-line: #666;
+  --band: #f3c9b5;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121715; --panel: #1a211e; --fg: #e3e8e5; --muted: #9aa7a1; --rule: #2e3833;
+  --accent: #6cc3a6; --warn: #f08a5d; --ok: #7bcf8c;
+  --array: #1f3a31; --array-line: #6cc3a6; --mem: #3a3020; --mem-line: #d1ad74; --core: #252c46; --core-line: #95a3dc;
+  --vec: #36263b; --vec-line: #c99bd4; --ctl: #3a3418; --ctl-line: #d9c26a; --unc: #2c2c2c; --unc-line: #aaa; --band: #4a2a1d;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121715; --panel: #1a211e; --fg: #e3e8e5; --muted: #9aa7a1; --rule: #2e3833;
+  --accent: #6cc3a6; --warn: #f08a5d; --ok: #7bcf8c;
+  --array: #1f3a31; --array-line: #6cc3a6; --mem: #3a3020; --mem-line: #d1ad74; --core: #252c46; --core-line: #95a3dc;
+  --vec: #36263b; --vec-line: #c99bd4; --ctl: #3a3418; --ctl-line: #d9c26a; --unc: #2c2c2c; --unc-line: #aaa; --band: #4a2a1d;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; display: grid; gap: 36px; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.1rem; line-height: 1.15; }
+h2 { font-size: 1.35rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; max-width: 68ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+.fig { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; overflow-x: auto; }
+.fig svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 2px; border: 1px solid; display: inline-block; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.stat { border-top: 2px solid var(--accent); padding-top: 8px; display: grid; gap: 2px; }
+.stat b { font-family: var(--mono); font-size: 1.15rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 560px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { font-family: var(--mono); font-size: 0.72rem; padding: 2px 7px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
+.pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.mid { color: var(--accent); }
+.options { display: grid; gap: 12px; }
+.opt { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.opt.rec { border-color: var(--accent); }
+.opt h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.opt p { color: var(--fg); }
+.opt .cost { color: var(--muted); font-size: 0.9rem; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 70ch; }
+code { font-family: var(--mono); font-size: 0.86em; }
+svg text { font-family: var(--body); fill: var(--fg); }
+svg .lbl { font-size: 46px; font-weight: 600; }
+svg .sml { font-size: 30px; }
+svg .dim { font-size: 34px; fill: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="eyebrow">Systole full chip · flat top · floorplan v1 · 2026-11-15</div>
+    <h1>Floorplan v1 of the flat top</h1>
+    <p class="lede">All 24 hard macros placed around the 128 by 128 integer array, the glue logic synthesized and loaded, tap cells in. Nothing is placed or routed yet. This page is the stop point before anything is pushed through.</p>
+  </header>
+
+  <section>
+    <div class="fig" role="img" aria-label="To-scale floorplan of the 5128 by 3888 micrometre die">
+      <svg viewBox="-60 -60 5250 4040" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0,3888) scale(1,-1)">
+          <rect x="0" y="0" width="5128" height="3888" fill="var(--panel)" stroke="var(--fg)" stroke-width="6"/>
+          <!-- skew-register bands above and below the Mesh -->
+          <rect x="1600" y="10" width="3488" height="190" fill="var(--band)" opacity="0.7"/>
+          <rect x="1600" y="3688" width="3488" height="190" fill="var(--band)" opacity="0.7"/>
+          <!-- the Mesh -->
+          <rect x="1600" y="200" width="3488" height="3488" fill="var(--array)" stroke="var(--array-line)" stroke-width="6"/>
+          <!-- Scratchpad shell and transposer -->
+          <rect x="40" y="1032" width="1080" height="1824" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="5"/>
+          <rect x="1160" y="1736" width="418" height="418" fill="var(--ctl)" stroke="var(--ctl-line)" stroke-width="4"/>
+          <!-- core cluster -->
+          <rect x="40" y="2904" width="293" height="293" fill="var(--vec)" stroke="var(--vec-line)" stroke-width="4"/>
+          <rect x="40" y="3240" width="93" height="93" fill="var(--vec)" stroke="var(--vec-line)" stroke-width="4"/>
+          <rect x="376" y="2904" width="131" height="131" fill="var(--core)" stroke="var(--core-line)" stroke-width="4"/>
+          <rect x="376" y="3080" width="105" height="105" fill="var(--core)" stroke="var(--core-line)" stroke-width="4"/>
+          <rect x="552" y="2904" width="249" height="249" fill="var(--core)" stroke="var(--core-line)" stroke-width="4"/>
+          <rect x="552" y="3200" width="140" height="140" fill="var(--core)" stroke="var(--core-line)" stroke-width="4"/>
+          <rect x="728" y="3200" width="32" height="32" fill="var(--ctl)" stroke="var(--ctl-line)" stroke-width="3"/>
+          <rect x="848" y="2904" width="200" height="200" fill="var(--core)" stroke="var(--core-line)" stroke-width="4"/>
+          <rect x="1096" y="2904" width="104" height="104" fill="var(--ctl)" stroke="var(--ctl-line)" stroke-width="4"/>
+          <rect x="1096" y="3048" width="86" height="86" fill="var(--ctl)" stroke="var(--ctl-line)" stroke-width="4"/>
+          <rect x="1248" y="2904" width="204" height="204" fill="var(--ctl)" stroke="var(--ctl-line)" stroke-width="4"/>
+          <!-- level 2 cache banks and directory, memory-bus memory, uncore -->
+          <rect x="40" y="40" width="1327" height="33" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="3"/>
+          <rect x="40" y="120" width="1327" height="33" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="3"/>
+          <rect x="40" y="200" width="1327" height="33" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="3"/>
+          <rect x="40" y="280" width="1327" height="33" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="3"/>
+          <rect x="40" y="360" width="332" height="18" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="3"/>
+          <rect x="400" y="360" width="664" height="33" fill="var(--mem)" stroke="var(--mem-line)" stroke-width="3"/>
+          <rect x="40" y="480" width="82" height="82" fill="var(--unc)" stroke="var(--unc-line)" stroke-width="3"/>
+          <rect x="1400" y="40" width="47" height="47" fill="var(--unc)" stroke="var(--unc-line)" stroke-width="3"/>
+          <rect x="1480" y="40" width="21" height="21" fill="var(--unc)" stroke="var(--unc-line)" stroke-width="3"/>
+          <rect x="1520" y="40" width="13" height="13" fill="var(--unc)" stroke="var(--unc-line)" stroke-width="3"/>
+          <!-- data flow arrows -->
+          <g stroke="var(--accent)" stroke-width="14" fill="none">
+            <path d="M1120 1500 L1300 1500 L1300 105 L4900 105"/>
+            <path d="M4900 3783 L1360 3783 L1360 2400 L1120 2400"/>
+            <path d="M1120 1944 L1160 1944"/><path d="M1578 1944 L1600 1944"/>
+          </g>
+          <g fill="var(--accent)">
+            <polygon points="4900,70 4980,105 4900,140"/>
+            <polygon points="1160,2365 1090,2400 1160,2435"/>
+          </g>
+        </g>
+        <!-- labels in screen coordinates (y = 3888 - layout y) -->
+        <text class="lbl" x="3344" y="1900" text-anchor="middle">Mesh, 128 × 128 integer array</text>
+        <text class="sml" x="3344" y="1960" text-anchor="middle">3488 × 3488 µm, the frozen mesh_int128_v2</text>
+        <text class="sml" x="3344" y="3815" text-anchor="middle">input skew band: operands B and D enter on the Mesh bottom edge</text>
+        <text class="sml" x="3344" y="128" text-anchor="middle">output deskew band: results C and B leave on the Mesh top edge</text>
+        <text class="lbl" x="580" y="1900" text-anchor="middle">Scratchpad</text>
+        <text class="sml" x="580" y="1950" text-anchor="middle">frozen shell + accumulator,</text>
+        <text class="sml" x="580" y="1990" text-anchor="middle">mirrored to face the Mesh</text>
+        <text class="sml" x="1369" y="1740" text-anchor="middle">transposer</text>
+        <text class="sml" x="186" y="1030" text-anchor="middle">Vector</text>
+        <text class="sml" x="186" y="1065" text-anchor="middle">Backend</text>
+        <text class="sml" x="86" y="600" text-anchor="middle">vector memory</text>
+        <text class="sml" x="441" y="925" text-anchor="middle">floating point</text>
+        <text class="sml" x="428" y="755" text-anchor="middle">Rocket</text>
+        <text class="sml" x="676" y="855" text-anchor="middle">DCache</text>
+        <text class="sml" x="622" y="618" text-anchor="middle">page walker</text>
+        <text class="sml" x="948" y="890" text-anchor="middle">Frontend</text>
+        <text class="sml" x="1350" y="870" text-anchor="middle">LoopConv</text>
+        <text class="sml" x="1148" y="1010" text-anchor="middle">reservation</text>
+        <text class="sml" x="1139" y="760" text-anchor="middle">LoopMatmul</text>
+        <text class="sml" x="700" y="3720" text-anchor="middle">level 2 cache: 4 data banks and directory; memory-bus scratch memory</text>
+        <text class="sml" x="160" y="3370">serial link</text>
+        <text class="sml" x="1420" y="3780" text-anchor="middle">debug, timer, interrupts</text>
+        <text class="dim" x="2564" y="3990" text-anchor="middle">5128 µm</text>
+        <text class="dim" x="-20" y="1944" text-anchor="middle" transform="rotate(-90 -20 1944)">3888 µm</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--array);border-color:var(--array-line)"></i>array</span>
+      <span><i class="sw" style="background:var(--mem);border-color:var(--mem-line)"></i>memory (Scratchpad, level 2 cache, memory-bus memory)</span>
+      <span><i class="sw" style="background:var(--core);border-color:var(--core-line)"></i>core (Rocket, floating point unit, DCache, Frontend, page table walker)</span>
+      <span><i class="sw" style="background:var(--vec);border-color:var(--vec-line)"></i>vector unit</span>
+      <span><i class="sw" style="background:var(--ctl);border-color:var(--ctl-line)"></i>accelerator control</span>
+      <span><i class="sw" style="background:var(--unc);border-color:var(--unc-line)"></i>uncore</span>
+      <span><i class="sw" style="background:var(--band);border-color:var(--warn)"></i>skew-register bands</span>
+    </div>
+    <p>Drawn to scale from the floorplan database. The arrows are the main data path: operands leave the Scratchpad, turn the bottom-left corner and run along the Mesh's bottom edge through the skew registers (one register per column, about 27 µm apart), and results come back along the top edge and down to the accumulator. The small memories are FakeRAM models (<a href="https://github.com/ABKGroup/FakeRAM2.0">FakeRAM2.0</a>): sized and timed, with no layout inside.</p>
+  </section>
+
+  <section>
+    <h2>What is in it</h2>
+    <div class="stats">
+      <div class="stat"><b>5.13 × 3.89 mm</b><small>die, 19.9 mm²</small></div>
+      <div class="stat"><b>24</b><small>hard macros, 14.9 mm² of them</small></div>
+      <div class="stat"><b>1.03 M</b><small>glue cells, 0.152 mm² (361 k flip-flops)</small></div>
+      <div class="stat"><b>1.06 M</b><small>nets; the Scratchpad shell was 1.3 M</small></div>
+    </div>
+    <ul>
+      <li>The glue logic is 4 to 5 times smaller than estimated. The agent matched Gemmini's pipeline to the integer Mesh (one register per element), which cut the skew registers from 1.27 million bits to 418 thousand.</li>
+      <li>At this size the flat top should fit in this machine's memory for routing, so there is no case for splitting the skew registers into new macros.</li>
+      <li>Not in yet: the power grid, chip pin positions (currently unassigned) and the top clock tree.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Early timing read: typical corner, 1 GHz</h2>
+    <p>Measured on the floorplan database with ideal clocks and no wires, so it is optimistic on wiring and does not yet include the top clock tree. 6,118 endpoints fail. They fall into three groups.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Group</th><th>Endpoints</th><th>Worst</th><th>What it is</th><th>Fixable at the top</th></tr></thead>
+        <tbody>
+          <tr><td>Glue to glue</td><td class="n">0</td><td class="n">meets</td><td>The glue logic itself meets 1 GHz.</td><td><span class="pill ok">nothing to fix</span></td></tr>
+          <tr><td>Mesh and Scratchpad outputs</td><td class="n">4,695</td><td class="n">−2,098 ps</td><td>The Mesh's clock reaches its registers 5.4 to 7.2 ns after its clock pin (the Scratchpad's 0.8 to 1.3 ns). With ideal clocks at the top, every path out of them looks several cycles late.</td><td><span class="pill ok">yes</span> the top clock tree feeds the Mesh early and the rest late</td></tr>
+          <tr><td>Accelerator control and memory paths</td><td class="n">about 1,200</td><td class="n">−266 to −351 ps</td><td>LoopMatmul, VectorMemUnit and DCache outputs into the glue.</td><td><span class="pill mid">probably</span> to be traced; skew or a top register</td></tr>
+          <tr><td>Core-cluster boundaries</td><td class="n">about 120</td><td class="n">−693 ps</td><td>Rocket's pipeline crosses its macros combinationally. The path from the Frontend to the floating point unit runs through the Frontend, Rocket, the floating point unit, Rocket again and back into the floating point unit in one cycle (−646 ps). DCache leaves and comes back to itself through Rocket and the glue (−499 ps). VectorBackend does the same (−693 ps).</td><td><span class="pill warn">no</span> a path that leaves a macro and returns to it in one cycle cannot be fixed by clock skew</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The last row is the real problem. Each core block was hardened alone, with a placeholder budget of 70 ps in and 30 ps out at its pins. Rocket's pipeline was never meant to be cut at these boundaries, so a single cycle now passes through two or three frozen macros, each carrying its own internal logic behind the pins.</p>
+  </section>
+
+  <section>
+    <h2>Decision needed before pushing it through</h2>
+    <div class="options">
+      <div class="opt rec">
+        <h3>A. A separate, slower clock for the processor (recommended)</h3>
+        <p>The accelerator (Mesh, Scratchpad, loop units, transposer) stays at 1 GHz. Rocket, its floating point unit, caches and vector unit get their own clock, set by their worst boundary loop: about 1.7 ns before wiring, so roughly 550 to 600 MHz typical. Every frozen macro is used as is.</p>
+        <p class="cost">Cost: clock-domain-crossing logic in the glue between the processor and the accelerator (command and response queues, the accelerator's memory and address-translation requests), verified in simulation. This reverses today's one-clock decision, and is the asynchronous domain the original plan had for the accelerator.</p>
+      </div>
+      <div class="opt">
+        <h3>B. Flatten the processor's blocks into the top</h3>
+        <p>Drop the Rocket, DCache, Frontend, page table walker, floating point unit and vector macros and place their RTL (Register Transfer Level), which still carries patches 0001, 0008 and 0009, as top-level logic, so the boundaries disappear. Keeps one 1 GHz clock.</p>
+        <p class="cost">Cost: the top grows by about 1.5 million cells to about 2.5 million, which puts routing back near or past this machine's 62 GB. Those blocks' 1 GHz closure has to be redone inside the top. No macro is respun, but six closed macros are thrown away.</p>
+      </div>
+      <div class="opt">
+        <h3>C. Top-level hacks only, one clock</h3>
+        <p>Clock skew between macros and extra registers where the protocol allows.</p>
+        <p class="cost">Cost: cannot fix the loops that leave a macro and return to it. The chip would not meet 1 GHz anywhere the processor is involved.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the files are</h2>
+    <ul>
+      <li>Floorplan run: <code>flow/fullchip_top/fp1/</code> (config, <code>macro_place.tcl</code>, <code>macros.mk</code>, timing logs <code>tt_sta.log</code> and <code>tt_path.log</code>).</li>
+      <li>Glue synthesis: <code>flow/fullchip_top/glue_synth/</code>, with the macro connection counts in <code>affinity.tsv</code>.</li>
+      <li>Full-chip RTL (Register Transfer Level) and simulation: <code>rtl/fullchip/SystoleFP8SaturnMesh1L0Config/</code> and <code>flow/fullchip/</code>.</li>
+    </ul>
+  </section>
+</div>

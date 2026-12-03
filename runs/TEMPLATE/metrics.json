@@ -1,0 +1,100 @@
+{
+  "run_id": "<campaign>/<point>",
+  "date": "YYYY-MM-DD",
+  "stage": "A | B | C",
+  "campaign": "<name>",
+  "hypothesis": "<what this run tests>",
+  "baseline_ref": "self | <campaign>/<baseline-point>",
+
+  "config": {
+    "base": "AbstractConfig",
+    "core": "WithNBigCores(1) | WithNMedCores(1) | WithNSmallCores(1)",
+    "accelerator": "none | DefaultGemminiConfig",
+    "delta_from_previous": "<what changed vs the previous point>",
+    "params": {}
+  },
+
+  "provenance": {
+    "chipyard_version": "1.11.0",
+    "repo_commit": "<git sha>",
+    "seed": 0,
+    "tool_versions": {}
+  },
+
+  "durations_sec": {
+    "_comment": "wall-clock TOOL cost per stage (not chip performance); quantifies tiering, budgets sweeps",
+    "config": null,
+    "build": null,
+    "sim": null,
+    "synth": null,
+    "pnr": null
+  },
+
+  "gates": {
+    "functional": "PASS | FAIL | TODO",
+    "software_runs_on_isa": "PASS | FAIL | n/a | TODO",
+    "no_hang": "PASS | FAIL | TODO",
+    "cycles_not_worse": "PASS | FAIL | n/a | TODO",
+    "utilization_held": "PASS | FAIL | n/a | TODO",
+    "bandwidth_held": "PASS | FAIL | n/a | TODO",
+    "fmax_closes_target": "PASS | FAIL | TODO"
+  },
+
+  "workload": {
+    "kernel": "riscv-test | gemmini-matmul | gemmini-suite | layer-shape",
+    "shape": "",
+    "regime": "n/a | prefill | decode",
+    "precision": "n/a | int8 | fp8 | bf16"
+  },
+
+  "functional": {
+    "suite": "gemmini-matmul | gemmini-suite | riscv-tests | representative-layer",
+    "tests_passed": null,
+    "tests_total": null,
+    "reference": "none | gemmini-functional-model | python-fp8-model",
+    "match": "n/a | bit-exact | within-tolerance",
+    "completed": null
+  },
+
+  "performance": {
+    "total_cycles": null,
+    "array_utilization_pct": null,
+    "mfu_pct": null,
+    "dma_bytes_read": null,
+    "dma_bytes_written": null,
+    "dma_bytes_total": null,
+    "bytes_per_cycle": null,
+    "sustained_bandwidth_gbps": null
+  },
+
+  "area": {
+    "source": "synthesis | place-and-route | TODO",
+    "total_mm2": null,
+    "core_mm2": null,
+    "core_share_pct": null
+  },
+
+  "timing": {
+    "target_mhz": null,
+    "fmax_mhz": null,
+    "closed": null
+  },
+
+  "power": {
+    "source": "synthesis-estimate | place-and-route-activity | TODO",
+    "total_mw": null,
+    "core_mw": null,
+    "core_share_pct": null
+  },
+
+  "figure_of_merit": {
+    "tops": null,
+    "tops_per_w": null,
+    "tokens_per_s": null,
+    "tokens_per_s_per_w": null,
+    "energy_per_token_nj": null
+  },
+
+  "decision": "keep | back-off | TODO",
+  "notes": "<one-line summary>"
+}

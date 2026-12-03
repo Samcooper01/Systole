@@ -1,0 +1,12 @@
+10-21_06:41PM flagship regen + repartition start
+collateral closure: 93 files
+added /home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/Queue2_PixelRepeaterResp.sv
+added /home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/Queue2_PixelRepeaterResp_1.sv
+added /home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/ram_2x1176.sv
+added /home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/ram_2x160.sv
+added /home/sam/Geetus2.0/Systole/rtl/soc/gemmini/scratchpad/ram_2x3458.sv
+7 refreshed, 5 added; full list 102 files
+macro closure: 36 files; staged pieces: 4
+shell closure: 57 files; queues left in shell: 0
+shell refs to the repeater queue: 3028
+10-21_06:43PM REGEN DONE

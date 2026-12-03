@@ -1,0 +1,19 @@
+06:06 PM typical-corner hold repair (resumed)
+HOLD_TT before: hold worst -96 ps over 4074 endpoints; setup worst -136 ps
+[INFO RSZ-0046] Found 4074 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 27641 hold buffers.
+HOLD_TT after: hold worst -1 ps over 7 endpoints; setup worst -136 ps
+06:10 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp18_final SS (clock 900 ps): worst -514 ps, endpoints with negative slack 2216; hold worst 0 ps
+HRSTA_PATH -514 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -486 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -461 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp18_final SS hold worst 0 ps over 0 endpoints
+HRSTA_ALL wp18_final SS setup worst -514 ps over 2216 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+HRSTA wp18_final TT (clock 1000 ps): worst -136 ps, endpoints with negative slack 9; hold worst -1 ps
+HRSTA_PATH -136 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -116 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -81 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp18_final TT hold worst -1 ps over 7 endpoints
+HRSTA_ALL wp18_final TT setup worst -136 ps over 9 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+06:17 PM WP18 DONE

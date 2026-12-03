@@ -1,0 +1,19 @@
+05:02 AM proof start (background)
+05:03 AM check model elaborated: RegQueue modules 2, reader stage refs 1 files
+05:03 AM regen + repartition
+collateral closure: 87 files
+2 refreshed, 0 added; full list 104 files
+1601 ports (678 inputs, 923 outputs)
+macro closure: 36 files; staged pieces: 4
+shell closure: 51 files; queues left in shell: 0
+submodules: 0 old, 0 new, 0 differ
+top instances identical: True (8)
+boundary internal pins identical: True (2147)
+MACRO SAME
+05:05 AM macro unchanged; renaming the fake macro's timing models
+ss: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+tt: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+ff: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+pins per edge: {'L': 4662, 'R': 2405, 'T': 0, 'B': 4449} (capacity 7158)
+05:06 AM inputs ready; wp9 probe
+06:24 AM CHAIN DONE

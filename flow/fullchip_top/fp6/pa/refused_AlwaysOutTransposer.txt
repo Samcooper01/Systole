@@ -1,0 +1,4 @@
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.ex_controller.mesh.transposer io_outCol_bits_70_bits[5]
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.ex_controller.mesh.transposer io_outCol_bits_75_bits[1]
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.ex_controller.mesh.transposer io_outCol_bits_77_bits[4]
+system.tile_prci_domain.element_reset_domain_rockettile.gemmini.ex_controller.mesh.transposer io_outCol_bits_77_bits[6]

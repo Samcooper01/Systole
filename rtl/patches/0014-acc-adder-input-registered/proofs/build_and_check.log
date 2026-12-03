@@ -1,0 +1,10 @@
+ELAB START Mon 05 Oct 2026 07:59:55 PM CDT
+ELAB END rc=0 Mon 05 Oct 2026 08:01:04 PM CDT
+BUILD START Mon 05 Oct 2026 08:01:04 PM CDT
+BUILD END rc=0 Mon 05 Oct 2026 08:02:59 PM CDT
+SCALE CHECK DONE: 4 scale factors x 3 paths, sanity references PASS (0 bad words)
+scale_check: DIFFER
+diff: /home/sam/Geetus2.0/Systole/rtl/patches/0014-acc-adder-input-registered/proofs/scale_check.stock.words: No such file or directory
+ACC CHECK DONE: 6 matrices, reference matrices FAIL (512 bad words)
+acc_accumulate_check: ADDER-IN vs STOCK IDENTICAL (1548 words)
+PATCH 0014 CHECK DONE Mon 05 Oct 2026 09:25:13 PM CDT

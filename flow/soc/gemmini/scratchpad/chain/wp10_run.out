@@ -1,0 +1,56 @@
+06:26:10 AM WP10 START: wp9 netlist and floorplan v4; dma_read_pipe fenced with the writer; global placement onward
+06:26:10 AM global placement with four fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 19073 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 71333 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 23255 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 94650 insts
+UNFENCE removed 6 groups, 6 regions, released 198931 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  880/ 890/ 898  x p5/p50/p95 =  464/ 497/ 555
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  906/ 950/1029  x p5/p50/p95 =  637/ 754/ 777
+dma_read_pipe FLOPS                n=  4100  y p5/p50/p95 =  746/ 752/ 759  x p5/p50/p95 =  477/ 610/ 730
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  813/ 877/ 898  x p5/p50/p95 =  559/ 692/ 736
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1002/1025/1039  x p5/p50/p95 =  314/ 364/ 443
+reader FLOPS                       n=  9849  y p5/p50/p95 =  755/ 937/1040  x p5/p50/p95 =  811/ 874/ 926
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 =  745/ 748/ 752  x p5/p50/p95 =  864/ 873/ 882
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  931/ 958/ 983  x p5/p50/p95 =  160/ 167/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  895/ 899/ 899  x p5/p50/p95 =  797/ 799/ 801
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  756/ 830/ 888  x p5/p50/p95 =  772/ 790/ 800
+07:03:18 AM write path, pixel repeater (channel) and reader (right strip, x p5 811) in place; detailed placement
+07:19:52 AM placed; slow-corner gate
+07:20:28 AM GATE DONE; congestion estimate
+RUDY wp10 supply 128.5 um/um2 (M2-M7), 709211 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp10 channel   bins  705  mean 0.15  p50 0.05  p90 0.43  p99 1.11  max 1.42  bins>0.7: 18
+RUDY wp10 left_side bins  204  mean 0.17  p50 0.10  p90 0.39  p99 0.71  max 0.74  bins>0.7: 3
+RUDY wp10 right_side bins  204  mean 0.45  p50 0.26  p90 1.21  p99 2.12  max 2.15  bins>0.7: 47
+RUDY wp10 die       bins 2042  mean 0.21  p50 0.12  p90 0.50  p99 1.36  max 2.15  bins>0.7: 101
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   865  worst  -1384.7  reader_resp_ram_1_data[*]$_DFFE_PP_
+FAM   864  worst  -1383.6  reader_resp_ram_0_data[*]$_DFFE_PP_
+FAM   252  worst  -1257.4  read_issue_q.ram_ext.Memory[*][*]$_DFFE_PP_
+FAM     6  worst  -1281.7  acc_subsystem
+FAM     3  worst  -1433.7  spad_mems_3.q/ram[*]$_DFFE_PP_
+FAM     3  worst  -1233.5  ex_read_pipe_2/ram[*]$_DFFE_PP_
+FAM     1  worst  -1223.2  mvin_scale_acc_out_deq_ptr$_SDFF_PP0_
+FAM     1  worst  -1195.5  mvin_rep_out_deq_ptr$_SDFF_PP0_
+FAM     1  worst  -1172.9  read_issue_q.maybe_full$_SDFFE_PP0N_
+FAILING beyond -900 ps (gate): 4812 endpoints
+CAUSE 1 reader beat-packer loop (start or end in reader.beatPacker)    3998 endpoints  worst  -1385 ps
+CAUSE 2 SRAM write data (end at an SRAM pin)                             18 endpoints  worst  -1434 ps
+CAUSE 3 zero-writer to read_issue_q distance                            254 endpoints  worst  -1257 ps
+CAUSE 4 OTHER                                                           542 endpoints  worst  -1282 ps
+EVICT moved 45913 standard cells off macros
+07:22:08 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 13519; beyond -700: 7917
+GHZ   4082 worst  -1229  reader_resp_ram_N_data[*]$_DFFE_PP_
+GHZ   2048 worst   -877  reader.beatPacker/buffer[*]$_DFFE_PP_
+GHZ   1593 worst  -1283  acc_subsystem
+GHZ   1051 worst  -1191  writer_req_q/ram_N_data[*]$_DFFE_PP_
+GHZ   1025 worst   -777  ex_read_pipe_3/ram[*]$_DFFE_PP_
+GHZ   1011 worst  -1233  ex_read_pipe_2/ram[*]$_DFFE_PP_
+GHZ    807 worst   -606  spad_mems_0.q/ram[*]$_DFFE_PP_
+GHZ    725 worst  -1397  spad_mems_3.q/ram[*]$_DFFE_PP_
+GHZ    252 worst  -1200  read_issue_q.ram_ext.Memory[*][*]$_DFFE_PP_
+GHZ    245 worst   -580  reader_resp_ram_N_mask_N$_DFFE_PP_
+GHZ    144 worst   -781  writer/tlb_q.ram[*]$_DFFE_PP_
+07:30:13 AM WP10 DONE

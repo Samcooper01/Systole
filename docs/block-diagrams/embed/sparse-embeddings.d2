@@ -1,0 +1,16 @@
+# Systole aside: recommendation embeddings and SparseCore.
+# The sparse embedding lookups feed the dense matmul core.
+# render:  d2 sparse-embeddings.d2 sparse-embeddings.svg
+direction: right
+
+inp: "sparse inputs\nuser, item, ad IDs\n(a few out of billions)" {shape: text}
+sc: "SparseCore\ngather rows + pool,\nacross sharded tables"
+tables: "embedding tables\n(terabytes,\nsharded across chips)"
+dense: "dense core\n(matmul engine)\nthe network on top"
+out: "prediction\n(click / rank)" {shape: text}
+
+inp -> sc
+sc -> tables: "scattered lookups"
+tables -> sc: "rows"
+sc -> dense: "dense feature vectors"
+dense -> out

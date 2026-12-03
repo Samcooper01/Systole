@@ -1,0 +1,21 @@
+[2026-09-19 20:10:52] === INT C2-cts (clock-balance) START ===
+[2026-09-19 20:10:52] >> make synth
+[2026-09-19 20:11:01]    synth -> 0
+[2026-09-19 20:11:01] >> make floorplan
+[2026-09-19 20:11:29]    floorplan -> 0
+[2026-09-19 20:11:31]    PIN-ACCESS GATE: check_pin_access: PEClusterInt4: 16 instances x 481 pins = 7696 checked; 0 NOT accessible
+[2026-09-19 20:11:31] >> make place
+[2026-09-19 20:12:17]    place -> 0
+[2026-09-19 20:12:17]    GATE PPL-0070 = 0
+? ; place peak Peak memory: 1073736
+[2026-09-19 20:12:17] >> make cts
+[2026-09-19 20:12:26]    cts -> 0
+[2026-09-19 20:12:26] >> make route
+[2026-09-19 20:21:17]    route -> 0
+[2026-09-19 20:21:17] === ROUTE OK ===
+[2026-09-19 20:21:17] >> make finish
+[2026-09-19 20:36:21]    finish -> 2
+[2026-09-19 20:36:21] finish nonzero
+[2026-09-19 20:36:21]    FMAX(SS): core_clock period_min = 1548.51 fmax = 645.78
+[2026-09-19 20:36:21]    DRC: 4
+[2026-09-19 20:36:21] === INT C2-cts DONE ===

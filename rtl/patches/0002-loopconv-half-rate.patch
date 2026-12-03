@@ -1,0 +1,714 @@
+--- a/soc/gemmini/loop/LoopConv.sv
++++ b/soc/gemmini/loop/LoopConv.sv
+@@ -173,6 +173,35 @@
+   input  [5:0]  io_ex_completed,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1184:14]
+   output        io_busy	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1184:14]
+ );
++  // ---- half rate (rtl/patches/half_rate): phase, enable, completion accumulators ----
++  reg        hr_phase;
++  wire       hr_en = hr_phase | reset;
++  reg  [5:0] hr_ld_acc;
++  reg  [5:0] hr_st_acc;
++  reg  [5:0] hr_ex_acc;
++  // completions seen by the unit on its update cycle: this cycle's count plus any held from the
++  // off-phase cycle. The sum cannot exceed the commands in flight (4-, 3- and 5-bit tallies), which
++  // the existing utilization assertions below check, so 6 bits never overflow.
++  wire [5:0] hr_ld_completed = hr_ld_acc + io_ld_completed;
++  wire [5:0] hr_st_completed = hr_st_acc + io_st_completed;
++  wire [5:0] hr_ex_completed = hr_ex_acc + io_ex_completed;
++  wire       _hr_cmd_q_io_enq_ready;
++  always @(posedge clock) begin
++    if (reset) begin
++      hr_phase <= 1'h0;
++      hr_ld_acc <= 6'h0;
++      hr_st_acc <= 6'h0;
++      hr_ex_acc <= 6'h0;
++    end
++    else begin
++      hr_phase <= ~hr_phase;
++      hr_ld_acc <= hr_phase ? 6'h0 : hr_ld_completed;
++      hr_st_acc <= hr_phase ? 6'h0 : hr_st_completed;
++      hr_ex_acc <= hr_phase ? 6'h0 : hr_ex_completed;
++    end
++  end
++  // ---- end half rate ----
++
+ 
+   wire        _arb_io_in_0_ready;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1220:19]
+   wire        _arb_io_in_1_ready;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1220:19]
+@@ -362,20 +391,20 @@
+   reg  [2:0]  st_utilization;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1230:31]
+   reg  [4:0]  ex_utilization;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1231:31]
+   `ifndef SYNTHESIS	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
+-    always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
+-      if (~reset & {2'h0, ld_utilization} < io_ld_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1229:31, :1237:{9,25}]
++    always @(posedge clock) if (hr_en) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
++      if (~reset & {2'h0, ld_utilization} < hr_ld_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1229:31, :1237:{9,25}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
+           $error("Assertion failed: ld utilization underflow\n    at LoopConv.scala:1237 assert(ld_utilization >= io.ld_completed, \"ld utilization underflow\")\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
+         if (`STOP_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
+           $fatal;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1237:9]
+       end
+-      if (~reset & {3'h0, st_utilization} < io_st_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1230:31, :1237:9, :1238:{9,25}]
++      if (~reset & {3'h0, st_utilization} < hr_st_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1230:31, :1237:9, :1238:{9,25}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1238:9]
+           $error("Assertion failed: st utilization underflow\n    at LoopConv.scala:1238 assert(st_utilization >= io.st_completed, \"st utilization underflow\")\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1238:9]
+         if (`STOP_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1238:9]
+           $fatal;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1238:9]
+       end
+-      if (~reset & {1'h0, ex_utilization} < io_ex_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1231:31, :1235:36, :1237:9, :1239:{9,25}]
++      if (~reset & {1'h0, ex_utilization} < hr_ex_completed) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1231:31, :1235:36, :1237:9, :1239:{9,25}]
+         if (`ASSERT_VERBOSE_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1239:9]
+           $error("Assertion failed: ex utilization underflow\n    at LoopConv.scala:1239 assert(ex_utilization >= io.ex_completed, \"ex utilization underflow\")\n");	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1239:9]
+         if (`STOP_COND_)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1239:9]
+@@ -541,7 +570,7 @@
+   wire        _GEN_70 = (head_loop_id ? loops_1_running : loops_0_running) & (head_loop_id ? loops_1_ld_bias_completed : loops_0_ld_bias_completed) & (head_loop_id ? loops_1_ld_input_completed : loops_0_ld_input_completed) & (head_loop_id ? loops_1_ld_weights_completed : loops_0_ld_weights_completed) & (head_loop_id ? loops_1_ex_completed : loops_0_ex_completed) & (head_loop_id ? loops_1_st_completed : loops_0_st_completed);	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1102:{61,83,107,123}, :1195:18, :1196:29, :1203:37, :1517:27]
+   wire        _GEN_71 = reset | _GEN_70 & ~head_loop_id;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1102:{61,83,107,123}, :1151:16, :1196:29, :1279:71, :1517:{27,57}, :1523:23]
+   wire        _GEN_72 = reset | _GEN_70 & head_loop_id;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1102:{61,83,107,123}, :1151:16, :1196:29, :1279:71, :1517:{27,57}, :1523:23]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7]
++  always @(posedge clock) if (hr_en) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7]
+     if (_GEN_19 & _GEN_20 & ~loop_being_configured_id) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1203:37, :1279:{18,33,71}, :1281:38, :1283:57]
+       loops_0_outer_bounds_batch_size <= _cmd_q_io_deq_bits_cmd_rs1[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1286:74, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+       loops_0_outer_bounds_in_row_dim <= _cmd_q_io_deq_bits_cmd_rs1[31:16];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1285:74, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+@@ -785,9 +814,9 @@
+     end
+     else begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7]
+       head_loop_id <= _GEN_70 ^ head_loop_id;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1102:{61,83,107,123}, :1196:29, :1517:{27,57}, :1519:18]
+-      ld_utilization <= ld_utilization + {3'h0, _arb_io_in_2_ready & _ld_bias_io_cmd_valid | _arb_io_in_3_ready & _ld_weights_io_cmd_valid | _arb_io_in_4_ready & _ld_input_io_cmd_valid} - io_ld_completed[3:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1208:23, :1209:24, :1210:26, :1220:19, :1229:31, :1233:{36,60,86,111}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-      st_utilization <= st_utilization + {2'h0, _arb_io_in_0_ready & _st_io_cmd_valid} - io_st_completed[2:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1212:18, :1220:19, :1230:31, :1234:{36,54}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-      ex_utilization <= ex_utilization + {4'h0, _arb_io_in_1_ready & _ex_io_cmd_valid} - io_ex_completed[4:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1211:18, :1220:19, :1231:31, :1235:{36,54}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
++      ld_utilization <= ld_utilization + {3'h0, _arb_io_in_2_ready & _ld_bias_io_cmd_valid | _arb_io_in_3_ready & _ld_weights_io_cmd_valid | _arb_io_in_4_ready & _ld_input_io_cmd_valid} - hr_ld_completed[3:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1208:23, :1209:24, :1210:26, :1220:19, :1229:31, :1233:{36,60,86,111}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
++      st_utilization <= st_utilization + {2'h0, _arb_io_in_0_ready & _st_io_cmd_valid} - hr_st_completed[2:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1212:18, :1220:19, :1230:31, :1234:{36,54}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
++      ex_utilization <= ex_utilization + {4'h0, _arb_io_in_1_ready & _ex_io_cmd_valid} - hr_ex_completed[4:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1211:18, :1220:19, :1231:31, :1235:{36,54}, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       if (_GEN_52 & (|(loop_requesting_ld_bias_id ? loops_1_output_dram_addr : loops_0_output_dram_addr)))	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1380:35, :1384:39, :1386:36, :1396:30, :1401:{52,61}, :1402:26, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+         ld_bias_addr_start <= _ld_bias_addr_start_T_3[9] ? 9'h0 : _ld_bias_addr_start_T_3[8:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1380:35, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+       if (_GEN_61 & (|(loop_requesting_ex_id ? loops_1_output_dram_addr : loops_0_output_dram_addr)))	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1195:18, :1381:32, :1445:34, :1447:31, :1464:25, :1468:{47,56}, :1469:23, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+@@ -948,6 +977,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   LoopConvLdBias ld_bias (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1208:23]
+     .clock                                       (clock),
++    .ce (hr_en),	// half rate
+     .reset                                       (reset),
+     .io_req_ready                                (_ld_bias_io_req_ready),
+     .io_req_valid                                (ld_bias_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1394:68]
+@@ -972,6 +1002,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1208:23]
+   LoopConvLdInput ld_input (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1209:24]
+     .clock                                        (clock),
++    .ce (hr_en),	// half rate
+     .reset                                        (reset),
+     .io_req_ready                                 (_ld_input_io_req_ready),
+     .io_req_valid                                 (ld_input_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1419:71]
+@@ -1009,6 +1040,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1209:24]
+   LoopConvLdWeight ld_weights (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1210:26]
+     .clock                                            (clock),
++    .ce (hr_en),	// half rate
+     .reset                                            (reset),
+     .io_req_ready                                     (_ld_weights_io_req_ready),
+     .io_req_valid                                     (ld_weights_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1438:77]
+@@ -1041,6 +1073,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1210:26]
+   LoopConvExecute ex (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1211:18]
+     .clock                                            (clock),
++    .ce (hr_en),	// half rate
+     .reset                                            (reset),
+     .io_req_ready                                     (_ex_io_req_ready),
+     .io_req_valid                                     (ex_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1461:{53,91}, :1462:{41,82}]
+@@ -1084,6 +1117,7 @@
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1211:18]
+   LoopConvSt st (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1212:18]
+     .clock                                     (clock),
++    .ce (hr_en),	// half rate
+     .reset                                     (reset),
+     .io_req_ready                              (_st_io_req_ready),
+     .io_req_valid                              (st_io_req_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1485:{53,86}]
+@@ -1120,11 +1154,12 @@
+     .io_rob_overloaded                         (st_utilization[2]),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1230:31, :1270:42]
+     .io_loop_id                                (_st_io_loop_id)
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1212:18]
+-  Queue2_GemminiCmd cmd_q (	// @[src/main/scala/chisel3/util/Decoupled.scala:362:21]
++  Queue2_GemminiCmd_hr cmd_q (	// @[src/main/scala/chisel3/util/Decoupled.scala:362:21]
+     .clock                          (clock),
++    .ce (hr_en),	// half rate
+     .reset                          (reset),
+-    .io_enq_ready                   (io_in_ready),
+-    .io_enq_valid                   (io_in_valid),
++    .io_enq_ready                   (_hr_cmd_q_io_enq_ready),
++    .io_enq_valid                   (io_in_valid & hr_phase),
+     .io_enq_bits_cmd_inst_funct     (io_in_bits_cmd_inst_funct),
+     .io_enq_bits_cmd_inst_rs2       (io_in_bits_cmd_inst_rs2),
+     .io_enq_bits_cmd_inst_rs1       (io_in_bits_cmd_inst_rs1),
+@@ -1262,7 +1297,7 @@
+     .io_out_bits_rs1         (_arb_io_out_bits_rs1),
+     .io_out_bits_rs2         (_arb_io_out_bits_rs2)
+   );	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1220:19]
+-  assign io_out_valid = loop_configured ? _arb_io_out_valid : _cmd_q_io_deq_valid & ~is_loop_config_cmd & _cmd_q_io_deq_bits_cmd_inst_funct != 7'hF;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1220:19, :1242:49, :1243:77, :1251:{22,70,73,93,96}, src/main/scala/chisel3/util/Decoupled.scala:362:21]
++  assign io_out_valid = hr_phase & (loop_configured ? _arb_io_out_valid : _cmd_q_io_deq_valid & ~is_loop_config_cmd & _cmd_q_io_deq_bits_cmd_inst_funct != 7'hF);	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1220:19, :1242:49, :1243:77, :1251:{22,70,73,93,96}, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_cmd_inst_funct = loop_configured ? _arb_io_out_bits_inst_funct : _cmd_q_io_deq_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1220:19, :1246:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_cmd_inst_rs2 = loop_configured ? 5'h0 : _cmd_q_io_deq_bits_cmd_inst_rs2;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1246:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_cmd_inst_rs1 = loop_configured ? 5'h0 : _cmd_q_io_deq_bits_cmd_inst_rs1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1246:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+@@ -1275,6 +1310,7 @@
+   assign io_out_bits_cmd_rs2 = loop_configured ? _arb_io_out_bits_rs2 : _cmd_q_io_deq_bits_cmd_rs2;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1220:19, :1246:25, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_from_matmul_fsm = ~loop_configured & _cmd_q_io_deq_bits_from_matmul_fsm;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1246:25, :1249:37, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+   assign io_out_bits_from_conv_fsm = loop_configured | _cmd_q_io_deq_bits_from_conv_fsm;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1250:35, src/main/scala/chisel3/util/Decoupled.scala:362:21]
++  assign io_in_ready = _hr_cmd_q_io_enq_ready & hr_phase;	// half rate
+   assign io_busy = _cmd_q_io_deq_valid | loop_configured;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:1169:7, :1201:58, :1217:24, src/main/scala/chisel3/util/Decoupled.scala:362:21]
+ endmodule
+ 
+--- a/soc/gemmini/loop/LoopConvLdBias.sv
++++ b/soc/gemmini/loop/LoopConvLdBias.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopConvLdBias(	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:84:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:84:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:84:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:88:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:88:14]
+@@ -113,7 +114,7 @@
+   wire [16:0] _next_b_T_8 = {1'h0, b} + 17'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:117:14, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15]
+   wire [15:0] _next_b_T_10 = _next_b_T_8 > {1'h0, req_inner_bounds_batches - 16'h1} ? 16'h0 : _next_b_T_8[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:105:16, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_1 = io_req_ready_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:164:34, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:84:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:84:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:84:7]
+       state <= 2'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:103:22]
+     else if (_GEN_1)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+@@ -193,6 +194,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   Pipeline_3 command_p (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:138:25]
+     .clock                      (clock),
++    .ce (ce),	// half rate
+     .reset                      (reset),
+     .io_in_ready                (_command_p_io_in_ready),
+     .io_in_valid                (command_p_io_in_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:168:{43,69}]
+--- a/soc/gemmini/loop/LoopConvLdInput.sv
++++ b/soc/gemmini/loop/LoopConvLdInput.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopConvLdInput(	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:235:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:235:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:235:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:241:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:241:14]
+@@ -208,7 +209,7 @@
+   wire [16:0] _next_b_max_T = {1'h0, req_inner_bounds_batches} - 17'h1;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:258:16, :303:22, generators/gemmini/src/main/scala/gemmini/Util.scala:48:28]
+   wire [17:0] next_b = next_irow == 19'h0 - {2'h0, _state_T_1 >> _GEN_0} & next_icol == {{2{_next_b_T_9[18]}}, _next_b_T_9} & ~(|next_ich) ? ($signed({{3{b[15]}}, b} + {2'h0, b_it}) > $signed({{2{_next_b_max_T[16]}}, _next_b_max_T}) ? 18'h0 : _GEN_28 + {1'h0, b_it}) : _GEN_28;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:263:{37,59}, :271:14, :279:23, :284:118, :303:22, :370:21, :375:18, :379:{19,26,49,62,69,92}, generators/gemmini/src/main/scala/gemmini/Util.scala:48:28, :50:15, :52:{11,22}, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_37 = io_req_ready_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:338:34, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:235:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:235:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:235:7]
+       state <= 2'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:256:22]
+     else if (_GEN_37)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+@@ -302,6 +303,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   Pipeline_4 command_p (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:313:25]
+     .clock                      (clock),
++    .ce (ce),	// half rate
+     .reset                      (reset),
+     .io_in_ready                (_command_p_io_in_ready),
+     .io_in_valid                (command_p_io_in_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:342:{43,69}]
+--- a/soc/gemmini/loop/LoopConvLdWeight.sv
++++ b/soc/gemmini/loop/LoopConvLdWeight.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopConvLdWeight(	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:414:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:414:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:414:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:420:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:420:14]
+@@ -151,7 +152,7 @@
+   wire [16:0] _next_och_T_8 = {1'h0, och} + {1'h0, req_trans_weight_0132 | ~_max_chs_per_mvin_max_ochs_per_mvin_T ? 16'h80 : req_derived_params_ochs};	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:437:16, :444:38, :460:16, :481:14, :551:23, generators/gemmini/src/main/scala/gemmini/Util.scala:41:15]
+   wire [15:0] _next_och_T_10 = _next_och_T_8 > {1'h0, req_derived_params_ochs - 16'h1} ? 16'h0 : _next_och_T_8[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:437:16, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_16 = io_req_ready_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:519:34, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:414:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:414:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:414:7]
+       state <= 2'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:435:22]
+     else if (_GEN_16)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+@@ -245,6 +246,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   Pipeline_5 command_p (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:493:25]
+     .clock                      (clock),
++    .ce (ce),	// half rate
+     .reset                      (reset),
+     .io_in_ready                (_command_p_io_in_ready),
+     .io_in_valid                (command_p_io_in_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:523:{43,69}]
+--- a/soc/gemmini/loop/LoopConvExecute.sv
++++ b/soc/gemmini/loop/LoopConvExecute.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopConvExecute(	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:596:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:596:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:596:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:600:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:600:14]
+@@ -207,7 +208,7 @@
+   wire [15:0] _next_och_T_16 = _next_och_T_14 > {1'h0, req_derived_params_ochs - 16'h1} ? 16'h0 : _next_och_T_14[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:620:16, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_31 = _GEN_30 | _command_p_io_in_bits_cmd_T;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:643:17, :731:62, :786:{17,29}, :788:32, :806:12]
+   wire        _GEN_32 = io_req_ready_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:726:34, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:596:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:596:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:596:7]
+       state <= 2'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:618:22]
+     else if (_GEN_32)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+@@ -337,6 +338,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   Pipeline_6 command_p (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:691:25]
+     .clock                      (clock),
++    .ce (ce),	// half rate
+     .reset                      (reset),
+     .io_in_ready                (_command_p_io_in_ready),
+     .io_in_valid                (command_p_io_in_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:723:{35,55}, :730:{43,62}]
+--- a/soc/gemmini/loop/LoopConvSt.sv
++++ b/soc/gemmini/loop/LoopConvSt.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module LoopConvSt(	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:853:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:853:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:853:7]
+   output        io_req_ready,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:856:14]
+   input         io_req_valid,	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:856:14]
+@@ -170,7 +171,7 @@
+   wire [15:0] _next_b_T_17 = _next_b_T_15 > {1'h0, req_inner_bounds_batches - 16'h1} ? 16'h0 : _next_b_T_15[15:0];	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:874:16, generators/gemmini/src/main/scala/gemmini/Util.scala:39:28, :41:15, :43:17, src/main/scala/chisel3/util/Mux.scala:126:16]
+   wire        _GEN_19 = io_req_ready_0 & io_req_valid;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:972:34, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+   wire        _GEN_20 = _GEN_15 & req_no_pool;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:874:16, :887:17, :1019:36, :1020:24, :1027:12, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:853:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:853:7]
+     if (reset)	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:853:7]
+       state <= 3'h0;	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:872:22]
+     else if (_GEN_19)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+@@ -281,6 +282,7 @@
+   `endif // ENABLE_INITIAL_REG_
+   Pipeline_7 command_p (	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:917:25]
+     .clock                      (clock),
++    .ce (ce),	// half rate
+     .reset                      (reset),
+     .io_in_ready                (_command_p_io_in_ready),
+     .io_in_valid                (command_p_io_in_valid),	// @[generators/gemmini/src/main/scala/gemmini/LoopConv.scala:976:{43,52}]
+--- a/soc/gemmini/loop/Pipeline_3.sv
++++ b/soc/gemmini/loop/Pipeline_3.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module Pipeline_3(	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   output        io_in_ready,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+   input         io_in_valid,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+@@ -82,7 +83,7 @@
+   wire        stalling_1 = valids_1 & ~io_out_ready;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:{34,37}]
+   wire        stalling_0 = valids_0 & stalling_1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:34, :30:16]
+   wire        _GEN = ~stalling_0 & io_in_valid;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:27:20, :30:16, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+     if (_GEN) begin	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       stages_0_cmd_inst_funct <= io_in_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+       stages_0_cmd_rs1 <= io_in_bits_cmd_rs1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+--- a/soc/gemmini/loop/Pipeline_4.sv
++++ b/soc/gemmini/loop/Pipeline_4.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module Pipeline_4(	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   output        io_in_ready,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+   input         io_in_valid,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+@@ -86,7 +87,7 @@
+   wire        stalling_1 = valids_1 & ~io_out_ready;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:{34,37}]
+   wire        stalling_0 = valids_0 & stalling_1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:34, :30:16]
+   wire        _GEN = ~stalling_0 & io_in_valid;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:27:20, :30:16, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+     if (_GEN) begin	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       stages_0_cmd_inst_funct <= io_in_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+       stages_0_cmd_rs1 <= io_in_bits_cmd_rs1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+--- a/soc/gemmini/loop/Pipeline_5.sv
++++ b/soc/gemmini/loop/Pipeline_5.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module Pipeline_5(	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   output        io_in_ready,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+   input         io_in_valid,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+@@ -86,7 +87,7 @@
+   wire        stalling_1 = valids_1 & ~io_out_ready;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:{34,37}]
+   wire        stalling_0 = valids_0 & stalling_1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:34, :30:16]
+   wire        _GEN = ~stalling_0 & io_in_valid;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:27:20, :30:16, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+     if (_GEN) begin	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       stages_0_cmd_inst_funct <= io_in_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+       stages_0_cmd_rs1 <= io_in_bits_cmd_rs1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+--- a/soc/gemmini/loop/Pipeline_6.sv
++++ b/soc/gemmini/loop/Pipeline_6.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module Pipeline_6(	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   output        io_in_ready,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+   input         io_in_valid,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+@@ -98,7 +99,7 @@
+   wire        stalling_1 = valids_1 & ~io_out_ready;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:{34,37}]
+   wire        stalling_0 = valids_0 & stalling_1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:34, :30:16]
+   wire        _GEN = ~stalling_0 & io_in_valid;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:27:20, :30:16, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+     if (_GEN) begin	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       stages_0_cmd_inst_funct <= io_in_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+       stages_0_cmd_rs1 <= io_in_bits_cmd_rs1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+--- a/soc/gemmini/loop/Pipeline_7.sv
++++ b/soc/gemmini/loop/Pipeline_7.sv
+@@ -45,6 +45,7 @@
+ `endif // not def INIT_RANDOM_PROLOG_
+ module Pipeline_7(	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   input         clock,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  input         ce,	// half rate
+   input         reset,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+   output        io_in_ready,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+   input         io_in_valid,	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:7:14]
+@@ -102,7 +103,7 @@
+   wire        stalling_1 = valids_1 & ~io_out_ready;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:{34,37}]
+   wire        stalling_0 = valids_0 & stalling_1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:22:25, :28:34, :30:16]
+   wire        _GEN = ~stalling_0 & io_in_valid;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:27:20, :30:16, src/main/scala/chisel3/util/Decoupled.scala:51:35]
+-  always @(posedge clock) begin	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
++  always @(posedge clock) if (ce) begin	// half rate	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:6:7]
+     if (_GEN) begin	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
+       stages_0_cmd_inst_funct <= io_in_bits_cmd_inst_funct;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+       stages_0_cmd_rs1 <= io_in_bits_cmd_rs1;	// @[generators/gemmini/src/main/scala/gemmini/Pipeline.scala:21:21]
+--- /dev/null
++++ b/soc/gemmini/loop/Queue2_GemminiCmd_hr.sv
+@@ -0,0 +1,282 @@
++// Private half-rate copy of Queue2_GemminiCmd (generated by rtl/patches/half_rate/half_rate.py from
++// soc/gemmini/dma/Queue2_GemminiCmd.sv). The shared original is untouched.
++// Generated by CIRCT firtool-1.75.0
++
++// Include register initializers in init blocks unless synthesis is set
++`ifndef RANDOMIZE
++  `ifdef RANDOMIZE_REG_INIT
++    `define RANDOMIZE
++  `endif // RANDOMIZE_REG_INIT
++`endif // not def RANDOMIZE
++`ifndef SYNTHESIS
++  `ifndef ENABLE_INITIAL_REG_
++    `define ENABLE_INITIAL_REG_
++  `endif // not def ENABLE_INITIAL_REG_
++`endif // not def SYNTHESIS
++
++
++// Include rmemory initializers in init blocks unless synthesis is set
++`ifndef RANDOMIZE
++  `ifdef RANDOMIZE_MEM_INIT
++    `define RANDOMIZE
++  `endif // RANDOMIZE_MEM_INIT
++`endif // not def RANDOMIZE
++`ifndef SYNTHESIS
++  `ifndef ENABLE_INITIAL_MEM_
++    `define ENABLE_INITIAL_MEM_
++  `endif // not def ENABLE_INITIAL_MEM_
++`endif // not def SYNTHESIS
++
++// Standard header to adapt well known macros for register randomization.
++
++// RANDOM may be set to an expression that produces a 32-bit random unsigned value.
++`ifndef RANDOM
++  `define RANDOM $random
++`endif // not def RANDOM
++
++// Users can define INIT_RANDOM as general code that gets injected into the
++// initializer block for modules with registers.
++`ifndef INIT_RANDOM
++  `define INIT_RANDOM
++`endif // not def INIT_RANDOM
++
++// If using random initialization, you can also define RANDOMIZE_DELAY to
++// customize the delay used, otherwise 0.002 is used.
++`ifndef RANDOMIZE_DELAY
++  `define RANDOMIZE_DELAY 0.002
++`endif // not def RANDOMIZE_DELAY
++
++// Define INIT_RANDOM_PROLOG_ for use in our modules below.
++`ifndef INIT_RANDOM_PROLOG_
++  `ifdef RANDOMIZE
++    `ifdef VERILATOR
++      `define INIT_RANDOM_PROLOG_ `INIT_RANDOM
++    `else  // VERILATOR
++      `define INIT_RANDOM_PROLOG_ `INIT_RANDOM #`RANDOMIZE_DELAY begin end
++    `endif // VERILATOR
++  `else  // RANDOMIZE
++    `define INIT_RANDOM_PROLOG_
++  `endif // RANDOMIZE
++`endif // not def INIT_RANDOM_PROLOG_
++module Queue2_GemminiCmd_hr(	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++  input         clock,	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++  input         ce,	// half rate
++  input         reset,	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++  output        io_enq_ready,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_valid,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [6:0]  io_enq_bits_cmd_inst_funct,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [4:0]  io_enq_bits_cmd_inst_rs2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [4:0]  io_enq_bits_cmd_inst_rs1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_inst_xd,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_inst_xs1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_inst_xs2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [4:0]  io_enq_bits_cmd_inst_rd,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [6:0]  io_enq_bits_cmd_inst_opcode,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [63:0] io_enq_bits_cmd_rs1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [63:0] io_enq_bits_cmd_rs2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_debug,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_cease,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_wfi,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [31:0] io_enq_bits_cmd_status_isa,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_dprv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_dv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_prv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_v,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_sd,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [22:0] io_enq_bits_cmd_status_zero2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_mpv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_gva,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_mbe,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_sbe,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_sxl,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_uxl,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_sd_rv32,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [7:0]  io_enq_bits_cmd_status_zero1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_tsr,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_tw,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_tvm,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_mxr,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_sum,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_mprv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_xs,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_fs,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_mpp,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [1:0]  io_enq_bits_cmd_status_vs,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_spp,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_mpie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_ube,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_spie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_upie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_mie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_hie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_sie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_cmd_status_uie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_rob_id_valid,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input  [5:0]  io_enq_bits_rob_id_bits,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_from_matmul_fsm,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_enq_bits_from_conv_fsm,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  input         io_deq_ready,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_valid,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [6:0]  io_deq_bits_cmd_inst_funct,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [4:0]  io_deq_bits_cmd_inst_rs2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [4:0]  io_deq_bits_cmd_inst_rs1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_inst_xd,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_inst_xs1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_inst_xs2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [4:0]  io_deq_bits_cmd_inst_rd,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [6:0]  io_deq_bits_cmd_inst_opcode,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [63:0] io_deq_bits_cmd_rs1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [63:0] io_deq_bits_cmd_rs2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_debug,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_cease,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_wfi,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [31:0] io_deq_bits_cmd_status_isa,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_dprv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_dv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_prv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_v,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_sd,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [22:0] io_deq_bits_cmd_status_zero2,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_mpv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_gva,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_mbe,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_sbe,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_sxl,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_uxl,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_sd_rv32,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [7:0]  io_deq_bits_cmd_status_zero1,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_tsr,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_tw,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_tvm,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_mxr,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_sum,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_mprv,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_xs,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_fs,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_mpp,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [1:0]  io_deq_bits_cmd_status_vs,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_spp,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_mpie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_ube,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_spie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_upie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_mie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_hie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_sie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_cmd_status_uie,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_rob_id_valid,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output [5:0]  io_deq_bits_rob_id_bits,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_from_matmul_fsm,	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++  output        io_deq_bits_from_conv_fsm	// @[src/main/scala/chisel3/util/Decoupled.scala:255:14]
++);
++
++  wire [273:0] _ram_ext_R0_data;	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++  reg          wrap;	// @[src/main/scala/chisel3/util/Counter.scala:61:40]
++  reg          wrap_1;	// @[src/main/scala/chisel3/util/Counter.scala:61:40]
++  reg          maybe_full;	// @[src/main/scala/chisel3/util/Decoupled.scala:259:27]
++  wire         ptr_match = wrap == wrap_1;	// @[src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Decoupled.scala:260:33]
++  wire         empty = ptr_match & ~maybe_full;	// @[src/main/scala/chisel3/util/Decoupled.scala:259:27, :260:33, :261:{25,28}]
++  wire         full = ptr_match & maybe_full;	// @[src/main/scala/chisel3/util/Decoupled.scala:259:27, :260:33, :262:24]
++  wire         do_enq = ~full & io_enq_valid;	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35, :262:24, :286:19]
++  wire         do_deq = io_deq_ready & ~empty;	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35, :261:25, :285:19]
++  always @(posedge clock) if (ce) begin	// half rate	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++    if (reset) begin	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      wrap <= 1'h0;	// @[src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      wrap_1 <= 1'h0;	// @[src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      maybe_full <= 1'h0;	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :259:27]
++    end
++    else begin	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      if (do_enq)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
++        wrap <= wrap - 1'h1;	// @[src/main/scala/chisel3/util/Counter.scala:61:40, :77:24]
++      if (do_deq)	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
++        wrap_1 <= wrap_1 - 1'h1;	// @[src/main/scala/chisel3/util/Counter.scala:61:40, :77:24]
++      if (~(do_enq == do_deq))	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35, :259:27, :276:{15,27}, :277:16]
++        maybe_full <= do_enq;	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35, :259:27]
++    end
++  end // always @(posedge)
++  `ifdef ENABLE_INITIAL_REG_	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++    `ifdef FIRRTL_BEFORE_INITIAL	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      `FIRRTL_BEFORE_INITIAL	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++    `endif // FIRRTL_BEFORE_INITIAL
++    logic [31:0] _RANDOM[0:0];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++    initial begin	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      `ifdef INIT_RANDOM_PROLOG_	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++        `INIT_RANDOM_PROLOG_	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      `endif // INIT_RANDOM_PROLOG_
++      `ifdef RANDOMIZE_REG_INIT	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++        _RANDOM[/*Zero width*/ 1'b0] = `RANDOM;	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++        wrap = _RANDOM[/*Zero width*/ 1'b0][0];	// @[src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Decoupled.scala:243:7]
++        wrap_1 = _RANDOM[/*Zero width*/ 1'b0][1];	// @[src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Decoupled.scala:243:7]
++        maybe_full = _RANDOM[/*Zero width*/ 1'b0][2];	// @[src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Decoupled.scala:243:7, :259:27]
++      `endif // RANDOMIZE_REG_INIT
++    end // initial
++    `ifdef FIRRTL_AFTER_INITIAL	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++      `FIRRTL_AFTER_INITIAL	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7]
++    `endif // FIRRTL_AFTER_INITIAL
++  `endif // ENABLE_INITIAL_REG_
++  ram_2x274_hr ram_ext (	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++    .ce (ce),	// half rate
++    .R0_addr (wrap_1),	// @[src/main/scala/chisel3/util/Counter.scala:61:40]
++    .R0_en   (1'h1),
++    .R0_clk  (clock),
++    .R0_data (_ram_ext_R0_data),
++    .W0_addr (wrap),	// @[src/main/scala/chisel3/util/Counter.scala:61:40]
++    .W0_en   (do_enq),	// @[src/main/scala/chisel3/util/Decoupled.scala:51:35]
++    .W0_clk  (clock),
++    .W0_data ({io_enq_bits_from_conv_fsm, io_enq_bits_from_matmul_fsm, io_enq_bits_rob_id_bits, io_enq_bits_rob_id_valid, io_enq_bits_cmd_status_uie, io_enq_bits_cmd_status_sie, io_enq_bits_cmd_status_hie, io_enq_bits_cmd_status_mie, io_enq_bits_cmd_status_upie, io_enq_bits_cmd_status_spie, io_enq_bits_cmd_status_ube, io_enq_bits_cmd_status_mpie, io_enq_bits_cmd_status_spp, io_enq_bits_cmd_status_vs, io_enq_bits_cmd_status_mpp, io_enq_bits_cmd_status_fs, io_enq_bits_cmd_status_xs, io_enq_bits_cmd_status_mprv, io_enq_bits_cmd_status_sum, io_enq_bits_cmd_status_mxr, io_enq_bits_cmd_status_tvm, io_enq_bits_cmd_status_tw, io_enq_bits_cmd_status_tsr, io_enq_bits_cmd_status_zero1, io_enq_bits_cmd_status_sd_rv32, io_enq_bits_cmd_status_uxl, io_enq_bits_cmd_status_sxl, io_enq_bits_cmd_status_sbe, io_enq_bits_cmd_status_mbe, io_enq_bits_cmd_status_gva, io_enq_bits_cmd_status_mpv, io_enq_bits_cmd_status_zero2, io_enq_bits_cmd_status_sd, io_enq_bits_cmd_status_v, io_enq_bits_cmd_status_prv, io_enq_bits_cmd_status_dv, io_enq_bits_cmd_status_dprv, io_enq_bits_cmd_status_isa, io_enq_bits_cmd_status_wfi, io_enq_bits_cmd_status_cease, io_enq_bits_cmd_status_debug, io_enq_bits_cmd_rs2, io_enq_bits_cmd_rs1, io_enq_bits_cmd_inst_opcode, io_enq_bits_cmd_inst_rd, io_enq_bits_cmd_inst_xs2, io_enq_bits_cmd_inst_xs1, io_enq_bits_cmd_inst_xd, io_enq_bits_cmd_inst_rs1, io_enq_bits_cmd_inst_rs2, io_enq_bits_cmd_inst_funct})	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++  );	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++  assign io_enq_ready = ~full;	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :262:24, :286:19]
++  assign io_deq_valid = ~empty;	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :261:25, :285:19]
++  assign io_deq_bits_cmd_inst_funct = _ram_ext_R0_data[6:0];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_rs2 = _ram_ext_R0_data[11:7];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_rs1 = _ram_ext_R0_data[16:12];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_xd = _ram_ext_R0_data[17];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_xs1 = _ram_ext_R0_data[18];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_xs2 = _ram_ext_R0_data[19];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_rd = _ram_ext_R0_data[24:20];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_inst_opcode = _ram_ext_R0_data[31:25];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_rs1 = _ram_ext_R0_data[95:32];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_rs2 = _ram_ext_R0_data[159:96];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_debug = _ram_ext_R0_data[160];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_cease = _ram_ext_R0_data[161];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_wfi = _ram_ext_R0_data[162];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_isa = _ram_ext_R0_data[194:163];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_dprv = _ram_ext_R0_data[196:195];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_dv = _ram_ext_R0_data[197];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_prv = _ram_ext_R0_data[199:198];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_v = _ram_ext_R0_data[200];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_sd = _ram_ext_R0_data[201];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_zero2 = _ram_ext_R0_data[224:202];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mpv = _ram_ext_R0_data[225];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_gva = _ram_ext_R0_data[226];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mbe = _ram_ext_R0_data[227];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_sbe = _ram_ext_R0_data[228];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_sxl = _ram_ext_R0_data[230:229];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_uxl = _ram_ext_R0_data[232:231];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_sd_rv32 = _ram_ext_R0_data[233];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_zero1 = _ram_ext_R0_data[241:234];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_tsr = _ram_ext_R0_data[242];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_tw = _ram_ext_R0_data[243];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_tvm = _ram_ext_R0_data[244];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mxr = _ram_ext_R0_data[245];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_sum = _ram_ext_R0_data[246];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mprv = _ram_ext_R0_data[247];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_xs = _ram_ext_R0_data[249:248];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_fs = _ram_ext_R0_data[251:250];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mpp = _ram_ext_R0_data[253:252];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_vs = _ram_ext_R0_data[255:254];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_spp = _ram_ext_R0_data[256];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mpie = _ram_ext_R0_data[257];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_ube = _ram_ext_R0_data[258];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_spie = _ram_ext_R0_data[259];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_upie = _ram_ext_R0_data[260];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_mie = _ram_ext_R0_data[261];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_hie = _ram_ext_R0_data[262];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_sie = _ram_ext_R0_data[263];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_cmd_status_uie = _ram_ext_R0_data[264];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_rob_id_valid = _ram_ext_R0_data[265];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_rob_id_bits = _ram_ext_R0_data[271:266];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_from_matmul_fsm = _ram_ext_R0_data[272];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++  assign io_deq_bits_from_conv_fsm = _ram_ext_R0_data[273];	// @[src/main/scala/chisel3/util/Decoupled.scala:243:7, :256:91]
++endmodule
++
+--- /dev/null
++++ b/soc/gemmini/loop/ram_2x274_hr.sv
+@@ -0,0 +1,38 @@
++// Private half-rate copy of ram_2x274 (generated by rtl/patches/half_rate/half_rate.py from
++// soc/gemmini/dma/ram_2x274.sv). The shared original is untouched.
++// Generated by CIRCT firtool-1.75.0
++// VCS coverage exclude_file
++module ram_2x274_hr(	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++  input          R0_addr,
++  input          R0_en,
++  input          R0_clk,
++  output [273:0] R0_data,
++  input          W0_addr,
++  input          W0_en,
++  input          W0_clk,
++  input         ce,	// half rate
++  input  [273:0] W0_data
++);
++
++  reg [273:0] Memory[0:1];	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++  always @(posedge W0_clk) if (ce) begin	// half rate	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++    if (W0_en & 1'h1)	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++      Memory[W0_addr] <= W0_data;	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++  end // always @(posedge)
++  `ifdef ENABLE_INITIAL_MEM_	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++    reg [287:0] _RANDOM_MEM;	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++    initial begin	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++      `INIT_RANDOM_PROLOG_	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++      `ifdef RANDOMIZE_MEM_INIT	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++        for (logic [1:0] i = 2'h0; i < 2'h2; i += 2'h1) begin
++          for (logic [8:0] j = 9'h0; j < 9'h120; j += 9'h20) begin
++            _RANDOM_MEM[j +: 32] = `RANDOM;	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++          end
++          Memory[i[0]] = _RANDOM_MEM[273:0];	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++        end
++      `endif // RANDOMIZE_MEM_INIT
++    end // initial
++  `endif // ENABLE_INITIAL_MEM_
++  assign R0_data = R0_en ? Memory[R0_addr] : 274'bx;	// @[src/main/scala/chisel3/util/Decoupled.scala:256:91]
++endmodule
++

@@ -1,0 +1,52 @@
+
+/* ===== Theme: "layout viewer" - dark by default like a chip layout tool: near-black canvas,
+   signal-green accent, amber labels, monospace chrome over IBM Plex Sans text.
+   Loaded last; drop it from build.py's list to return to the original paper theme.
+   app.js makes dark the default; the toggle switches to the light "datasheet" variant. ===== */
+:root, :root[data-theme="dark"]{
+  --bg:#151a21; --surface:#1b222b; --surface-2:#222a35; --border:#2f3946;
+  --text:#dde4ec; --muted:#9daab9; --accent:#6dc4a0; --accent-soft:#1f3830;
+  --accent-2:#dcaa66; --on-accent:#0f1a15; --macro:#74b4d4; --cluster:#a9c97a; --heat:#86aacd;
+  --s1:#74b4d4; --s2:#dc8a5a;
+  --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.3);
+  --radius:4px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#151a21; --surface:#1b222b; --surface-2:#222a35; --border:#2f3946;
+  --text:#dde4ec; --muted:#9daab9; --accent:#6dc4a0; --accent-soft:#1f3830;
+  --accent-2:#dcaa66; --on-accent:#0f1a15; --macro:#74b4d4; --cluster:#a9c97a; --heat:#86aacd;
+  --s1:#74b4d4; --s2:#dc8a5a;
+  --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.3);
+}}
+:root[data-theme="light"]{
+  --bg:#f3f5f7; --surface:#ffffff; --surface-2:#e9edf1; --border:#d3dae2;
+  --text:#0c141c; --muted:#4d5b6a; --accent:#0a7a52; --accent-soft:#dff3ea;
+  --accent-2:#a8560a; --on-accent:#ffffff; --macro:#0b6fa4; --cluster:#3f6212; --heat:#3b5b80;
+  --s1:#2a78d6; --s2:#eb6834;
+  --shadow:0 1px 2px rgba(12,20,28,.05), 0 8px 24px rgba(12,20,28,.07);
+  --radius:4px;
+}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65}
+h1,h2,h3,h4,.brand,.lvl b,.gloss .g b,.hero .subtitle{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+h1{letter-spacing:-.04em}
+h2{letter-spacing:-.03em; font-weight:600}
+h3{font-weight:600; letter-spacing:-.01em}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.dg-t,.dg-m,.rc-name{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.dg-k,.rc-grp{font-family:"IBM Plex Mono",ui-monospace,monospace; letter-spacing:.04em}
+/* section headings carry a small layer swatch, like a layer list */
+.prose h2::before{content:""; display:inline-block; width:.55em; height:.55em; margin:0 .45em .12em 0;
+  background:var(--accent); vertical-align:middle}
+/* monospace chrome: nav, contents rail, buttons, stats, captions' small labels */
+.brand,.toc,.btn,.tag-mini{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.toc{font-size:.78rem; letter-spacing:-.02em}
+.btn{font-size:.85rem; letter-spacing:-.01em}
+.stat b{font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:600; letter-spacing:-.04em}
+.stat span{font-size:.8rem}
+.stat{border-left:2px solid var(--accent)}
+.hero .subtitle{font-weight:500; color:var(--muted); font-size:1.2rem; letter-spacing:-.02em}
+/* the hero grid reads as a placement grid: fine lines, fading out */
+.hero::before{opacity:.45}
+
+/* "after" bars in the before/after figures use the accent, so they read apart from "before" */
+.dg-seg-h{fill:var(--accent); stroke:var(--accent)}

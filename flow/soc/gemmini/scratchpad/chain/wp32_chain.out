@@ -1,0 +1,57 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+11:21 PM WP32 RESUME at detailed placement (v7d: reader response side spread, read-pointer cone beside the ready pins)
+11:21 PM detailed placement (v7d)
+EVICT moved 3475 standard cells off macros
+READER SPREAD moved 109684 cells: x 897..1077 -> even over 905..1077, y 1000..1500, per 20 um band
+READY CONE moved 82 cells (18 read-pointer flops) next to 2 ready pins at (897,1425)
+READER STRIP columns (%, 10 um from x 897): 5 20 21 21 21 21 21 20 21 21 21 21 21 21 21 21 21 20
+READER STRIP MAX 21
+HRSTA wp32_placed SS (clock 900 ps): worst -308 ps, endpoints with negative slack 5665; hold worst -13 ps
+HRSTA_PATH -308 reader/beatPacker/bytesSent[0]$_SDFFCE_PP0P_/QN -> reader_resp_ram_1_mask_105$_DFFE_PP_/D
+HRSTA_PATH -307 reader/beatPacker/bytesSent[0]$_SDFFCE_PP0P_/QN -> reader_resp_ram_0_mask_105$_DFFE_PP_/D
+HRSTA_PATH -303 reader/beatPacker/bytesSent[4]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1463]$_DFFE_PP_/D
+HRSTA_ALL wp32_placed SS hold worst -13 ps over 19 endpoints
+HRSTA_ALL wp32_placed SS setup worst -308 ps over 5665 endpoints (worst at reader_resp_ram_1_mask_105$_DFFE_PP_/D)
+HRSTA wp32_placed TT (clock 1000 ps): worst 67 ps, endpoints with negative slack 0; hold worst -29 ps
+HRSTA_PATH 67 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_PATH 74 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH 89 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp32_placed TT hold worst -29 ps over 1268 endpoints
+HRSTA_ALL wp32_placed TT setup worst 67 ps over 0 endpoints (worst at acc_subsystem/n77)
+11:32 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1672 left_strip 1673 sram_gap01 1669 sram_bottom 1666 sram_gap23 1665 sram_gap12 1674 acc 1690
+[INFO RSZ-0032] Inserted 2145 hold buffers.
+HRSTA wp32_cts SS (clock 900 ps): worst -416 ps, endpoints with negative slack 5952; hold worst -115 ps
+HRSTA_PATH -416 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -412 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_PATH -234 reader_resp_deq_ptr_2$_SDFF_PP0_/QN -> acc_subsystem/n34
+HRSTA_ALL wp32_cts SS hold worst -115 ps over 3917 endpoints
+HRSTA_ALL wp32_cts SS setup worst -416 ps over 5952 endpoints (worst at acc_subsystem/n83)
+HRSTA wp32_cts TT (clock 1000 ps): worst -59 ps, endpoints with negative slack 2; hold worst -132 ps
+HRSTA_PATH -59 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -54 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_PATH 108 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_ALL wp32_cts TT hold worst -132 ps over 4071 endpoints
+HRSTA_ALL wp32_cts TT setup worst -59 ps over 2 endpoints (worst at acc_subsystem/n83)
+01:01 AM typical-corner setup then hold repair
+SETUP_HOLD_TT before: hold worst -132 ps over 4071 endpoints; setup worst -59 ps
+[WARNING RSZ-0062] Unable to repair all setup violations.
+SETUP_HOLD_TT after setup repair: hold worst -132 ps over 4071 endpoints; setup worst -57 ps
+[INFO RSZ-0046] Found 4071 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 33452 hold buffers.
+SETUP_HOLD_TT after: hold worst 0 ps over 13 endpoints; setup worst -57 ps
+01:06 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp32_final SS (clock 900 ps): worst -417 ps, endpoints with negative slack 5952; hold worst 17 ps
+HRSTA_PATH -417 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -412 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_PATH -234 reader_resp_deq_ptr_2$_SDFF_PP0_/QN -> acc_subsystem/n34
+HRSTA_ALL wp32_final SS hold worst 17 ps over 0 endpoints
+HRSTA_ALL wp32_final SS setup worst -417 ps over 5952 endpoints (worst at acc_subsystem/n83)
+HRSTA wp32_final TT (clock 1000 ps): worst -57 ps, endpoints with negative slack 2; hold worst -0 ps
+HRSTA_PATH -57 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -52 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n77
+HRSTA_PATH 108 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_ALL wp32_final TT hold worst -0 ps over 13 endpoints
+HRSTA_ALL wp32_final TT setup worst -57 ps over 2 endpoints (worst at acc_subsystem/n83)
+01:11 AM WP32 CLOCK-TREE STAGE DONE

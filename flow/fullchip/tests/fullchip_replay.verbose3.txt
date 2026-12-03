@@ -1,0 +1,46 @@
+RUN START 10:12 PM
+SYSTOLE DBG cyc          0 exCmd 0/1 accW 0/1 srW  0/15 exRespV  0 exRespR  0 exReqV  0 exReqR 15 ldCmd 0/1 dmaRd 0/0
+SYSTOLE DBG cyc      65536 exCmd 0/1 accW 0/1 srW  0/15 exRespV  0 exRespR  0 exReqV  0 exReqR 15 ldCmd 0/1 dmaRd 0/0
+SYSTOLE DBG cyc     131072 exCmd 0/1 accW 0/1 srW  0/15 exRespV  0 exRespR  0 exReqV  0 exReqR 15 ldCmd 0/1 dmaRd 0/0
+FULLCHIP REPLAY START (bank rows 2048)
+LateReadyReadPort 0 rewind          1 h  5 s  7 t  8 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          2 h  2 s  4 t  7 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          3 h 15 s  1 t  4 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          4 h 12 s 14 t  1 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          5 h  9 s 11 t 14 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          6 h  6 s  8 t 11 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          7 h  3 s  5 t  8 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 0 rewind          8 h  0 s  2 t  5 kq  1 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          1 h  4 s  6 t  7 kq  3 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          2 h 12 s 14 t  0 kq  3 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          3 h  5 s  7 t 10 kq  3 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          4 h 14 s  0 t  3 kq  3 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          5 h  3 s  5 t  8 kq  3 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          6 h  8 s 10 t 15 kq  2 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 1
+LateReadyReadPort 1 rewind          7 h  9 s 11 t  0 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 1 rewind          8 h  9 s 11 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 2 rewind          1 h  4 s  6 t  6 kq  3 kqv 1 keep 1 rinv 1 routr 1 sent1 1 rd1 0
+LateReadyReadPort 2 rewind          2 h  6 s  7 t  7 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 2 rewind          3 h 10 s 11 t 11 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 2 rewind          4 h 14 s 15 t 15 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 2 rewind          5 h  5 s  6 t  6 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 2 rewind          6 h  9 s 10 t 10 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 2 rewind          7 h  0 s  1 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 2 rewind          8 h  4 s  5 t  5 kq  4 kqv 1 keep 1 rinv 1 routr 1 sent1 0 rd1 0
+LateReadyReadPort 1 rewind       4097 h  9 s 11 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 0 rewind       4097 h 14 s  0 t  2 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 1 rewind       8193 h  9 s 11 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 0 rewind       8193 h 14 s  0 t  2 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 0 STATE cyc     196608 h 14 s  0 t  2 kq  4 kqv 1 keep 1 rinv 1 routv 1 routr 0 outv 1 outr 0 inv 0 inr 1 rew      11358
+LateReadyReadPort 1 STATE cyc     196608 h  9 s  9 t  1 kq  4 kqv 1 keep 1 rinv 1 routv 1 routr 0 outv 1 outr 0 inv 1 inr 0 rew      11479
+LateReadyReadPort 2 STATE cyc     196608 h  0 s  0 t  0 kq  1 kqv 1 keep 1 rinv 1 routv 1 routr 0 outv 0 outr 1 inv 0 inr 1 rew         47
+SYSTOLE DBG cyc     196608 exCmd 1/0 accW 0/1 srW  0/15 exRespV  7 exRespR  0 exReqV  2 exReqR 13 ldCmd 0/1 dmaRd 1/0
+LateReadyReadPort 1 rewind      12289 h  9 s 11 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 0 rewind      12289 h 14 s  0 t  2 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 1 rewind      16385 h  9 s 11 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 0 rewind      16385 h 14 s  0 t  2 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 1 rewind      20481 h  9 s 11 t  1 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+LateReadyReadPort 0 rewind      20481 h 14 s  0 t  2 kq  4 kqv 1 keep 1 rinv 1 routr 0 sent1 1 rd1 0
+[459623000] %Error: ReservationStation.sv:2704: Assertion failed in TOP.TestDriver.testHarness.chiptop0.system.tile_prci_domain.element_reset_domain_rockettile.gemmini.reservation_station: Assertion failed: pipeline stall
+%Error: /home/sam/Geetus2.0/Systole/rtl/fullchip/SystoleFP8SaturnMesh1L0TwoClockSpadRdConfig/gen/ReservationStation.sv:2704: Verilog $stop
+RUN END 10:18 PM

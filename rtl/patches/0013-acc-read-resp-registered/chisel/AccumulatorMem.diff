@@ -1,0 +1,50 @@
+diff --git a/src/main/scala/gemmini/AccumulatorMem.scala b/src/main/scala/gemmini/AccumulatorMem.scala
+index a199aee..56ba99f 100644
+--- a/src/main/scala/gemmini/AccumulatorMem.scala
++++ b/src/main/scala/gemmini/AccumulatorMem.scala
+@@ -67,7 +67,7 @@ class AccPipe[T <: Data : Arithmetic](latency: Int, t: T)(implicit ev: Arithmeti
+     val sum = Output(t.cloneType)
+   })
+   import ev._
+-  io.sum := ShiftRegister(io.op1 + io.op2, latency)
++  io.sum := io.op1.addPipelined(io.op2, latency) // Systole (patch 0011): registers inside the adder
+ }
+ 
+ class AccPipeShared[T <: Data : Arithmetic](latency: Int, t: Vec[Vec[T]], banks: Int) extends Module {
+@@ -93,7 +93,8 @@ class AccumulatorMem[T <: Data, U <: Data](
+   n: Int, t: Vec[Vec[T]], scale_func: (T, U) => T, scale_t: U,
+   acc_singleported: Boolean, acc_sub_banks: Int,
+   use_shared_ext_mem: Boolean, use_tl_ext_ram: Boolean,
+-  acc_latency: Int, acc_type: T, is_dummy: Boolean
++  acc_latency: Int, acc_type: T, is_dummy: Boolean,
++  read_resp_registered: Boolean = false
+ )
+   (implicit ev: Arithmetic[T]) extends Module {
+   // TODO Do writes in this module work with matrices of size 2? If we try to read from an address right after writing
+@@ -344,7 +345,12 @@ class AccumulatorMem[T <: Data, U <: Data](
+     }
+   }
+ 
+-  val q = Module(new Queue(new AccumulatorReadResp(t, scale_t),  1, true, true))
++  // Systole (fallback for the read-response wall, default off): the stock queue is one entry with
++  // flow-through, so the SRAM output crosses the queue's select (a 2048-wide fanout) combinationally.
++  // The registered form is a plain two-entry queue; the read-issue rule below changes with it so the
++  // accumulator still serves one read per cycle (see q_has_room). Responses arrive one cycle later.
++  val q = if (read_resp_registered) Module(new Queue(new AccumulatorReadResp(t, scale_t), 2))
++          else Module(new Queue(new AccumulatorReadResp(t, scale_t),  1, true, true))
+   q.io.enq.bits.data := rdata_for_read_resp
+ 
+   if (is_dummy) {
+@@ -376,7 +382,11 @@ class AccumulatorMem[T <: Data, U <: Data](
+   io.read.resp.valid := p.valid
+   p.ready := io.read.resp.ready
+ 
+-  val q_will_be_empty = (q.io.count +& q.io.enq.fire) - q.io.deq.fire === 0.U
++  // A response arrives the cycle after its request fires and is not backpressured, so a request may
++  // only fire when the queue is certain to accept that response. Stock: the queue will be empty.
++  // Registered: the two-entry queue will hold at most one entry, so one slot is free for it.
++  val q_count_next = (q.io.count +& q.io.enq.fire) - q.io.deq.fire
++  val q_will_be_empty = if (read_resp_registered) q_count_next <= 1.U else q_count_next === 0.U
+   io.read.req.ready := q_will_be_empty && (
+       // Make sure we aren't accumulating, which would take over both ports
+       !(io.write.valid && io.write.bits.acc) &&

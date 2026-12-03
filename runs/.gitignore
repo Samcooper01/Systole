@@ -1,0 +1,25 @@
+# Large, regenerable artifacts are NOT committed: they bloat the repo and hit
+# GitHub's file-size limits (100 MB). We commit the recipe (config + commands +
+# tool versions) plus logs, reports, and a checksum, which together regenerate
+# the exact artifact. Keep large binaries locally, or use Git Large File Storage
+# (LFS) if a specific one must be versioned.
+
+# Verilator simulator executables (tens to hundreds of MB)
+**/build/simulator*
+**/build/*Vtb*
+**/build/*.so
+
+# Waveforms (can be gigabytes)
+**/*.vcd
+**/*.fst
+**/*.fsdb
+
+# Synthesis / place-and-route databases and large netlists
+**/*.odb
+**/*.def
+**/*.gds
+**/*.gds.gz
+**/synth/*.netlist.v
+**/pnr/
+
+# We DO commit: *.log, *.rpt, *.json, *.md, *.diff, *.sh, *.txt, checksums.txt

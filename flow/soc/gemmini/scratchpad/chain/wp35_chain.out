@@ -1,0 +1,37 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+09:36 PM WP35 START at the floorplan (fake abstract accsub_fake_v9pins: bottom pins at 0.144 um)
+09:36 PM floorplan and die pin placement
+MACRO BOTTOM PINS 4422 leftmost x 222.4; lowest right-edge pin y 1160.0
+09:53 PM global placement, seed 2 (v7b fences)
+10:28 PM detailed placement (v7e)
+EVICT moved 5108 standard cells off macros
+READER SPREAD moved 113103 cells: x 897..1077 -> even over 905..1077, y 1000..1500, per 20 um band
+READY CONE moved 92 cells (18 read-pointer flops) next to 2 ready pins at (897,1455)
+QUEUE CONTROL moved 86 cells (78 control flops and next-state gates, of them 75 next-state gates; 8 pin-side gates) into the cluster; 761 macro input pins within 60 um
+QUEUE CONTROL member _219718_ 1
+QUEUE CONTROL member _223933_ 1
+QUEUE CONTROL member _223942_ 1
+QUEUE CONTROL member _224980_ 1
+QUEUE CONTROL member _224984_ 1
+QUEUE CONTROL member place580726 0
+QUEUE CONTROL member place580721 0
+QUEUE CONTROL member place487690 0
+QUEUE CONTROL member place487685 0
+QUEUE CONTROL member _223945_ 1
+QUEUE CONTROL member _223946_ 1
+QUEUE CONTROL member place484854 0
+READER STRIP columns (%, 10 um from x 897): 5 17 18 18 18 18 18 18 18 17 18 17 18 18 18 18 18 17
+READER STRIP MAX 18
+HRSTA wp35_placed SS (clock 900 ps): worst -702 ps, endpoints with negative slack 7525; hold worst -15 ps
+HRSTA_PATH -702 reader/beatPacker/bytesRead[1]$_DFFE_PP_/QN -> reader_resp_maybe_full$_SDFFE_PP0N_/D
+HRSTA_PATH -552 reader/beatPacker/bytesSent[6]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1825]$_DFFE_PP_/D
+HRSTA_PATH -551 reader/beatPacker/bytesSent[6]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1569]$_DFFE_PP_/D
+HRSTA_ALL wp35_placed SS hold worst -15 ps over 79 endpoints
+HRSTA_ALL wp35_placed SS setup worst -702 ps over 7525 endpoints (worst at reader_resp_maybe_full$_SDFFE_PP0N_/D)
+HRSTA wp35_placed TT (clock 1000 ps): worst -69 ps, endpoints with negative slack 3; hold worst -31 ps
+HRSTA_PATH -69 spad_mems_2.q/full$_SDFFE_PP0N_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_PATH -36 spad_mems_2.q/full$_SDFFE_PP0N_/QN -> spad_mems_2.mem.mem_ext/phys/ce_in
+HRSTA_PATH -3 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[143]
+HRSTA_ALL wp35_placed TT hold worst -31 ps over 391 endpoints
+HRSTA_ALL wp35_placed TT setup worst -69 ps over 3 endpoints (worst at spad_mems_2.mem.mem_ext/phys/we_in)
+10:48 PM STOP: placed typical worst -69 ps at 1000 ps (v7d gate: at least +20 ps, the clock tree stage cost 37 to 56 ps on wp30 and wp31)

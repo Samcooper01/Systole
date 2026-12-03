@@ -1,0 +1,14 @@
+# Systole: predict. Turn the last token's vector into the next token.
+# Stage 4 of the inference loop.
+# render:  d2 predict.d2 predict.svg
+direction: down
+
+vec: "last token's vector\n(model width)" {shape: text}
+norm: "final normalize"
+head: "language-model head\nproject to vocabulary size"
+logits: "logits\n(one number per vocabulary token)"
+softmax: "softmax\n(a probability per token)"
+sample: "sample\n(greedy / temperature / top-k / top-p)"
+tok: "next token" {shape: text}
+
+vec -> norm -> head -> logits -> softmax -> sample -> tok

@@ -1,0 +1,11 @@
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Queue2_GemminiCmd_hr.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/ram_2x274_hr.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/Arbiter5_RoCCCommand.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmul.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmulExecute.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmulLdA.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmulLdB.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmulLdD.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmulStC.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/LoopMatmulStCSpad.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/gemmini/loop/WeightedArbiter.sv

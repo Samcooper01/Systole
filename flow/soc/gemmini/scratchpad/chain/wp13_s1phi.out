@@ -1,0 +1,53 @@
+03:06:01 PM wp13_s1phi START: patch 0024 (half-rate DMA), global placement random seed 1, variant phi (MAX_PLACE_STEP_COEF=1.03)
+03:06:02 PM global placement with the fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 18952 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 56434 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 18331 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 98503 insts
+UNFENCE removed 6 groups, 6 regions, released 183826 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   395  y p5/p50/p95 =  886/ 896/ 899  x p5/p50/p95 =  456/ 469/ 520
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  906/ 925/1016  x p5/p50/p95 =  564/ 662/ 776
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  849/ 878/ 898  x p5/p50/p95 =  494/ 673/ 734
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1010/1031/1042  x p5/p50/p95 =  321/ 368/ 423
+reader FLOPS                       n=  9934  y p5/p50/p95 =  829/ 950/1042  x p5/p50/p95 =  810/ 867/ 924
+read_issue_q FLOPS                 n=   257  y p5/p50/p95 =  843/ 880/ 946  x p5/p50/p95 =  816/ 821/ 920
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  928/ 983/1016  x p5/p50/p95 =  165/ 168/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  818/ 826/ 838  x p5/p50/p95 =  799/ 802/ 804
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  818/ 863/ 895  x p5/p50/p95 =  746/ 778/ 801
+03:51:58 PM detailed placement
+EVICT moved 18422 standard cells off macros
+EVICT removed 1 placement blockages before detailed placement
+04:11:25 PM placed; slow-corner worst register-to-register paths (two-cycle paths inside the region)
+PLACE_R2R -1033.0 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n388[13]
+PLACE_R2R -943.9 write_issue_q/wrap_1$_SDFFCE_PP0P_/QN -> writer_req_q/ram_0_data[4]$_DFFE_PP_/D
+PLACE_R2R -940.9 write_issue_q/wrap_1$_SDFFCE_PP0P_/QN -> writer_req_q/ram_1_data[4]$_DFFE_PP_/D
+PLACE_R2R -883.5 writer_io_tlb_resp_r_miss$_DFFE_PN_/QN -> buffer_1/nodeOut_a_q.ram_ext.Memory[0][18]$_DFFE_PP_/D
+PLACE_R2R -882.5 writer_io_tlb_resp_r_miss$_DFFE_PN_/QN -> buffer_1/nodeOut_a_q.ram_ext.Memory[0][20]$_DFFE_PP_/D
+PLACE_R2R -881.7 writer_io_tlb_resp_r_miss$_DFFE_PN_/QN -> buffer_1/nodeOut_a_q.ram_ext.Memory[0][19]$_DFFE_PP_/D
+PLACE_R2R -881.7 writer_io_tlb_resp_r_miss$_DFFE_PN_/QN -> buffer_1/nodeOut_a_q.ram_ext.Memory[0][22]$_DFFE_PP_/D
+PLACE_R2R -881.6 writer_io_tlb_resp_r_miss$_DFFE_PN_/QN -> buffer_1/nodeOut_a_q.ram_ext.Memory[0][31]$_DFFE_PP_/D
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   529  worst   -940.9  writer_req_q/ram_1_data[*]$_DFFE_PP_
+FAM   529  worst   -943.9  writer_req_q/ram_0_data[*]$_DFFE_PP_
+FAM   390  worst  -1033.0  acc_subsystem
+FAM   247  worst   -601.7  writer/data_single_block[*]$_DFFE_PP_
+FAM   191  worst   -883.5  buffer_1/nodeOut_a_q.ram_ext.Memory[*][*]$_DFFE_PP_
+FAM   107  worst   -502.4  writer/tlb_q/ram[*]$_DFFE_PP_
+FAM     2  worst   -750.7  write_norm_q/enq_ptr_value[*]$_SDFFCE_PP0P_
+FAM     2  worst   -511.1  spad_mems_1.mem.mem_ext/phys
+FAM     1  worst   -717.8  write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_
+04:12:50 PM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 1073; beyond -700: 23
+GHZ    630 worst   -829  writer_req_q/ram_N_data[*]$_DFFE_PP_
+GHZ    187 worst   -602  writer/data_single_block[*]$_DFFE_PP_
+GHZ    144 worst   -926  acc_subsystem
+GHZ     83 worst   -612  buffer_1/nodeOut_a_q.ram_ext.Memory[*][*]$_DFFE_PP_
+GHZ     23 worst   -502  writer/tlb_q/ram[*]$_DFFE_PP_
+GHZ      2 worst   -733  write_norm_q/enq_ptr_value[*]$_SDFFCE_PP0P_
+GHZ      1 worst   -689  write_dispatch_q_q/wrap_N$_SDFFCE_PP0P_
+GHZ      1 worst   -705  write_dispatch_q_q/maybe_full$_SDFFCE_PP0P_
+GHZ      1 worst   -732  write_norm_q/maybe_full$_SDFFCE_PP0P_
+GHZ      1 worst   -500  spad_mems_1.mem.mem_ext/phys
+04:16:59 PM wp13_s1phi DONE

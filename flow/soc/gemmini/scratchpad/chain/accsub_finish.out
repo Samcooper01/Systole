@@ -1,0 +1,5 @@
+07:10 AM detailed route again, 6 threads (50 GB available)
+09:08 AM STOP: detailed route failed
+make: *** [Makefile:552: /home/sam/Geetus2.0/Systole/flow/soc/gemmini/scratchpad/accumulator/AccumulatorSubsystem_hr/results/asap7/AccumulatorSubsystem/base/5_2_route.odb] Error 2
+make[1]: *** [Makefile:552: do-5_2_route] Error 247
+make: *** [Makefile:552: /home/sam/Geetus2.0/Systole/flow/soc/gemmini/scratchpad/accumulator/AccumulatorSubsystem_hr/results/asap7/AccumulatorSubsystem/base/5_2_route.odb] Error 2

@@ -1,0 +1,4666 @@
+
+11. Printing statistics.
+
+=== AccPipe ===
+
+   Number of wires:                163
+   Number of wire bits:            318
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                221
+     A2O1A1Ixp33_ASAP7_75t_R        12
+     A2O1A1O1Ixp25_ASAP7_75t_R       5
+     AND2x2_ASAP7_75t_R             13
+     AND3x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R          11
+     DFFHQNx1_ASAP7_75t_R           32
+     INVx1_ASAP7_75t_R              32
+     NAND2xp33_ASAP7_75t_R          32
+     NOR2xp33_ASAP7_75t_R           17
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OA211x2_ASAP7_75t_R             2
+     OAI21xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R              10
+     XNOR2xp5_ASAP7_75t_R           37
+     XOR2xp5_ASAP7_75t_R            10
+
+   Chip area for module '\AccPipe': 25.179660
+
+=== AccPipeShared ===
+
+   Number of wires:               1107
+   Number of wire bits:           3587
+   Number of public wires:          83
+   Number of public wire bits:    2563
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1040
+     AO22x1_ASAP7_75t_R           1024
+     AccPipe                        16
+
+   Area for cell type \AccPipe is unknown!
+
+   Chip area for module '\AccPipeShared': 134.369280
+
+=== AccumulatorMem ===
+
+   Number of wires:               2771
+   Number of wire bits:           5754
+   Number of public wires:         313
+   Number of public wire bits:    3296
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3289
+     AND2x2_ASAP7_75t_R              5
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              2
+     AO22x1_ASAP7_75t_R              5
+     AOI211xp5_ASAP7_75t_R           3
+     AOI21xp33_ASAP7_75t_R         513
+     AOI221xp5_ASAP7_75t_R           2
+     AOI22xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R         1339
+     INVx1_ASAP7_75t_R             835
+     NAND2xp33_ASAP7_75t_R           3
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R           10
+     NOR2xp33_ASAP7_75t_R          523
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            3
+     NOR5xp2_ASAP7_75t_R             3
+     OA211x2_ASAP7_75t_R             1
+     OA21x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R          10
+     OAI22xp33_ASAP7_75t_R           4
+     OR2x2_ASAP7_75t_R               1
+     OR3x1_ASAP7_75t_R               1
+     OR4x1_ASAP7_75t_R               1
+     Queue_87                        1
+     TwoPortSyncMem                  1
+     XNOR2xp5_ASAP7_75t_R           10
+     XOR2xp5_ASAP7_75t_R             5
+
+   Area for cell type \TwoPortSyncMem is unknown!
+   Area for cell type \Queue_87 is unknown!
+
+   Chip area for module '\AccumulatorMem': 502.528860
+
+=== AccumulatorScale ===
+
+   Number of wires:               1643
+   Number of wire bits:           4952
+   Number of public wires:         158
+   Number of public wire bits:    3467
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1670
+     A2O1A1Ixp33_ASAP7_75t_R       130
+     A2O1A1O1Ixp25_ASAP7_75t_R       4
+     AND2x2_ASAP7_75t_R            515
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              3
+     AO21x1_ASAP7_75t_R             30
+     AO32x1_ASAP7_75t_R              5
+     AOI211xp5_ASAP7_75t_R          16
+     AOI21xp33_ASAP7_75t_R          46
+     AOI311xp33_ASAP7_75t_R          3
+     AOI31xp33_ASAP7_75t_R         158
+     AOI32xp33_ASAP7_75t_R           2
+     INToRecFN_4                    16
+     INVx1_ASAP7_75t_R              48
+     MulAddRecFN                    16
+     NAND2xp33_ASAP7_75t_R          83
+     NAND3xp33_ASAP7_75t_R          26
+     NAND4xp25_ASAP7_75t_R          45
+     NAND5xp2_ASAP7_75t_R           17
+     NOR2xp33_ASAP7_75t_R           29
+     NOR3xp33_ASAP7_75t_R           20
+     NOR4xp25_ASAP7_75t_R           32
+     NOR5xp2_ASAP7_75t_R            20
+     O2A1O1Ixp33_ASAP7_75t_R       188
+     OA211x2_ASAP7_75t_R            16
+     OA21x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R          16
+     OAI21xp33_ASAP7_75t_R         147
+     OAI22xp33_ASAP7_75t_R           4
+     OAI311xp33_ASAP7_75t_R          2
+     OAI32xp33_ASAP7_75t_R           1
+     OR4x1_ASAP7_75t_R               3
+     OR5x1_ASAP7_75t_R               4
+     Pipeline_9                      1
+     RecFNToIN_4                    16
+     XNOR2xp5_ASAP7_75t_R            3
+     XOR2xp5_ASAP7_75t_R             1
+
+   Area for cell type \INToRecFN_4 is unknown!
+   Area for cell type \MulAddRecFN is unknown!
+   Area for cell type \RecFNToIN_4 is unknown!
+   Area for cell type \Pipeline_9 is unknown!
+
+   Chip area for module '\AccumulatorScale': 134.821260
+
+=== AlwaysOutTransposer ===
+
+   Number of wires:                823
+   Number of wire bits:           4631
+   Number of public wires:         548
+   Number of public wire bits:    4356
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                660
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            5
+     INVx1_ASAP7_75t_R             131
+     NAND2xp33_ASAP7_75t_R         129
+     NOR2xp33_ASAP7_75t_R            1
+     NOR3xp33_ASAP7_75t_R            1
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA21x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         130
+     OR3x1_ASAP7_75t_R               1
+     PE                            256
+     XNOR2xp5_ASAP7_75t_R            1
+
+   Area for cell type \PE is unknown!
+
+   Chip area for module '\AlwaysOutTransposer': 24.975540
+
+=== Arbiter ===
+
+   Number of wires:                477
+   Number of wire bits:           1182
+   Number of public wires:         139
+   Number of public wire bits:     844
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                675
+     AND2x2_ASAP7_75t_R            166
+     INVx1_ASAP7_75t_R             170
+     NAND2xp33_ASAP7_75t_R         169
+     NOR2xp33_ASAP7_75t_R            1
+     OAI21xp33_ASAP7_75t_R         168
+     OR2x2_ASAP7_75t_R               1
+
+   Chip area for module '\Arbiter': 44.206560
+
+=== Arbiter_1 ===
+
+   Number of wires:                792
+   Number of wire bits:           1915
+   Number of public wires:         189
+   Number of public wire bits:    1312
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                941
+     AND2x2_ASAP7_75t_R              1
+     AO22x1_ASAP7_75t_R             36
+     AOI22xp33_ASAP7_75t_R         299
+     INVx1_ASAP7_75t_R             301
+     NAND2xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            2
+     NOR3xp33_ASAP7_75t_R            1
+     OAI21xp33_ASAP7_75t_R         299
+     OR3x1_ASAP7_75t_R               1
+
+   Chip area for module '\Arbiter_1': 66.266100
+
+=== Arbiter_2 ===
+
+   Number of wires:                710
+   Number of wire bits:           1502
+   Number of public wires:          30
+   Number of public wire bits:     822
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                820
+     A2O1A1O1Ixp25_ASAP7_75t_R     270
+     AND2x2_ASAP7_75t_R            270
+     INVx1_ASAP7_75t_R               5
+     NOR2xp33_ASAP7_75t_R          271
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            1
+     NOR5xp2_ASAP7_75t_R             1
+     OR5x1_ASAP7_75t_R               1
+
+   Chip area for module '\Arbiter_2': 75.451500
+
+=== Arbiter_3 ===
+
+   Number of wires:                557
+   Number of wire bits:           1211
+   Number of public wires:          24
+   Number of public wire bits:     678
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                672
+     A2O1A1Ixp33_ASAP7_75t_R       128
+     AO21x1_ASAP7_75t_R              3
+     AOI21xp33_ASAP7_75t_R           4
+     AOI221xp5_ASAP7_75t_R           7
+     INVx1_ASAP7_75t_R              13
+     NAND2xp33_ASAP7_75t_R         256
+     NOR2xp33_ASAP7_75t_R            2
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            1
+     OAI211xp5_ASAP7_75t_R         128
+     OR2x2_ASAP7_75t_R             128
+     OR4x1_ASAP7_75t_R               1
+
+   Chip area for module '\Arbiter_3': 50.738400
+
+=== Arbiter_4 ===
+
+   Number of wires:                 31
+   Number of wire bits:             64
+   Number of public wires:           7
+   Number of public wire bits:      40
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 36
+     INVx1_ASAP7_75t_R              12
+     NAND2xp33_ASAP7_75t_R          12
+     OAI21xp33_ASAP7_75t_R          12
+
+   Chip area for module '\Arbiter_4': 2.099520
+
+=== Arbiter_8 ===
+
+   Number of wires:                 28
+   Number of wire bits:             48
+   Number of public wires:          10
+   Number of public wire bits:      30
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 27
+     AO21x1_ASAP7_75t_R              6
+     AOI211xp5_ASAP7_75t_R           6
+     INVx1_ASAP7_75t_R               7
+     NOR2xp33_ASAP7_75t_R            7
+     OR3x1_ASAP7_75t_R               1
+
+   Chip area for module '\Arbiter_8': 1.851660
+
+=== BeatMerger ===
+
+   Number of wires:              14721
+   Number of wire bits:          15434
+   Number of public wires:          88
+   Number of public wire bits:     788
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              15243
+     A2O1A1Ixp33_ASAP7_75t_R      1049
+     A2O1A1O1Ixp25_ASAP7_75t_R      94
+     AND2x2_ASAP7_75t_R            136
+     AND3x1_ASAP7_75t_R             65
+     AND4x1_ASAP7_75t_R             17
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R            357
+     AO221x1_ASAP7_75t_R             8
+     AO22x1_ASAP7_75t_R              9
+     AO31x2_ASAP7_75t_R              8
+     AO32x1_ASAP7_75t_R             16
+     AOI211xp5_ASAP7_75t_R         428
+     AOI21xp33_ASAP7_75t_R        1870
+     AOI221xp5_ASAP7_75t_R          94
+     AOI22xp33_ASAP7_75t_R          11
+     AOI311xp33_ASAP7_75t_R         16
+     AOI31xp33_ASAP7_75t_R         120
+     AOI321xp33_ASAP7_75t_R          2
+     AOI32xp33_ASAP7_75t_R          26
+     DFFHQNx1_ASAP7_75t_R          583
+     INVx1_ASAP7_75t_R             620
+     MAJIxp5_ASAP7_75t_R            32
+     MAJx2_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R        2188
+     NAND3xp33_ASAP7_75t_R         190
+     NAND4xp25_ASAP7_75t_R          54
+     NAND5xp2_ASAP7_75t_R           17
+     NOR2xp33_ASAP7_75t_R         2014
+     NOR3xp33_ASAP7_75t_R          222
+     NOR4xp25_ASAP7_75t_R           65
+     NOR5xp2_ASAP7_75t_R            23
+     O2A1O1Ixp33_ASAP7_75t_R       873
+     OA211x2_ASAP7_75t_R           132
+     OA21x2_ASAP7_75t_R             96
+     OA22x2_ASAP7_75t_R              4
+     OAI211xp5_ASAP7_75t_R         456
+     OAI21xp33_ASAP7_75t_R        2365
+     OAI221xp5_ASAP7_75t_R          49
+     OAI22xp33_ASAP7_75t_R         427
+     OAI311xp33_ASAP7_75t_R         58
+     OAI31xp33_ASAP7_75t_R          86
+     OAI32xp33_ASAP7_75t_R          26
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              92
+     OR3x1_ASAP7_75t_R              86
+     OR4x1_ASAP7_75t_R               4
+     XNOR2xp5_ASAP7_75t_R          114
+     XOR2xp5_ASAP7_75t_R            34
+
+   Chip area for module '\BeatMerger': 1259.347500
+
+=== CounterController ===
+
+   Number of wires:                277
+   Number of wire bits:            691
+   Number of public wires:          62
+   Number of public wire bits:     476
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                287
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              4
+     CounterFile                     1
+     DFFHQNx1_ASAP7_75t_R           70
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R              70
+     NAND2xp33_ASAP7_75t_R           1
+     NAND3xp33_ASAP7_75t_R          69
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OAI21xp33_ASAP7_75t_R          69
+
+   Area for cell type \CounterFile is unknown!
+
+   Chip area for module '\CounterController': 34.175520
+
+=== CounterFile ===
+
+   Number of wires:               8303
+   Number of wire bits:           8590
+   Number of public wires:          61
+   Number of public wire bits:     348
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8306
+     A2O1A1Ixp33_ASAP7_75t_R       666
+     A2O1A1O1Ixp25_ASAP7_75t_R       4
+     AND2x2_ASAP7_75t_R             11
+     AND3x1_ASAP7_75t_R             24
+     AO21x1_ASAP7_75t_R            524
+     AO22x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R         120
+     AOI21xp33_ASAP7_75t_R        1203
+     AOI221xp5_ASAP7_75t_R          22
+     AOI22xp33_ASAP7_75t_R           3
+     AOI31xp33_ASAP7_75t_R          10
+     AOI32xp33_ASAP7_75t_R           8
+     DFFHQNx1_ASAP7_75t_R         1081
+     INVx1_ASAP7_75t_R             222
+     NAND2xp33_ASAP7_75t_R         353
+     NAND3xp33_ASAP7_75t_R         134
+     NAND4xp25_ASAP7_75t_R          13
+     NAND5xp2_ASAP7_75t_R           16
+     NOR2xp33_ASAP7_75t_R          321
+     NOR3xp33_ASAP7_75t_R           36
+     NOR4xp25_ASAP7_75t_R           12
+     NOR5xp2_ASAP7_75t_R            19
+     O2A1O1Ixp33_ASAP7_75t_R      1120
+     OA211x2_ASAP7_75t_R            33
+     OA21x2_ASAP7_75t_R             10
+     OA222x2_ASAP7_75t_R            46
+     OAI211xp5_ASAP7_75t_R         148
+     OAI21xp33_ASAP7_75t_R        1507
+     OAI221xp5_ASAP7_75t_R           5
+     OAI222xp33_ASAP7_75t_R        189
+     OAI22xp33_ASAP7_75t_R          57
+     OAI31xp33_ASAP7_75t_R          80
+     OAI32xp33_ASAP7_75t_R          32
+     OR2x2_ASAP7_75t_R             104
+     OR3x1_ASAP7_75t_R              68
+     OR4x1_ASAP7_75t_R               4
+     OR5x1_ASAP7_75t_R              85
+     XNOR2xp5_ASAP7_75t_R            3
+     XOR2xp5_ASAP7_75t_R            12
+
+   Chip area for module '\CounterFile': 896.961600
+
+=== DMACommandTracker ===
+
+   Number of wires:                248
+   Number of wire bits:            278
+   Number of public wires:          14
+   Number of public wire bits:      44
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                244
+     A2O1A1Ixp33_ASAP7_75t_R        20
+     A2O1A1O1Ixp25_ASAP7_75t_R       1
+     AND2x2_ASAP7_75t_R             21
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              1
+     AND5x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           3
+     AOI21xp33_ASAP7_75t_R          22
+     AOI321xp33_ASAP7_75t_R          1
+     DFFHQNx1_ASAP7_75t_R           36
+     INVx1_ASAP7_75t_R              15
+     MAJIxp5_ASAP7_75t_R             1
+     NAND2xp33_ASAP7_75t_R          25
+     NAND4xp25_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R           27
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R         6
+     OA211x2_ASAP7_75t_R             4
+     OAI211xp5_ASAP7_75t_R           5
+     OAI21xp33_ASAP7_75t_R          29
+     OR2x2_ASAP7_75t_R               5
+     XNOR2xp5_ASAP7_75t_R           14
+     XOR2xp5_ASAP7_75t_R             1
+
+   Chip area for module '\DMACommandTracker': 26.725140
+
+=== DMACommandTracker_1 ===
+
+   Number of wires:                282
+   Number of wire bits:            306
+   Number of public wires:          13
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                279
+     A2O1A1Ixp33_ASAP7_75t_R        20
+     AND2x2_ASAP7_75t_R             18
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              4
+     AOI21xp33_ASAP7_75t_R          27
+     AOI221xp5_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R           44
+     INVx1_ASAP7_75t_R              23
+     NAND2xp33_ASAP7_75t_R          26
+     NAND3xp33_ASAP7_75t_R           4
+     NAND4xp25_ASAP7_75t_R           6
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R           38
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            2
+     OAI211xp5_ASAP7_75t_R           8
+     OAI21xp33_ASAP7_75t_R          34
+     OAI22xp33_ASAP7_75t_R           3
+     OR2x2_ASAP7_75t_R               1
+     OR3x1_ASAP7_75t_R               2
+     OR4x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R            6
+     XOR2xp5_ASAP7_75t_R             4
+
+   Chip area for module '\DMACommandTracker_1': 30.093120
+
+=== DecoupledTLB ===
+
+   Number of wires:                107
+   Number of wire bits:            742
+   Number of public wires:         100
+   Number of public wire bits:     735
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     A2O1A1O1Ixp25_ASAP7_75t_R       1
+     DFFHQNx1_ASAP7_75t_R            1
+     INVx1_ASAP7_75t_R               2
+     NOR2xp33_ASAP7_75t_R            2
+     NOR5xp2_ASAP7_75t_R             1
+     OAI311xp33_ASAP7_75t_R          1
+     OR2x2_ASAP7_75t_R               1
+     OR3x1_ASAP7_75t_R               1
+     TLB_1                           1
+
+   Area for cell type \TLB_1 is unknown!
+
+   Chip area for module '\DecoupledTLB': 1.006020
+
+=== ExecuteController ===
+
+   Number of wires:               6180
+   Number of wire bits:          12890
+   Number of public wires:         523
+   Number of public wire bits:    5170
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6097
+     A2O1A1Ixp33_ASAP7_75t_R       114
+     A2O1A1O1Ixp25_ASAP7_75t_R      15
+     AND2x2_ASAP7_75t_R             50
+     AND3x1_ASAP7_75t_R             15
+     AND4x1_ASAP7_75t_R             18
+     AND5x1_ASAP7_75t_R              7
+     AO211x2_ASAP7_75t_R             4
+     AO21x1_ASAP7_75t_R             62
+     AO222x2_ASAP7_75t_R           101
+     AO22x1_ASAP7_75t_R            143
+     AO31x2_ASAP7_75t_R              3
+     AO32x1_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R         245
+     AOI21xp33_ASAP7_75t_R         936
+     AOI221xp5_ASAP7_75t_R         151
+     AOI222xp33_ASAP7_75t_R          5
+     AOI22xp33_ASAP7_75t_R         294
+     AOI311xp33_ASAP7_75t_R         11
+     AOI31xp33_ASAP7_75t_R          34
+     AOI32xp33_ASAP7_75t_R           4
+     AOI33xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R          161
+     INVx1_ASAP7_75t_R             477
+     MAJIxp5_ASAP7_75t_R            58
+     MAJx2_ASAP7_75t_R              21
+     MeshWithDelays                  1
+     MultiHeadedQueue_1              1
+     NAND2xp33_ASAP7_75t_R         517
+     NAND3xp33_ASAP7_75t_R         110
+     NAND4xp25_ASAP7_75t_R          81
+     NAND5xp2_ASAP7_75t_R           59
+     NOR2xp33_ASAP7_75t_R          321
+     NOR3xp33_ASAP7_75t_R          155
+     NOR4xp25_ASAP7_75t_R           90
+     NOR5xp2_ASAP7_75t_R            30
+     O2A1O1Ixp33_ASAP7_75t_R       271
+     OA211x2_ASAP7_75t_R             6
+     OA21x2_ASAP7_75t_R             22
+     OA31x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R          87
+     OAI21xp33_ASAP7_75t_R         507
+     OAI221xp5_ASAP7_75t_R           5
+     OAI22xp33_ASAP7_75t_R          16
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R          35
+     OAI32xp33_ASAP7_75t_R           6
+     OAI33xp33_ASAP7_75t_R           3
+     OR2x2_ASAP7_75t_R              52
+     OR3x1_ASAP7_75t_R              24
+     OR4x1_ASAP7_75t_R              20
+     OR5x1_ASAP7_75t_R               3
+     Queue_95                        1
+     TransposePreloadUnroller        1
+     XNOR2xp5_ASAP7_75t_R          482
+     XOR2xp5_ASAP7_75t_R           254
+
+   Area for cell type \TransposePreloadUnroller is unknown!
+   Area for cell type \MultiHeadedQueue_1 is unknown!
+   Area for cell type \Queue_95 is unknown!
+   Area for cell type \MeshWithDelays is unknown!
+
+   Chip area for module '\ExecuteController': 552.523680
+
+=== FrontendTLB ===
+
+   Number of wires:                709
+   Number of wire bits:           1686
+   Number of public wires:         123
+   Number of public wire bits:    1100
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                782
+     AND2x2_ASAP7_75t_R              8
+     AO22x1_ASAP7_75t_R              4
+     AOI211xp5_ASAP7_75t_R           2
+     AOI21xp33_ASAP7_75t_R          10
+     AOI221xp5_ASAP7_75t_R           2
+     AOI22xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R          224
+     DecoupledTLB                    1
+     INVx1_ASAP7_75t_R             131
+     NAND2xp33_ASAP7_75t_R         164
+     NAND3xp33_ASAP7_75t_R           2
+     NAND4xp25_ASAP7_75t_R           4
+     NOR2xp33_ASAP7_75t_R           26
+     NOR3xp33_ASAP7_75t_R            4
+     NOR4xp25_ASAP7_75t_R            4
+     NOR5xp2_ASAP7_75t_R             4
+     O2A1O1Ixp33_ASAP7_75t_R        94
+     OA21x2_ASAP7_75t_R              2
+     OAI211xp5_ASAP7_75t_R           2
+     OAI21xp33_ASAP7_75t_R          64
+     OAI221xp5_ASAP7_75t_R           2
+     OAI22xp33_ASAP7_75t_R           6
+     OR3x1_ASAP7_75t_R               1
+     OR5x1_ASAP7_75t_R               2
+     RRArbiter_4                     1
+     XNOR2xp5_ASAP7_75t_R            8
+     XOR2xp5_ASAP7_75t_R             6
+
+   Area for cell type \DecoupledTLB is unknown!
+   Area for cell type \RRArbiter_4 is unknown!
+
+   Chip area for module '\FrontendTLB': 102.511980
+
+=== Gemmini ===
+
+   Number of wires:               1058
+   Number of wire bits:           7953
+   Number of public wires:        1025
+   Number of public wire bits:    7920
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 52
+     AND3x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           1
+     Arbiter_4                       4
+     Arbiter_8                       1
+     CounterController               1
+     ExecuteController               1
+     FrontendTLB                     1
+     INVx1_ASAP7_75t_R              10
+     Im2Col                          1
+     LoadController                  1
+     LoopConv                        1
+     LoopMatmul                      1
+     NAND2xp33_ASAP7_75t_R           4
+     NAND3xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            2
+     NOR3xp33_ASAP7_75t_R            5
+     NOR4xp25_ASAP7_75t_R            2
+     NOR5xp2_ASAP7_75t_R             3
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OR2x2_ASAP7_75t_R               1
+     OR3x1_ASAP7_75t_R               2
+     OR4x1_ASAP7_75t_R               1
+     OR5x1_ASAP7_75t_R               1
+     Queue_89                        2
+     ReservationStation              1
+     Scratchpad                      1
+     StoreController                 1
+
+   Area for cell type \Arbiter_4 is unknown!
+   Area for cell type \Arbiter_8 is unknown!
+   Area for cell type \CounterController is unknown!
+   Area for cell type \ExecuteController is unknown!
+   Area for cell type \FrontendTLB is unknown!
+   Area for cell type \Scratchpad is unknown!
+   Area for cell type \ReservationStation is unknown!
+   Area for cell type \Queue_89 is unknown!
+   Area for cell type \LoopConv is unknown!
+   Area for cell type \LoopMatmul is unknown!
+   Area for cell type \LoadController is unknown!
+   Area for cell type \StoreController is unknown!
+   Area for cell type \Im2Col is unknown!
+
+   Chip area for module '\Gemmini': 2.449440
+
+=== INToRecFN ===
+
+   Number of wires:                 53
+   Number of wire bits:             99
+   Number of public wires:           3
+   Number of public wire bits:      49
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 58
+     A2O1A1Ixp33_ASAP7_75t_R         3
+     A2O1A1O1Ixp25_ASAP7_75t_R       2
+     AND2x2_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           2
+     AOI21xp33_ASAP7_75t_R           2
+     INVx1_ASAP7_75t_R               8
+     NAND2xp33_ASAP7_75t_R           3
+     NOR2xp33_ASAP7_75t_R            8
+     NOR3xp33_ASAP7_75t_R            2
+     NOR4xp25_ASAP7_75t_R            2
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA21x2_ASAP7_75t_R              2
+     OAI21xp33_ASAP7_75t_R           6
+     OAI221xp5_ASAP7_75t_R           2
+     OAI22xp33_ASAP7_75t_R           1
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R           1
+     OR4x1_ASAP7_75t_R               1
+     OR5x1_ASAP7_75t_R               1
+     RoundAnyRawFNToRecFN            1
+     XNOR2xp5_ASAP7_75t_R            3
+     XOR2xp5_ASAP7_75t_R             3
+
+   Area for cell type \RoundAnyRawFNToRecFN is unknown!
+
+   Chip area for module '\INToRecFN': 4.651020
+
+=== INToRecFN_4 ===
+
+   Number of wires:                345
+   Number of wire bits:            439
+   Number of public wires:           3
+   Number of public wire bits:      97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                374
+     A2O1A1Ixp33_ASAP7_75t_R        16
+     A2O1A1O1Ixp25_ASAP7_75t_R       8
+     AND2x2_ASAP7_75t_R             15
+     AND3x1_ASAP7_75t_R              4
+     AO21x1_ASAP7_75t_R              7
+     AO22x1_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R          11
+     AOI21xp33_ASAP7_75t_R          28
+     AOI221xp5_ASAP7_75t_R           1
+     AOI22xp33_ASAP7_75t_R           1
+     AOI31xp33_ASAP7_75t_R           2
+     INVx1_ASAP7_75t_R              18
+     NAND2xp33_ASAP7_75t_R          37
+     NAND3xp33_ASAP7_75t_R           5
+     NOR2xp33_ASAP7_75t_R           55
+     NOR3xp33_ASAP7_75t_R           16
+     NOR4xp25_ASAP7_75t_R            6
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R        10
+     OA211x2_ASAP7_75t_R             1
+     OA21x2_ASAP7_75t_R              5
+     OAI211xp5_ASAP7_75t_R          15
+     OAI21xp33_ASAP7_75t_R          39
+     OAI221xp5_ASAP7_75t_R           3
+     OAI22xp33_ASAP7_75t_R           1
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R          10
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R               1
+     OR3x1_ASAP7_75t_R               4
+     OR4x1_ASAP7_75t_R               6
+     OR5x1_ASAP7_75t_R               6
+     RoundAnyRawFNToRecFN_8          1
+     XNOR2xp5_ASAP7_75t_R           18
+     XOR2xp5_ASAP7_75t_R            18
+
+   Area for cell type \RoundAnyRawFNToRecFN_8 is unknown!
+
+   Chip area for module '\INToRecFN_4': 30.370140
+
+=== Im2Col ===
+
+   Number of wires:               1617
+   Number of wire bits:           1826
+   Number of public wires:          40
+   Number of public wire bits:     249
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1593
+     A2O1A1Ixp33_ASAP7_75t_R        61
+     A2O1A1O1Ixp25_ASAP7_75t_R      11
+     AND2x2_ASAP7_75t_R             25
+     AND3x1_ASAP7_75t_R             28
+     AND4x1_ASAP7_75t_R              8
+     AND5x1_ASAP7_75t_R              1
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R             19
+     AOI211xp5_ASAP7_75t_R          19
+     AOI21xp33_ASAP7_75t_R          76
+     AOI221xp5_ASAP7_75t_R          30
+     AOI22xp33_ASAP7_75t_R          11
+     AOI311xp33_ASAP7_75t_R          2
+     AOI31xp33_ASAP7_75t_R           9
+     AOI32xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R          155
+     INVx1_ASAP7_75t_R             100
+     MAJIxp5_ASAP7_75t_R            48
+     MAJx2_ASAP7_75t_R              20
+     NAND2xp33_ASAP7_75t_R         124
+     NAND3xp33_ASAP7_75t_R          25
+     NAND4xp25_ASAP7_75t_R           5
+     NAND5xp2_ASAP7_75t_R            5
+     NOR2xp33_ASAP7_75t_R          162
+     NOR3xp33_ASAP7_75t_R           34
+     NOR4xp25_ASAP7_75t_R            5
+     NOR5xp2_ASAP7_75t_R             5
+     O2A1O1Ixp33_ASAP7_75t_R        85
+     OA211x2_ASAP7_75t_R             5
+     OA21x2_ASAP7_75t_R             29
+     OAI211xp5_ASAP7_75t_R          14
+     OAI21xp33_ASAP7_75t_R          75
+     OAI221xp5_ASAP7_75t_R          12
+     OAI22xp33_ASAP7_75t_R           3
+     OAI311xp33_ASAP7_75t_R          4
+     OAI31xp33_ASAP7_75t_R           4
+     OAI321xp33_ASAP7_75t_R          1
+     OAI32xp33_ASAP7_75t_R           4
+     OR2x2_ASAP7_75t_R              20
+     OR3x1_ASAP7_75t_R              19
+     OR4x1_ASAP7_75t_R               2
+     OR5x1_ASAP7_75t_R               2
+     Queue_97                        1
+     XNOR2xp5_ASAP7_75t_R          215
+     XOR2xp5_ASAP7_75t_R           107
+
+   Area for cell type \Queue_97 is unknown!
+
+   Chip area for module '\Im2Col': 173.181240
+
+=== LoadController ===
+
+   Number of wires:               2115
+   Number of wire bits:           2734
+   Number of public wires:         129
+   Number of public wire bits:     748
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2118
+     A2O1A1Ixp33_ASAP7_75t_R         9
+     A2O1A1O1Ixp25_ASAP7_75t_R      10
+     AND2x2_ASAP7_75t_R             17
+     AND3x1_ASAP7_75t_R              7
+     AND4x1_ASAP7_75t_R             15
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             10
+     AO221x1_ASAP7_75t_R             5
+     AO222x2_ASAP7_75t_R            19
+     AOI211xp5_ASAP7_75t_R           1
+     AOI21xp33_ASAP7_75t_R          22
+     AOI222xp33_ASAP7_75t_R          8
+     AOI22xp33_ASAP7_75t_R          11
+     AOI31xp33_ASAP7_75t_R           4
+     AOI32xp33_ASAP7_75t_R           7
+     DFFHQNx1_ASAP7_75t_R          283
+     DMACommandTracker               1
+     INVx1_ASAP7_75t_R              83
+     MAJIxp5_ASAP7_75t_R            74
+     MAJx2_ASAP7_75t_R              12
+     NAND2xp33_ASAP7_75t_R         406
+     NAND3xp33_ASAP7_75t_R          19
+     NAND4xp25_ASAP7_75t_R          12
+     NAND5xp2_ASAP7_75t_R            5
+     NOR2xp33_ASAP7_75t_R          218
+     NOR3xp33_ASAP7_75t_R           28
+     NOR4xp25_ASAP7_75t_R            4
+     NOR5xp2_ASAP7_75t_R             5
+     O2A1O1Ixp33_ASAP7_75t_R        15
+     OA211x2_ASAP7_75t_R             8
+     OA21x2_ASAP7_75t_R             12
+     OA222x2_ASAP7_75t_R             1
+     OAI211xp5_ASAP7_75t_R           5
+     OAI21xp33_ASAP7_75t_R         336
+     OAI221xp5_ASAP7_75t_R          10
+     OAI222xp33_ASAP7_75t_R         40
+     OAI22xp33_ASAP7_75t_R           2
+     OAI31xp33_ASAP7_75t_R           3
+     OR2x2_ASAP7_75t_R              31
+     OR3x1_ASAP7_75t_R              17
+     OR4x1_ASAP7_75t_R               4
+     OR5x1_ASAP7_75t_R               1
+     Queue_93                        1
+     XNOR2xp5_ASAP7_75t_R          202
+     XOR2xp5_ASAP7_75t_R           134
+
+   Area for cell type \DMACommandTracker is unknown!
+   Area for cell type \Queue_93 is unknown!
+
+   Chip area for module '\LoadController': 237.858120
+
+=== LoopConv ===
+
+   Number of wires:              21052
+   Number of wire bits:          23271
+   Number of public wires:         225
+   Number of public wire bits:    2165
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              21566
+     A2O1A1Ixp33_ASAP7_75t_R        81
+     A2O1A1O1Ixp25_ASAP7_75t_R      15
+     AND2x2_ASAP7_75t_R            394
+     AND3x1_ASAP7_75t_R            212
+     AND4x1_ASAP7_75t_R            178
+     AND5x1_ASAP7_75t_R              2
+     AO211x2_ASAP7_75t_R            10
+     AO21x1_ASAP7_75t_R            278
+     AO22x1_ASAP7_75t_R             18
+     AO32x1_ASAP7_75t_R             14
+     AO33x2_ASAP7_75t_R             13
+     AOI211xp5_ASAP7_75t_R          46
+     AOI21xp33_ASAP7_75t_R         863
+     AOI221xp5_ASAP7_75t_R           2
+     AOI22xp33_ASAP7_75t_R         174
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R          64
+     AOI32xp33_ASAP7_75t_R           6
+     AOI33xp33_ASAP7_75t_R          16
+     Arbiter_2                       1
+     DFFHQNx1_ASAP7_75t_R         1345
+     INVx1_ASAP7_75t_R            1093
+     LoopConvExecute                 1
+     LoopConvLdBias                  1
+     LoopConvLdInput                 1
+     LoopConvLdWeight                1
+     LoopConvSt                      1
+     MAJIxp5_ASAP7_75t_R           987
+     MAJx2_ASAP7_75t_R             305
+     NAND2xp33_ASAP7_75t_R        3353
+     NAND3xp33_ASAP7_75t_R         191
+     NAND4xp25_ASAP7_75t_R          48
+     NAND5xp2_ASAP7_75t_R           15
+     NOR2xp33_ASAP7_75t_R         2534
+     NOR3xp33_ASAP7_75t_R          329
+     NOR4xp25_ASAP7_75t_R           38
+     NOR5xp2_ASAP7_75t_R             4
+     O2A1O1Ixp33_ASAP7_75t_R        76
+     OA211x2_ASAP7_75t_R            25
+     OA21x2_ASAP7_75t_R            233
+     OAI211xp5_ASAP7_75t_R          23
+     OAI21xp33_ASAP7_75t_R        2401
+     OAI22xp33_ASAP7_75t_R          31
+     OAI31xp33_ASAP7_75t_R          43
+     OAI32xp33_ASAP7_75t_R           3
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R             630
+     OR3x1_ASAP7_75t_R             301
+     OR4x1_ASAP7_75t_R              34
+     Queue_89                        1
+     XNOR2xp5_ASAP7_75t_R         3633
+     XOR2xp5_ASAP7_75t_R          1496
+
+   Area for cell type \Arbiter_2 is unknown!
+   Area for cell type \Queue_89 is unknown!
+   Area for cell type \LoopConvExecute is unknown!
+   Area for cell type \LoopConvLdBias is unknown!
+   Area for cell type \LoopConvLdInput is unknown!
+   Area for cell type \LoopConvLdWeight is unknown!
+   Area for cell type \LoopConvSt is unknown!
+
+   Chip area for module '\LoopConv': 2150.243820
+
+=== LoopConvExecute ===
+
+   Number of wires:              70936
+   Number of wire bits:          72389
+   Number of public wires:          56
+   Number of public wire bits:     852
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              71080
+     A2O1A1Ixp33_ASAP7_75t_R       252
+     A2O1A1O1Ixp25_ASAP7_75t_R      70
+     AND2x2_ASAP7_75t_R           1184
+     AND3x1_ASAP7_75t_R            697
+     AND4x1_ASAP7_75t_R             32
+     AND5x1_ASAP7_75t_R             13
+     AO211x2_ASAP7_75t_R            15
+     AO21x1_ASAP7_75t_R            792
+     AO221x1_ASAP7_75t_R             5
+     AO22x1_ASAP7_75t_R             30
+     AO31x2_ASAP7_75t_R              2
+     AO32x1_ASAP7_75t_R             55
+     AO33x2_ASAP7_75t_R             21
+     AOI211xp5_ASAP7_75t_R          72
+     AOI21xp33_ASAP7_75t_R        2283
+     AOI221xp5_ASAP7_75t_R          20
+     AOI22xp33_ASAP7_75t_R          79
+     AOI311xp33_ASAP7_75t_R          6
+     AOI31xp33_ASAP7_75t_R         109
+     AOI32xp33_ASAP7_75t_R          40
+     AOI33xp33_ASAP7_75t_R          51
+     DFFHQNx1_ASAP7_75t_R          402
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R            3007
+     MAJIxp5_ASAP7_75t_R          5709
+     MAJx2_ASAP7_75t_R            2025
+     NAND2xp33_ASAP7_75t_R        5829
+     NAND3xp33_ASAP7_75t_R        1004
+     NAND4xp25_ASAP7_75t_R         214
+     NAND5xp2_ASAP7_75t_R           12
+     NOR2xp33_ASAP7_75t_R        12537
+     NOR3xp33_ASAP7_75t_R         1065
+     NOR4xp25_ASAP7_75t_R         1055
+     NOR5xp2_ASAP7_75t_R            25
+     O2A1O1Ixp33_ASAP7_75t_R       402
+     OA211x2_ASAP7_75t_R            92
+     OA21x2_ASAP7_75t_R            870
+     OA22x2_ASAP7_75t_R             53
+     OA31x2_ASAP7_75t_R              5
+     OA33x2_ASAP7_75t_R              7
+     OAI211xp5_ASAP7_75t_R          95
+     OAI21xp33_ASAP7_75t_R        2014
+     OAI221xp5_ASAP7_75t_R           4
+     OAI22xp33_ASAP7_75t_R        1326
+     OAI311xp33_ASAP7_75t_R         10
+     OAI31xp33_ASAP7_75t_R         384
+     OAI32xp33_ASAP7_75t_R          40
+     OR2x2_ASAP7_75t_R            1157
+     OR3x1_ASAP7_75t_R             785
+     OR4x1_ASAP7_75t_R            1034
+     OR5x1_ASAP7_75t_R              14
+     Pipeline_13                     1
+     XNOR2xp5_ASAP7_75t_R        15463
+     XOR2xp5_ASAP7_75t_R          8611
+
+   Area for cell type \Pipeline_13 is unknown!
+
+   Chip area for module '\LoopConvExecute': 6814.531620
+
+=== LoopConvLdBias ===
+
+   Number of wires:              12932
+   Number of wire bits:          13764
+   Number of public wires:          33
+   Number of public wire bits:     487
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              13054
+     A2O1A1Ixp33_ASAP7_75t_R        45
+     A2O1A1O1Ixp25_ASAP7_75t_R      15
+     AND2x2_ASAP7_75t_R            242
+     AND3x1_ASAP7_75t_R            135
+     AND4x1_ASAP7_75t_R             20
+     AND5x1_ASAP7_75t_R              2
+     AO211x2_ASAP7_75t_R             6
+     AO21x1_ASAP7_75t_R            110
+     AO221x1_ASAP7_75t_R             2
+     AO22x1_ASAP7_75t_R              4
+     AO32x1_ASAP7_75t_R              9
+     AOI211xp5_ASAP7_75t_R          32
+     AOI21xp33_ASAP7_75t_R         463
+     AOI221xp5_ASAP7_75t_R           6
+     AOI22xp33_ASAP7_75t_R          21
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R          15
+     AOI32xp33_ASAP7_75t_R           1
+     AOI33xp33_ASAP7_75t_R           3
+     DFFHQNx1_ASAP7_75t_R          196
+     INVx1_ASAP7_75t_R             483
+     MAJIxp5_ASAP7_75t_R           969
+     MAJx2_ASAP7_75t_R             352
+     NAND2xp33_ASAP7_75t_R        1133
+     NAND3xp33_ASAP7_75t_R         173
+     NAND4xp25_ASAP7_75t_R          27
+     NAND5xp2_ASAP7_75t_R            9
+     NOR2xp33_ASAP7_75t_R         2193
+     NOR3xp33_ASAP7_75t_R          194
+     NOR4xp25_ASAP7_75t_R          219
+     NOR5xp2_ASAP7_75t_R             8
+     O2A1O1Ixp33_ASAP7_75t_R       113
+     OA211x2_ASAP7_75t_R            34
+     OA21x2_ASAP7_75t_R            111
+     OA22x2_ASAP7_75t_R             13
+     OA31x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R          18
+     OAI21xp33_ASAP7_75t_R         464
+     OAI221xp5_ASAP7_75t_R           4
+     OAI22xp33_ASAP7_75t_R         263
+     OAI311xp33_ASAP7_75t_R          2
+     OAI31xp33_ASAP7_75t_R          59
+     OAI32xp33_ASAP7_75t_R          10
+     OR2x2_ASAP7_75t_R             229
+     OR3x1_ASAP7_75t_R             139
+     OR4x1_ASAP7_75t_R             247
+     Pipeline_10                     1
+     XNOR2xp5_ASAP7_75t_R         2592
+     XOR2xp5_ASAP7_75t_R          1666
+
+   Area for cell type \Pipeline_10 is unknown!
+
+   Chip area for module '\LoopConvLdBias': 1270.894860
+
+=== LoopConvLdInput ===
+
+   Number of wires:              27598
+   Number of wire bits:          28420
+   Number of public wires:          47
+   Number of public wire bits:     769
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              27753
+     A2O1A1Ixp33_ASAP7_75t_R       150
+     A2O1A1O1Ixp25_ASAP7_75t_R      79
+     AND2x2_ASAP7_75t_R            459
+     AND3x1_ASAP7_75t_R            272
+     AND4x1_ASAP7_75t_R             19
+     AND5x1_ASAP7_75t_R              7
+     AO211x2_ASAP7_75t_R            23
+     AO21x1_ASAP7_75t_R            300
+     AO22x1_ASAP7_75t_R              5
+     AO31x2_ASAP7_75t_R              2
+     AO32x1_ASAP7_75t_R             12
+     AO33x2_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R         122
+     AOI21xp33_ASAP7_75t_R        1159
+     AOI221xp5_ASAP7_75t_R          11
+     AOI22xp33_ASAP7_75t_R          47
+     AOI311xp33_ASAP7_75t_R          3
+     AOI31xp33_ASAP7_75t_R          39
+     AOI321xp33_ASAP7_75t_R          1
+     AOI32xp33_ASAP7_75t_R           5
+     AOI33xp33_ASAP7_75t_R          24
+     DFFHQNx1_ASAP7_75t_R          369
+     INVx1_ASAP7_75t_R            1315
+     MAJIxp5_ASAP7_75t_R          2352
+     MAJx2_ASAP7_75t_R             564
+     NAND2xp33_ASAP7_75t_R        2198
+     NAND3xp33_ASAP7_75t_R         300
+     NAND4xp25_ASAP7_75t_R          31
+     NAND5xp2_ASAP7_75t_R           15
+     NOR2xp33_ASAP7_75t_R         4507
+     NOR3xp33_ASAP7_75t_R          504
+     NOR4xp25_ASAP7_75t_R          337
+     NOR5xp2_ASAP7_75t_R            21
+     O2A1O1Ixp33_ASAP7_75t_R       210
+     OA211x2_ASAP7_75t_R            63
+     OA21x2_ASAP7_75t_R            286
+     OA22x2_ASAP7_75t_R             13
+     OA31x2_ASAP7_75t_R              1
+     OA33x2_ASAP7_75t_R             19
+     OAI211xp5_ASAP7_75t_R          54
+     OAI21xp33_ASAP7_75t_R        1165
+     OAI221xp5_ASAP7_75t_R           6
+     OAI22xp33_ASAP7_75t_R         418
+     OAI311xp33_ASAP7_75t_R          6
+     OAI31xp33_ASAP7_75t_R         119
+     OAI32xp33_ASAP7_75t_R           3
+     OR2x2_ASAP7_75t_R             424
+     OR3x1_ASAP7_75t_R             265
+     OR4x1_ASAP7_75t_R             367
+     OR5x1_ASAP7_75t_R               4
+     Pipeline_11                     1
+     XNOR2xp5_ASAP7_75t_R         5716
+     XOR2xp5_ASAP7_75t_R          3359
+
+   Area for cell type \Pipeline_11 is unknown!
+
+   Chip area for module '\LoopConvLdInput': 2683.813500
+
+=== LoopConvLdWeight ===
+
+   Number of wires:              57617
+   Number of wire bits:          58373
+   Number of public wires:          41
+   Number of public wire bits:     677
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              57748
+     A2O1A1Ixp33_ASAP7_75t_R       176
+     A2O1A1O1Ixp25_ASAP7_75t_R      44
+     AND2x2_ASAP7_75t_R            789
+     AND3x1_ASAP7_75t_R            467
+     AND4x1_ASAP7_75t_R             29
+     AND5x1_ASAP7_75t_R             10
+     AO211x2_ASAP7_75t_R             9
+     AO21x1_ASAP7_75t_R            485
+     AO22x1_ASAP7_75t_R              7
+     AO32x1_ASAP7_75t_R             42
+     AOI211xp5_ASAP7_75t_R          67
+     AOI21xp33_ASAP7_75t_R        1623
+     AOI221xp5_ASAP7_75t_R           5
+     AOI22xp33_ASAP7_75t_R          46
+     AOI311xp33_ASAP7_75t_R          6
+     AOI31xp33_ASAP7_75t_R          75
+     AOI321xp33_ASAP7_75t_R          1
+     AOI32xp33_ASAP7_75t_R          42
+     AOI33xp33_ASAP7_75t_R           7
+     DFFHQNx1_ASAP7_75t_R          299
+     INVx1_ASAP7_75t_R            2584
+     MAJIxp5_ASAP7_75t_R          5178
+     MAJx2_ASAP7_75t_R            1974
+     NAND2xp33_ASAP7_75t_R        4063
+     NAND3xp33_ASAP7_75t_R         644
+     NAND4xp25_ASAP7_75t_R         201
+     NAND5xp2_ASAP7_75t_R           14
+     NOR2xp33_ASAP7_75t_R        10516
+     NOR3xp33_ASAP7_75t_R          699
+     NOR4xp25_ASAP7_75t_R          874
+     NOR5xp2_ASAP7_75t_R            21
+     O2A1O1Ixp33_ASAP7_75t_R       291
+     OA211x2_ASAP7_75t_R            63
+     OA21x2_ASAP7_75t_R            569
+     OA222x2_ASAP7_75t_R             1
+     OA22x2_ASAP7_75t_R             35
+     OA33x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R          56
+     OAI21xp33_ASAP7_75t_R        1610
+     OAI221xp5_ASAP7_75t_R           2
+     OAI222xp33_ASAP7_75t_R          1
+     OAI22xp33_ASAP7_75t_R        1060
+     OAI311xp33_ASAP7_75t_R          4
+     OAI31xp33_ASAP7_75t_R         307
+     OAI32xp33_ASAP7_75t_R          33
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R             874
+     OR3x1_ASAP7_75t_R             600
+     OR4x1_ASAP7_75t_R             774
+     OR5x1_ASAP7_75t_R               9
+     Pipeline_12                     1
+     XNOR2xp5_ASAP7_75t_R        13396
+     XOR2xp5_ASAP7_75t_R          7063
+
+   Area for cell type \Pipeline_12 is unknown!
+
+   Chip area for module '\LoopConvLdWeight': 5596.110180
+
+=== LoopConvSt ===
+
+   Number of wires:              31631
+   Number of wire bits:          33394
+   Number of public wires:          51
+   Number of public wire bits:     936
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              31928
+     A2O1A1Ixp33_ASAP7_75t_R        66
+     A2O1A1O1Ixp25_ASAP7_75t_R      35
+     AND2x2_ASAP7_75t_R            405
+     AND3x1_ASAP7_75t_R            228
+     AND4x1_ASAP7_75t_R             13
+     AND5x1_ASAP7_75t_R              5
+     AO211x2_ASAP7_75t_R             6
+     AO21x1_ASAP7_75t_R            352
+     AO22x1_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R             15
+     AOI211xp5_ASAP7_75t_R         128
+     AOI21xp33_ASAP7_75t_R         938
+     AOI221xp5_ASAP7_75t_R           8
+     AOI22xp33_ASAP7_75t_R          19
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R          45
+     AOI321xp33_ASAP7_75t_R          2
+     AOI32xp33_ASAP7_75t_R          23
+     AOI33xp33_ASAP7_75t_R           3
+     DFFHQNx1_ASAP7_75t_R          322
+     INVx1_ASAP7_75t_R            1488
+     MAJIxp5_ASAP7_75t_R          2837
+     MAJx2_ASAP7_75t_R            1003
+     NAND2xp33_ASAP7_75t_R        2265
+     NAND3xp33_ASAP7_75t_R         379
+     NAND4xp25_ASAP7_75t_R          40
+     NAND5xp2_ASAP7_75t_R           18
+     NOR2xp33_ASAP7_75t_R         5445
+     NOR3xp33_ASAP7_75t_R          445
+     NOR4xp25_ASAP7_75t_R          545
+     NOR5xp2_ASAP7_75t_R            12
+     O2A1O1Ixp33_ASAP7_75t_R       161
+     OA211x2_ASAP7_75t_R            59
+     OA21x2_ASAP7_75t_R            325
+     OA22x2_ASAP7_75t_R             27
+     OA33x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R          31
+     OAI21xp33_ASAP7_75t_R         891
+     OAI221xp5_ASAP7_75t_R           1
+     OAI22xp33_ASAP7_75t_R         647
+     OAI311xp33_ASAP7_75t_R          4
+     OAI31xp33_ASAP7_75t_R         133
+     OAI32xp33_ASAP7_75t_R           4
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R             511
+     OR3x1_ASAP7_75t_R             348
+     OR4x1_ASAP7_75t_R             579
+     OR5x1_ASAP7_75t_R               4
+     Pipeline_14                     1
+     XNOR2xp5_ASAP7_75t_R         7234
+     XOR2xp5_ASAP7_75t_R          3874
+
+   Area for cell type \Pipeline_14 is unknown!
+
+   Chip area for module '\LoopConvSt': 3122.292420
+
+=== LoopMatmul ===
+
+   Number of wires:               4603
+   Number of wire bits:           6283
+   Number of public wires:         191
+   Number of public wire bits:    1871
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4640
+     A2O1A1Ixp33_ASAP7_75t_R         4
+     A2O1A1O1Ixp25_ASAP7_75t_R       1
+     AND2x2_ASAP7_75t_R             35
+     AND3x1_ASAP7_75t_R             31
+     AND4x1_ASAP7_75t_R             12
+     AND5x1_ASAP7_75t_R              3
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R            143
+     AO22x1_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           8
+     AOI21xp33_ASAP7_75t_R         546
+     AOI221xp5_ASAP7_75t_R           1
+     AOI22xp33_ASAP7_75t_R           5
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           1
+     Arbiter_3                       1
+     DFFHQNx1_ASAP7_75t_R          824
+     INVx1_ASAP7_75t_R             263
+     LoopMatmulExecute               1
+     LoopMatmulLdA                   1
+     LoopMatmulLdB                   1
+     LoopMatmulLdD                   1
+     LoopMatmulStC                   1
+     MAJIxp5_ASAP7_75t_R             1
+     NAND2xp33_ASAP7_75t_R         622
+     NAND3xp33_ASAP7_75t_R          66
+     NAND4xp25_ASAP7_75t_R           9
+     NAND5xp2_ASAP7_75t_R            9
+     NOR2xp33_ASAP7_75t_R          677
+     NOR3xp33_ASAP7_75t_R           24
+     NOR4xp25_ASAP7_75t_R            6
+     NOR5xp2_ASAP7_75t_R             5
+     O2A1O1Ixp33_ASAP7_75t_R        29
+     OA211x2_ASAP7_75t_R             3
+     OA21x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R           3
+     OAI21xp33_ASAP7_75t_R         916
+     OAI221xp5_ASAP7_75t_R           1
+     OAI31xp33_ASAP7_75t_R           5
+     OAI32xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R             275
+     OR3x1_ASAP7_75t_R              62
+     OR4x1_ASAP7_75t_R               6
+     OR5x1_ASAP7_75t_R               3
+     Queue_89                        1
+     WeightedArbiter                 1
+     XNOR2xp5_ASAP7_75t_R           23
+     XOR2xp5_ASAP7_75t_R             2
+
+   Area for cell type \Arbiter_3 is unknown!
+   Area for cell type \Queue_89 is unknown!
+   Area for cell type \LoopMatmulExecute is unknown!
+   Area for cell type \LoopMatmulLdA is unknown!
+   Area for cell type \LoopMatmulLdB is unknown!
+   Area for cell type \LoopMatmulLdD is unknown!
+   Area for cell type \LoopMatmulStC is unknown!
+   Area for cell type \WeightedArbiter is unknown!
+
+   Chip area for module '\LoopMatmul': 503.593200
+
+=== LoopMatmulExecute ===
+
+   Number of wires:               6258
+   Number of wire bits:           6585
+   Number of public wires:          37
+   Number of public wire bits:     364
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6333
+     A2O1A1Ixp33_ASAP7_75t_R        21
+     A2O1A1O1Ixp25_ASAP7_75t_R       6
+     AND2x2_ASAP7_75t_R             96
+     AND3x1_ASAP7_75t_R             51
+     AND4x1_ASAP7_75t_R              8
+     AND5x1_ASAP7_75t_R              1
+     AO211x2_ASAP7_75t_R             3
+     AO21x1_ASAP7_75t_R             95
+     AO221x1_ASAP7_75t_R             1
+     AO22x1_ASAP7_75t_R              2
+     AO32x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R          35
+     AOI21xp33_ASAP7_75t_R         381
+     AOI221xp5_ASAP7_75t_R           7
+     AOI22xp33_ASAP7_75t_R          21
+     AOI311xp33_ASAP7_75t_R          2
+     AOI31xp33_ASAP7_75t_R          11
+     AOI32xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R          154
+     INVx1_ASAP7_75t_R             342
+     MAJIxp5_ASAP7_75t_R           335
+     MAJx2_ASAP7_75t_R             100
+     NAND2xp33_ASAP7_75t_R         650
+     NAND3xp33_ASAP7_75t_R         118
+     NAND4xp25_ASAP7_75t_R         122
+     NAND5xp2_ASAP7_75t_R           14
+     NOR2xp33_ASAP7_75t_R          737
+     NOR3xp33_ASAP7_75t_R          128
+     NOR4xp25_ASAP7_75t_R          235
+     NOR5xp2_ASAP7_75t_R             6
+     O2A1O1Ixp33_ASAP7_75t_R        73
+     OA211x2_ASAP7_75t_R            18
+     OA21x2_ASAP7_75t_R             79
+     OA22x2_ASAP7_75t_R              8
+     OAI211xp5_ASAP7_75t_R          17
+     OAI21xp33_ASAP7_75t_R         322
+     OAI221xp5_ASAP7_75t_R           2
+     OAI22xp33_ASAP7_75t_R         252
+     OAI31xp33_ASAP7_75t_R          43
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R              76
+     OR3x1_ASAP7_75t_R              83
+     OR4x1_ASAP7_75t_R             114
+     OR5x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R         1005
+     XOR2xp5_ASAP7_75t_R           551
+
+   Chip area for module '\LoopMatmulExecute': 598.917240
+
+=== LoopMatmulLdA ===
+
+   Number of wires:               3947
+   Number of wire bits:           4230
+   Number of public wires:          25
+   Number of public wire bits:     308
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4029
+     A2O1A1Ixp33_ASAP7_75t_R        17
+     A2O1A1O1Ixp25_ASAP7_75t_R       4
+     AND2x2_ASAP7_75t_R             52
+     AND3x1_ASAP7_75t_R             28
+     AND4x1_ASAP7_75t_R              7
+     AND5x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R             33
+     AOI211xp5_ASAP7_75t_R          18
+     AOI21xp33_ASAP7_75t_R         140
+     AOI221xp5_ASAP7_75t_R           2
+     AOI22xp33_ASAP7_75t_R           7
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           6
+     DFFHQNx1_ASAP7_75t_R          158
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R             229
+     MAJIxp5_ASAP7_75t_R           292
+     MAJx2_ASAP7_75t_R              50
+     NAND2xp33_ASAP7_75t_R         382
+     NAND3xp33_ASAP7_75t_R          61
+     NAND4xp25_ASAP7_75t_R          15
+     NAND5xp2_ASAP7_75t_R           10
+     NOR2xp33_ASAP7_75t_R          615
+     NOR3xp33_ASAP7_75t_R           63
+     NOR4xp25_ASAP7_75t_R           71
+     NOR5xp2_ASAP7_75t_R             7
+     O2A1O1Ixp33_ASAP7_75t_R        53
+     OA211x2_ASAP7_75t_R             5
+     OA21x2_ASAP7_75t_R             67
+     OAI211xp5_ASAP7_75t_R           7
+     OAI21xp33_ASAP7_75t_R         243
+     OAI221xp5_ASAP7_75t_R           4
+     OAI22xp33_ASAP7_75t_R          79
+     OAI31xp33_ASAP7_75t_R          14
+     OAI32xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              45
+     OR3x1_ASAP7_75t_R              30
+     OR4x1_ASAP7_75t_R              62
+     OR5x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R          749
+     XOR2xp5_ASAP7_75t_R           398
+
+   Chip area for module '\LoopMatmulLdA': 397.567440
+
+=== LoopMatmulLdB ===
+
+   Number of wires:               5033
+   Number of wire bits:           5317
+   Number of public wires:          25
+   Number of public wire bits:     309
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5110
+     A2O1A1Ixp33_ASAP7_75t_R        15
+     A2O1A1O1Ixp25_ASAP7_75t_R       9
+     AND2x2_ASAP7_75t_R             72
+     AND3x1_ASAP7_75t_R             57
+     AND4x1_ASAP7_75t_R              7
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             64
+     AO32x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R          19
+     AOI21xp33_ASAP7_75t_R         247
+     AOI221xp5_ASAP7_75t_R           4
+     AOI22xp33_ASAP7_75t_R           9
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           5
+     AOI32xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          159
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R             236
+     MAJIxp5_ASAP7_75t_R           345
+     MAJx2_ASAP7_75t_R              71
+     NAND2xp33_ASAP7_75t_R         460
+     NAND3xp33_ASAP7_75t_R         102
+     NAND4xp25_ASAP7_75t_R          10
+     NAND5xp2_ASAP7_75t_R            8
+     NOR2xp33_ASAP7_75t_R          744
+     NOR3xp33_ASAP7_75t_R           88
+     NOR4xp25_ASAP7_75t_R          121
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R        54
+     OA211x2_ASAP7_75t_R            12
+     OA21x2_ASAP7_75t_R             78
+     OA22x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R           6
+     OAI21xp33_ASAP7_75t_R         265
+     OAI221xp5_ASAP7_75t_R           3
+     OAI22xp33_ASAP7_75t_R         148
+     OAI311xp33_ASAP7_75t_R          2
+     OAI31xp33_ASAP7_75t_R          23
+     OAI32xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              60
+     OR3x1_ASAP7_75t_R              61
+     OR4x1_ASAP7_75t_R             135
+     OR5x1_ASAP7_75t_R               2
+     XNOR2xp5_ASAP7_75t_R          836
+     XOR2xp5_ASAP7_75t_R           563
+
+   Chip area for module '\LoopMatmulLdB': 497.659140
+
+=== LoopMatmulLdD ===
+
+   Number of wires:               3722
+   Number of wire bits:           3971
+   Number of public wires:          20
+   Number of public wire bits:     269
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3776
+     A2O1A1Ixp33_ASAP7_75t_R        29
+     A2O1A1O1Ixp25_ASAP7_75t_R       5
+     AND2x2_ASAP7_75t_R             43
+     AND3x1_ASAP7_75t_R             31
+     AND4x1_ASAP7_75t_R              8
+     AO21x1_ASAP7_75t_R             45
+     AO32x1_ASAP7_75t_R              4
+     AOI211xp5_ASAP7_75t_R          20
+     AOI21xp33_ASAP7_75t_R         208
+     AOI221xp5_ASAP7_75t_R           3
+     AOI22xp33_ASAP7_75t_R           7
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           5
+     AOI32xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          153
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R             163
+     MAJIxp5_ASAP7_75t_R           193
+     MAJx2_ASAP7_75t_R              55
+     NAND2xp33_ASAP7_75t_R         457
+     NAND3xp33_ASAP7_75t_R          38
+     NAND4xp25_ASAP7_75t_R          12
+     NAND5xp2_ASAP7_75t_R            9
+     NOR2xp33_ASAP7_75t_R          389
+     NOR3xp33_ASAP7_75t_R           56
+     NOR4xp25_ASAP7_75t_R          150
+     NOR5xp2_ASAP7_75t_R             3
+     O2A1O1Ixp33_ASAP7_75t_R        48
+     OA211x2_ASAP7_75t_R             9
+     OA21x2_ASAP7_75t_R             29
+     OAI211xp5_ASAP7_75t_R          10
+     OAI21xp33_ASAP7_75t_R         196
+     OAI221xp5_ASAP7_75t_R           5
+     OAI22xp33_ASAP7_75t_R         169
+     OAI31xp33_ASAP7_75t_R          20
+     OR2x2_ASAP7_75t_R              39
+     OR3x1_ASAP7_75t_R              29
+     OR4x1_ASAP7_75t_R             151
+     OR5x1_ASAP7_75t_R               2
+     XNOR2xp5_ASAP7_75t_R          530
+     XOR2xp5_ASAP7_75t_R           450
+
+   Chip area for module '\LoopMatmulLdD': 374.268600
+
+=== LoopMatmulStC ===
+
+   Number of wires:               6470
+   Number of wire bits:           6787
+   Number of public wires:          28
+   Number of public wire bits:     345
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6518
+     A2O1A1Ixp33_ASAP7_75t_R        36
+     A2O1A1O1Ixp25_ASAP7_75t_R       7
+     AND2x2_ASAP7_75t_R             60
+     AND3x1_ASAP7_75t_R             49
+     AND4x1_ASAP7_75t_R              6
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             77
+     AO221x1_ASAP7_75t_R             1
+     AO22x1_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R              7
+     AOI211xp5_ASAP7_75t_R          46
+     AOI21xp33_ASAP7_75t_R         308
+     AOI221xp5_ASAP7_75t_R           2
+     AOI22xp33_ASAP7_75t_R           9
+     AOI31xp33_ASAP7_75t_R          11
+     AOI321xp33_ASAP7_75t_R          1
+     AOI32xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R          226
+     INVx1_ASAP7_75t_R             261
+     MAJIxp5_ASAP7_75t_R           450
+     MAJx2_ASAP7_75t_R             137
+     NAND2xp33_ASAP7_75t_R         621
+     NAND3xp33_ASAP7_75t_R          93
+     NAND4xp25_ASAP7_75t_R          21
+     NAND5xp2_ASAP7_75t_R           17
+     NOR2xp33_ASAP7_75t_R          849
+     NOR3xp33_ASAP7_75t_R          103
+     NOR4xp25_ASAP7_75t_R          170
+     NOR5xp2_ASAP7_75t_R            13
+     O2A1O1Ixp33_ASAP7_75t_R        94
+     OA211x2_ASAP7_75t_R            12
+     OA21x2_ASAP7_75t_R             47
+     OA22x2_ASAP7_75t_R              4
+     OAI211xp5_ASAP7_75t_R          11
+     OAI21xp33_ASAP7_75t_R         307
+     OAI221xp5_ASAP7_75t_R           5
+     OAI22xp33_ASAP7_75t_R         208
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R          49
+     OAI321xp33_ASAP7_75t_R          1
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R              55
+     OR3x1_ASAP7_75t_R              34
+     OR4x1_ASAP7_75t_R             188
+     OR5x1_ASAP7_75t_R               6
+     XNOR2xp5_ASAP7_75t_R         1176
+     XOR2xp5_ASAP7_75t_R           731
+
+   Chip area for module '\LoopMatmulStC': 651.798900
+
+=== MacUnit ===
+
+   Number of wires:                519
+   Number of wire bits:            583
+   Number of public wires:           4
+   Number of public wire bits:      68
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                535
+     A2O1A1O1Ixp25_ASAP7_75t_R       3
+     AND2x2_ASAP7_75t_R              8
+     AND3x1_ASAP7_75t_R             13
+     AND4x1_ASAP7_75t_R             13
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R              9
+     AOI211xp5_ASAP7_75t_R           2
+     AOI21xp33_ASAP7_75t_R          22
+     AOI22xp33_ASAP7_75t_R          14
+     INVx1_ASAP7_75t_R              19
+     MAJIxp5_ASAP7_75t_R            43
+     MAJx2_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R          51
+     NAND3xp33_ASAP7_75t_R          12
+     NAND4xp25_ASAP7_75t_R          13
+     NOR2xp33_ASAP7_75t_R           41
+     NOR3xp33_ASAP7_75t_R           15
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R         6
+     OA211x2_ASAP7_75t_R             2
+     OA21x2_ASAP7_75t_R              9
+     OAI211xp5_ASAP7_75t_R           2
+     OAI21xp33_ASAP7_75t_R          27
+     OR2x2_ASAP7_75t_R               9
+     OR3x1_ASAP7_75t_R              10
+     OR4x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R          125
+     XOR2xp5_ASAP7_75t_R            58
+
+   Chip area for module '\MacUnit': 51.729840
+
+=== Mesh ===
+
+   Number of wires:              43856
+   Number of wire bits:          70420
+   Number of public wires:        4938
+   Number of public wire bits:   31502
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              54796
+     DFFHQNx1_ASAP7_75t_R        15622
+     INVx1_ASAP7_75t_R           15622
+     NAND2xp33_ASAP7_75t_R       11648
+     OAI21xp33_ASAP7_75t_R       11648
+     Tile                          256
+
+   Area for cell type \Tile is unknown!
+
+   Chip area for module '\Mesh': 6767.132040
+
+=== MeshWithDelays ===
+
+   Number of wires:               8926
+   Number of wire bits:          15710
+   Number of public wires:         810
+   Number of public wire bits:    6994
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              14332
+     A2O1A1Ixp33_ASAP7_75t_R         2
+     A2O1A1O1Ixp25_ASAP7_75t_R       7
+     AND2x2_ASAP7_75t_R              4
+     AND3x1_ASAP7_75t_R             23
+     AND4x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              9
+     AOI211xp5_ASAP7_75t_R           1
+     AOI21xp33_ASAP7_75t_R         395
+     AOI31xp33_ASAP7_75t_R           2
+     AlwaysOutTransposer             1
+     DFFHQNx1_ASAP7_75t_R         5951
+     INVx1_ASAP7_75t_R            5886
+     MAJx2_ASAP7_75t_R               1
+     Mesh                            1
+     NAND2xp33_ASAP7_75t_R         716
+     NAND3xp33_ASAP7_75t_R          22
+     NAND4xp25_ASAP7_75t_R           1
+     NAND5xp2_ASAP7_75t_R            1
+     NOR2xp33_ASAP7_75t_R            3
+     NOR3xp33_ASAP7_75t_R          390
+     NOR4xp25_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         4
+     OA21x2_ASAP7_75t_R              4
+     OAI211xp5_ASAP7_75t_R           2
+     OAI21xp33_ASAP7_75t_R         728
+     OAI222xp33_ASAP7_75t_R        128
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R              19
+     OR3x1_ASAP7_75t_R               2
+     Queue_96                        1
+     TagQueue                        1
+     XNOR2xp5_ASAP7_75t_R           19
+     XOR2xp5_ASAP7_75t_R             2
+
+   Area for cell type \AlwaysOutTransposer is unknown!
+   Area for cell type \Mesh is unknown!
+   Area for cell type \TagQueue is unknown!
+   Area for cell type \Queue_96 is unknown!
+
+   Chip area for module '\MeshWithDelays': 2176.181640
+
+=== MulAddRecFN ===
+
+   Number of wires:               3042
+   Number of wire bits:           3736
+   Number of public wires:          29
+   Number of public wire bits:     291
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3056
+     A2O1A1Ixp33_ASAP7_75t_R         6
+     A2O1A1O1Ixp25_ASAP7_75t_R       4
+     AND2x2_ASAP7_75t_R             36
+     AND3x1_ASAP7_75t_R             24
+     AND4x1_ASAP7_75t_R            168
+     AO211x2_ASAP7_75t_R             3
+     AO21x1_ASAP7_75t_R             52
+     AO22x1_ASAP7_75t_R              9
+     AOI211xp5_ASAP7_75t_R          12
+     AOI21xp33_ASAP7_75t_R          52
+     AOI22xp33_ASAP7_75t_R         168
+     AOI31xp33_ASAP7_75t_R          26
+     AOI32xp33_ASAP7_75t_R           2
+     INVx1_ASAP7_75t_R             109
+     MAJIxp5_ASAP7_75t_R           179
+     MAJx2_ASAP7_75t_R              52
+     MulAddRecFNToRaw_postMul        1
+     MulAddRecFNToRaw_preMul         1
+     NAND2xp33_ASAP7_75t_R         346
+     NAND3xp33_ASAP7_75t_R          63
+     NAND4xp25_ASAP7_75t_R         149
+     NAND5xp2_ASAP7_75t_R            1
+     NOR2xp33_ASAP7_75t_R          319
+     NOR3xp33_ASAP7_75t_R           32
+     O2A1O1Ixp33_ASAP7_75t_R        22
+     OA211x2_ASAP7_75t_R            16
+     OA21x2_ASAP7_75t_R             39
+     OAI211xp5_ASAP7_75t_R          12
+     OAI21xp33_ASAP7_75t_R         196
+     OAI221xp5_ASAP7_75t_R           3
+     OAI31xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              33
+     OR3x1_ASAP7_75t_R              35
+     OR4x1_ASAP7_75t_R               1
+     RoundRawFNToRecFN               1
+     XNOR2xp5_ASAP7_75t_R          612
+     XOR2xp5_ASAP7_75t_R           271
+
+   Area for cell type \RoundRawFNToRecFN is unknown!
+   Area for cell type \MulAddRecFNToRaw_preMul is unknown!
+   Area for cell type \MulAddRecFNToRaw_postMul is unknown!
+
+   Chip area for module '\MulAddRecFN': 286.015860
+
+=== MulAddRecFNToRaw_postMul ===
+
+   Number of wires:               1222
+   Number of wire bits:           1345
+   Number of public wires:          25
+   Number of public wire bits:     148
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1239
+     A2O1A1Ixp33_ASAP7_75t_R        86
+     A2O1A1O1Ixp25_ASAP7_75t_R       9
+     AND2x2_ASAP7_75t_R             17
+     AND3x1_ASAP7_75t_R              9
+     AND4x1_ASAP7_75t_R             10
+     AND5x1_ASAP7_75t_R             13
+     AO21x1_ASAP7_75t_R             36
+     AO22x1_ASAP7_75t_R              2
+     AO31x2_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R          46
+     AOI21xp33_ASAP7_75t_R         160
+     AOI221xp5_ASAP7_75t_R           8
+     AOI22xp33_ASAP7_75t_R           3
+     AOI311xp33_ASAP7_75t_R          4
+     AOI31xp33_ASAP7_75t_R          23
+     AOI32xp33_ASAP7_75t_R           1
+     INVx1_ASAP7_75t_R              45
+     MAJx2_ASAP7_75t_R               2
+     NAND2xp33_ASAP7_75t_R         136
+     NAND3xp33_ASAP7_75t_R          17
+     NAND4xp25_ASAP7_75t_R          20
+     NAND5xp2_ASAP7_75t_R            5
+     NOR2xp33_ASAP7_75t_R          151
+     NOR3xp33_ASAP7_75t_R           18
+     NOR4xp25_ASAP7_75t_R            8
+     NOR5xp2_ASAP7_75t_R             4
+     O2A1O1Ixp33_ASAP7_75t_R        52
+     OA211x2_ASAP7_75t_R             8
+     OA21x2_ASAP7_75t_R             10
+     OA22x2_ASAP7_75t_R              5
+     OA31x2_ASAP7_75t_R              2
+     OAI211xp5_ASAP7_75t_R          26
+     OAI21xp33_ASAP7_75t_R         177
+     OAI221xp5_ASAP7_75t_R           6
+     OAI22xp33_ASAP7_75t_R          18
+     OAI311xp33_ASAP7_75t_R          7
+     OAI31xp33_ASAP7_75t_R           8
+     OAI321xp33_ASAP7_75t_R          1
+     OR2x2_ASAP7_75t_R              10
+     OR3x1_ASAP7_75t_R               9
+     OR4x1_ASAP7_75t_R               3
+     XNOR2xp5_ASAP7_75t_R           33
+     XOR2xp5_ASAP7_75t_R            30
+
+   Chip area for module '\MulAddRecFNToRaw_postMul': 98.137980
+
+=== MulAddRecFNToRaw_preMul ===
+
+   Number of wires:                578
+   Number of wire bits:            806
+   Number of public wires:          23
+   Number of public wire bits:     251
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                659
+     A2O1A1Ixp33_ASAP7_75t_R        49
+     A2O1A1O1Ixp25_ASAP7_75t_R      16
+     AND2x2_ASAP7_75t_R              5
+     AND3x1_ASAP7_75t_R              6
+     AND4x1_ASAP7_75t_R              8
+     AO21x1_ASAP7_75t_R             32
+     AOI211xp5_ASAP7_75t_R          33
+     AOI21xp33_ASAP7_75t_R          74
+     AOI22xp33_ASAP7_75t_R           3
+     AOI31xp33_ASAP7_75t_R           3
+     AOI32xp33_ASAP7_75t_R           1
+     INVx1_ASAP7_75t_R              23
+     MAJIxp5_ASAP7_75t_R             5
+     MAJx2_ASAP7_75t_R               2
+     NAND2xp33_ASAP7_75t_R          57
+     NAND3xp33_ASAP7_75t_R          10
+     NAND4xp25_ASAP7_75t_R           3
+     NOR2xp33_ASAP7_75t_R           49
+     NOR3xp33_ASAP7_75t_R           10
+     NOR4xp25_ASAP7_75t_R            2
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R        25
+     OA211x2_ASAP7_75t_R             7
+     OA21x2_ASAP7_75t_R             14
+     OA22x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R           9
+     OAI21xp33_ASAP7_75t_R         106
+     OAI221xp5_ASAP7_75t_R           1
+     OAI22xp33_ASAP7_75t_R           3
+     OAI31xp33_ASAP7_75t_R           3
+     OAI321xp33_ASAP7_75t_R          1
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R               8
+     OR3x1_ASAP7_75t_R               7
+     OR4x1_ASAP7_75t_R               6
+     XNOR2xp5_ASAP7_75t_R           55
+     XOR2xp5_ASAP7_75t_R            18
+
+   Chip area for module '\MulAddRecFNToRaw_preMul': 55.476900
+
+=== MultiHeadedQueue ===
+
+   Number of wires:               1307
+   Number of wire bits:           1718
+   Number of public wires:          19
+   Number of public wire bits:     430
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1573
+     AND3x1_ASAP7_75t_R              2
+     AOI21xp33_ASAP7_75t_R         285
+     DFFHQNx1_ASAP7_75t_R          286
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R             142
+     NAND2xp33_ASAP7_75t_R         284
+     NOR2xp33_ASAP7_75t_R          143
+     NOR3xp33_ASAP7_75t_R          141
+     OA21x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         282
+     OAI22xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R               1
+     OR4x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             2
+
+   Chip area for module '\MultiHeadedQueue': 167.130540
+
+=== MultiHeadedQueue_1 ===
+
+   Number of wires:               6968
+   Number of wire bits:           7511
+   Number of public wires:          26
+   Number of public wire bits:     569
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7364
+     A2O1A1Ixp33_ASAP7_75t_R        75
+     A2O1A1O1Ixp25_ASAP7_75t_R       3
+     AND2x2_ASAP7_75t_R              3
+     AO21x1_ASAP7_75t_R            137
+     AOI211xp5_ASAP7_75t_R          10
+     AOI21xp33_ASAP7_75t_R         443
+     AOI221xp5_ASAP7_75t_R           1
+     AOI22xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R         1146
+     HB1xp67_ASAP7_75t_R             1
+     INVx1_ASAP7_75t_R             431
+     MAJIxp5_ASAP7_75t_R             2
+     NAND2xp33_ASAP7_75t_R        1573
+     NAND3xp33_ASAP7_75t_R          15
+     NAND4xp25_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R          468
+     NOR3xp33_ASAP7_75t_R          143
+     NOR4xp25_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R       171
+     OA211x2_ASAP7_75t_R             2
+     OA21x2_ASAP7_75t_R             12
+     OAI211xp5_ASAP7_75t_R         531
+     OAI21xp33_ASAP7_75t_R        1474
+     OAI221xp5_ASAP7_75t_R           8
+     OAI22xp33_ASAP7_75t_R         561
+     OR2x2_ASAP7_75t_R             134
+     OR3x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R           11
+     XOR2xp5_ASAP7_75t_R             5
+
+   Chip area for module '\MultiHeadedQueue_1': 770.698800
+
+=== OptimizationBarrier ===
+
+   Number of wires:                 34
+   Number of wire bits:             72
+   Number of public wires:          34
+   Number of public wire bits:      72
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== PE ===
+
+   Number of wires:                 40
+   Number of wire bits:             68
+   Number of public wires:           7
+   Number of public wire bits:      35
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 41
+     DFFHQNx1_ASAP7_75t_R            8
+     INVx1_ASAP7_75t_R               9
+     OAI211xp5_ASAP7_75t_R           8
+     OAI21xp33_ASAP7_75t_R           8
+     OR2x2_ASAP7_75t_R               8
+
+   Chip area for module '\PE': 4.709340
+
+=== PE_256 ===
+
+   Number of wires:                876
+   Number of wire bits:            997
+   Number of public wires:          21
+   Number of public wire bits:     142
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                896
+     A2O1A1Ixp33_ASAP7_75t_R        34
+     A2O1A1O1Ixp25_ASAP7_75t_R      10
+     AND2x2_ASAP7_75t_R             17
+     AND3x1_ASAP7_75t_R              7
+     AND4x1_ASAP7_75t_R              2
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R             50
+     AO221x1_ASAP7_75t_R             3
+     AOI211xp5_ASAP7_75t_R          22
+     AOI21xp33_ASAP7_75t_R          89
+     AOI221xp5_ASAP7_75t_R           1
+     AOI22xp33_ASAP7_75t_R          18
+     AOI31xp33_ASAP7_75t_R           8
+     AOI32xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R           41
+     INVx1_ASAP7_75t_R              50
+     MacUnit                         1
+     NAND2xp33_ASAP7_75t_R          80
+     NAND3xp33_ASAP7_75t_R          41
+     NAND4xp25_ASAP7_75t_R           5
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R           24
+     NOR3xp33_ASAP7_75t_R           21
+     NOR4xp25_ASAP7_75t_R           15
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R        46
+     OA211x2_ASAP7_75t_R             1
+     OA21x2_ASAP7_75t_R             16
+     OA22x2_ASAP7_75t_R              2
+     OAI211xp5_ASAP7_75t_R          53
+     OAI21xp33_ASAP7_75t_R         139
+     OAI221xp5_ASAP7_75t_R          18
+     OAI22xp33_ASAP7_75t_R          12
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R           7
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R              24
+     OR3x1_ASAP7_75t_R              10
+     OR4x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R            8
+     XOR2xp5_ASAP7_75t_R            10
+
+   Area for cell type \MacUnit is unknown!
+
+   Chip area for module '\PE_256': 79.592220
+
+=== PMPChecker_2 ===
+
+   Number of wires:               1221
+   Number of wire bits:           1741
+   Number of public wires:          61
+   Number of public wire bits:     581
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1163
+     A2O1A1Ixp33_ASAP7_75t_R        41
+     A2O1A1O1Ixp25_ASAP7_75t_R      23
+     AND2x2_ASAP7_75t_R             33
+     AND3x1_ASAP7_75t_R              3
+     AND4x1_ASAP7_75t_R              8
+     AND5x1_ASAP7_75t_R              6
+     AO211x2_ASAP7_75t_R             3
+     AO21x1_ASAP7_75t_R              6
+     AO22x1_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R           5
+     AOI21xp33_ASAP7_75t_R          51
+     AOI221xp5_ASAP7_75t_R           4
+     AOI22xp33_ASAP7_75t_R          17
+     AOI31xp33_ASAP7_75t_R           1
+     INVx1_ASAP7_75t_R             124
+     MAJIxp5_ASAP7_75t_R            20
+     MAJx2_ASAP7_75t_R               1
+     NAND2xp33_ASAP7_75t_R          68
+     NAND3xp33_ASAP7_75t_R          33
+     NAND4xp25_ASAP7_75t_R          13
+     NAND5xp2_ASAP7_75t_R            5
+     NOR2xp33_ASAP7_75t_R          179
+     NOR3xp33_ASAP7_75t_R           10
+     NOR4xp25_ASAP7_75t_R            7
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R        35
+     OA211x2_ASAP7_75t_R             5
+     OA21x2_ASAP7_75t_R             13
+     OA22x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R          10
+     OAI21xp33_ASAP7_75t_R          43
+     OAI221xp5_ASAP7_75t_R           6
+     OAI222xp33_ASAP7_75t_R         21
+     OAI22xp33_ASAP7_75t_R          98
+     OAI31xp33_ASAP7_75t_R           7
+     OR2x2_ASAP7_75t_R               8
+     OR3x1_ASAP7_75t_R               4
+     OR4x1_ASAP7_75t_R              26
+     OR5x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R          221
+
+   Chip area for module '\PMPChecker_2': 101.199780
+
+=== Pipeline ===
+
+   Number of wires:                178
+   Number of wire bits:           1254
+   Number of public wires:         178
+   Number of public wire bits:    1254
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== Pipeline_1 ===
+
+   Number of wires:               1573
+   Number of wire bits:           1827
+   Number of public wires:          10
+   Number of public wire bits:     264
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1694
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R         133
+     DFFHQNx1_ASAP7_75t_R          520
+     INVx1_ASAP7_75t_R             131
+     NAND3xp33_ASAP7_75t_R         129
+     NOR2xp33_ASAP7_75t_R          129
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            1
+     OAI21xp33_ASAP7_75t_R         387
+     OR2x2_ASAP7_75t_R             260
+     OR3x1_ASAP7_75t_R               1
+     OR5x1_ASAP7_75t_R               1
+
+   Chip area for module '\Pipeline_1': 235.394100
+
+=== Pipeline_10 ===
+
+   Number of wires:               1292
+   Number of wire bits:           1702
+   Number of public wires:          19
+   Number of public wire bits:     429
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1487
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          424
+     INVx1_ASAP7_75t_R             213
+     NAND3xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA31x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         422
+     OAI311xp33_ASAP7_75t_R        211
+     OR3x1_ASAP7_75t_R             212
+
+   Chip area for module '\Pipeline_10': 204.309540
+
+=== Pipeline_11 ===
+
+   Number of wires:               1780
+   Number of wire bits:           2350
+   Number of public wires:          21
+   Number of public wire bits:     591
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2054
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          586
+     INVx1_ASAP7_75t_R             294
+     NAND3xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA31x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         584
+     OAI311xp33_ASAP7_75t_R        292
+     OR3x1_ASAP7_75t_R             293
+
+   Chip area for module '\Pipeline_11': 282.254220
+
+=== Pipeline_12 ===
+
+   Number of wires:               1822
+   Number of wire bits:           2406
+   Number of public wires:          21
+   Number of public wire bits:     605
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2103
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          600
+     INVx1_ASAP7_75t_R             301
+     NAND3xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA31x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         598
+     OAI311xp33_ASAP7_75t_R        299
+     OR3x1_ASAP7_75t_R             300
+
+   Chip area for module '\Pipeline_12': 288.990180
+
+=== Pipeline_13 ===
+
+   Number of wires:               2368
+   Number of wire bits:           3126
+   Number of public wires:          27
+   Number of public wire bits:     785
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2733
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          780
+     INVx1_ASAP7_75t_R             391
+     NAND3xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA31x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         778
+     OAI311xp33_ASAP7_75t_R        389
+     OR3x1_ASAP7_75t_R             390
+
+   Chip area for module '\Pipeline_13': 375.595380
+
+=== Pipeline_14 ===
+
+   Number of wires:               2742
+   Number of wire bits:           3622
+   Number of public wires:          29
+   Number of public wire bits:     909
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3167
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          904
+     INVx1_ASAP7_75t_R             453
+     NAND3xp33_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OA31x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R         902
+     OAI311xp33_ASAP7_75t_R        451
+     OR3x1_ASAP7_75t_R             452
+
+   Chip area for module '\Pipeline_14': 435.256740
+
+=== Pipeline_9 ===
+
+   Number of wires:              24753
+   Number of wire bits:          26739
+   Number of public wires:          74
+   Number of public wire bits:    2060
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              25708
+     AOI21xp33_ASAP7_75t_R        1034
+     DFFHQNx1_ASAP7_75t_R         8224
+     INVx1_ASAP7_75t_R            1030
+     NOR2xp33_ASAP7_75t_R         1032
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            1
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OAI211xp5_ASAP7_75t_R        1027
+     OAI21xp33_ASAP7_75t_R        7189
+     OR2x2_ASAP7_75t_R            4110
+     OR3x1_ASAP7_75t_R            2056
+     OR4x1_ASAP7_75t_R               1
+     OR5x1_ASAP7_75t_R               1
+
+   Chip area for module '\Pipeline_9': 3732.625800
+
+=== PixelRepeater ===
+
+   Number of wires:                465
+   Number of wire bits:            546
+   Number of public wires:          52
+   Number of public wire bits:     133
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                472
+     A2O1A1Ixp33_ASAP7_75t_R         3
+     A2O1A1O1Ixp25_ASAP7_75t_R       1
+     AND2x2_ASAP7_75t_R              4
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R              6
+     AOI211xp5_ASAP7_75t_R           5
+     AOI21xp33_ASAP7_75t_R          29
+     AOI31xp33_ASAP7_75t_R           3
+     DFFHQNx1_ASAP7_75t_R           70
+     INVx1_ASAP7_75t_R              47
+     MAJIxp5_ASAP7_75t_R             2
+     NAND2xp33_ASAP7_75t_R          88
+     NAND3xp33_ASAP7_75t_R           4
+     NAND4xp25_ASAP7_75t_R           4
+     NOR2xp33_ASAP7_75t_R           41
+     NOR3xp33_ASAP7_75t_R           10
+     NOR4xp25_ASAP7_75t_R            1
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R        10
+     OA211x2_ASAP7_75t_R             1
+     OA21x2_ASAP7_75t_R              2
+     OAI211xp5_ASAP7_75t_R           2
+     OAI21xp33_ASAP7_75t_R          85
+     OAI22xp33_ASAP7_75t_R          10
+     OAI31xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R               2
+     OR3x1_ASAP7_75t_R               7
+     OR4x1_ASAP7_75t_R               2
+     XNOR2xp5_ASAP7_75t_R           17
+     XOR2xp5_ASAP7_75t_R            11
+
+   Chip area for module '\PixelRepeater': 49.309560
+
+=== PixelRepeater_1 ===
+
+   Number of wires:               1547
+   Number of wire bits:           1836
+   Number of public wires:          85
+   Number of public wire bits:     374
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1641
+     A2O1A1Ixp33_ASAP7_75t_R        27
+     A2O1A1O1Ixp25_ASAP7_75t_R       1
+     AND2x2_ASAP7_75t_R             21
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             13
+     AOI211xp5_ASAP7_75t_R          37
+     AOI21xp33_ASAP7_75t_R         196
+     AOI31xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R          191
+     INVx1_ASAP7_75t_R              59
+     MAJIxp5_ASAP7_75t_R             3
+     NAND2xp33_ASAP7_75t_R         270
+     NAND3xp33_ASAP7_75t_R          22
+     NAND4xp25_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R          252
+     NOR3xp33_ASAP7_75t_R           31
+     NOR4xp25_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R        64
+     OA21x2_ASAP7_75t_R             10
+     OAI21xp33_ASAP7_75t_R         301
+     OAI221xp5_ASAP7_75t_R           1
+     OAI22xp33_ASAP7_75t_R          11
+     OAI31xp33_ASAP7_75t_R          10
+     OR2x2_ASAP7_75t_R              11
+     OR3x1_ASAP7_75t_R              65
+     OR4x1_ASAP7_75t_R              11
+     XNOR2xp5_ASAP7_75t_R           16
+     XOR2xp5_ASAP7_75t_R            11
+
+   Chip area for module '\PixelRepeater_1': 158.324220
+
+=== Queue_66 ===
+
+   Number of wires:               1107
+   Number of wire bits:           1685
+   Number of public wires:          98
+   Number of public wire bits:     676
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1346
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          336
+     INVx1_ASAP7_75t_R             337
+     OA21x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R         335
+     OAI21xp33_ASAP7_75t_R         335
+     OR2x2_ASAP7_75t_R               1
+
+   Chip area for module '\Queue_66': 166.707720
+
+=== Queue_68 ===
+
+   Number of wires:               1106
+   Number of wire bits:           1684
+   Number of public wires:          97
+   Number of public wire bits:     675
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1345
+     AND2x2_ASAP7_75t_R              1
+     DFFHQNx1_ASAP7_75t_R          336
+     INVx1_ASAP7_75t_R             336
+     NAND2xp33_ASAP7_75t_R           1
+     NAND3xp33_ASAP7_75t_R         335
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     OAI21xp33_ASAP7_75t_R         335
+
+   Chip area for module '\Queue_68': 161.750520
+
+=== Queue_71 ===
+
+   Number of wires:                 43
+   Number of wire bits:            599
+   Number of public wires:          26
+   Number of public wire bits:     582
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x191                       1
+
+   Area for cell type \ram_2x191 is unknown!
+
+   Chip area for module '\Queue_71': 2.303640
+
+=== Queue_72 ===
+
+   Number of wires:                 43
+   Number of wire bits:            467
+   Number of public wires:          26
+   Number of public wire bits:     450
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x147                       1
+
+   Area for cell type \ram_2x147 is unknown!
+
+   Chip area for module '\Queue_72': 2.303640
+
+=== Queue_75 ===
+
+   Number of wires:                 43
+   Number of wire bits:            602
+   Number of public wires:          26
+   Number of public wire bits:     585
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x192                       1
+
+   Area for cell type \ram_2x192 is unknown!
+
+   Chip area for module '\Queue_75': 2.303640
+
+=== Queue_76 ===
+
+   Number of wires:                 43
+   Number of wire bits:            470
+   Number of public wires:          26
+   Number of public wire bits:     453
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x148                       1
+
+   Area for cell type \ram_2x148 is unknown!
+
+   Chip area for module '\Queue_76': 2.303640
+
+=== Queue_77 ===
+
+   Number of wires:                135
+   Number of wire bits:           1033
+   Number of public wires:         118
+   Number of public wire bits:    1016
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x382                       1
+
+   Area for cell type \ram_2x382 is unknown!
+
+   Chip area for module '\Queue_77': 2.303640
+
+=== Queue_78 ===
+
+   Number of wires:                161
+   Number of wire bits:           1196
+   Number of public wires:         124
+   Number of public wire bits:    1159
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 47
+     A2O1A1Ixp33_ASAP7_75t_R         3
+     AND4x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           2
+     AOI21xp33_ASAP7_75t_R           2
+     AOI31xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            7
+     INVx1_ASAP7_75t_R              11
+     NAND4xp25_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R            2
+     NOR4xp25_ASAP7_75t_R            7
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     XNOR2xp5_ASAP7_75t_R            3
+     XOR2xp5_ASAP7_75t_R             3
+     ram_6x382                       1
+
+   Area for cell type \ram_6x382 is unknown!
+
+   Chip area for module '\Queue_78': 5.161320
+
+=== Queue_80 ===
+
+   Number of wires:                146
+   Number of wire bits:            805
+   Number of public wires:         114
+   Number of public wire bits:     773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 42
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           3
+     AOI21xp33_ASAP7_75t_R           1
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R            7
+     INVx1_ASAP7_75t_R               7
+     NAND2xp33_ASAP7_75t_R           1
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R            2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI21xp33_ASAP7_75t_R           1
+     XNOR2xp5_ASAP7_75t_R            5
+     ram_5x189                       1
+
+   Area for cell type \ram_5x189 is unknown!
+
+   Chip area for module '\Queue_80': 4.811400
+
+=== Queue_81 ===
+
+   Number of wires:                143
+   Number of wire bits:            836
+   Number of public wires:         111
+   Number of public wire bits:     804
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 42
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           3
+     AOI21xp33_ASAP7_75t_R           1
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R            7
+     INVx1_ASAP7_75t_R               7
+     NAND2xp33_ASAP7_75t_R           1
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R            2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI21xp33_ASAP7_75t_R           1
+     XNOR2xp5_ASAP7_75t_R            5
+     ram_5x258                       1
+
+   Area for cell type \ram_5x258 is unknown!
+
+   Chip area for module '\Queue_81': 4.811400
+
+=== Queue_82 ===
+
+   Number of wires:                532
+   Number of wire bits:            786
+   Number of public wires:          11
+   Number of public wire bits:     265
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                653
+     AND3x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          130
+     INVx1_ASAP7_75t_R               1
+     NAND2xp33_ASAP7_75t_R         131
+     NAND4xp25_ASAP7_75t_R         129
+     OAI21xp33_ASAP7_75t_R         258
+     OR2x2_ASAP7_75t_R               2
+
+   Chip area for module '\Queue_82': 76.020120
+
+=== Queue_86 ===
+
+   Number of wires:                 74
+   Number of wire bits:           1813
+   Number of public wires:          57
+   Number of public wire bits:    1796
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x550                       1
+
+   Area for cell type \ram_2x550 is unknown!
+
+   Chip area for module '\Queue_86': 2.303640
+
+=== Queue_87 ===
+
+   Number of wires:               2762
+   Number of wire bits:           4068
+   Number of public wires:          53
+   Number of public wire bits:    1359
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3388
+     AND3x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          677
+     INVx1_ASAP7_75t_R               1
+     NAND2xp33_ASAP7_75t_R         678
+     NAND4xp25_ASAP7_75t_R         676
+     OAI21xp33_ASAP7_75t_R        1352
+     OR2x2_ASAP7_75t_R               2
+
+   Chip area for module '\Queue_87': 395.030520
+
+=== Queue_89 ===
+
+   Number of wires:                129
+   Number of wire bits:            848
+   Number of public wires:         112
+   Number of public wire bits:     831
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R           2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI211xp5_ASAP7_75t_R           2
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             1
+     ram_2x274                       1
+
+   Area for cell type \ram_2x274 is unknown!
+
+   Chip area for module '\Queue_89': 2.303640
+
+=== Queue_93 ===
+
+   Number of wires:                131
+   Number of wire bits:            808
+   Number of public wires:         101
+   Number of public wire bits:     778
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 40
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AOI21xp33_ASAP7_75t_R           3
+     AOI221xp5_ASAP7_75t_R           1
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R            7
+     INVx1_ASAP7_75t_R               8
+     NAND2xp33_ASAP7_75t_R           2
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         2
+     OAI21xp33_ASAP7_75t_R           2
+     OAI31xp33_ASAP7_75t_R           4
+     OR2x2_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R            3
+     ram_8x246                       1
+
+   Area for cell type \ram_8x246 is unknown!
+
+   Chip area for module '\Queue_93': 4.505220
+
+=== Queue_95 ===
+
+   Number of wires:                122
+   Number of wire bits:            323
+   Number of public wires:          90
+   Number of public wire bits:     291
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 42
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           3
+     AOI21xp33_ASAP7_75t_R           1
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R            7
+     INVx1_ASAP7_75t_R               7
+     NAND2xp33_ASAP7_75t_R           1
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R            2
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OAI21xp33_ASAP7_75t_R           1
+     XNOR2xp5_ASAP7_75t_R            5
+     ram_5x88                        1
+
+   Area for cell type \ram_5x88 is unknown!
+
+   Chip area for module '\Queue_95': 4.811400
+
+=== Queue_96 ===
+
+   Number of wires:                 51
+   Number of wire bits:             74
+   Number of public wires:          14
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 47
+     A2O1A1Ixp33_ASAP7_75t_R         3
+     AND4x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           2
+     AOI21xp33_ASAP7_75t_R           2
+     AOI31xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            7
+     INVx1_ASAP7_75t_R              11
+     NAND4xp25_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R            2
+     NOR4xp25_ASAP7_75t_R            7
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     XNOR2xp5_ASAP7_75t_R            3
+     XOR2xp5_ASAP7_75t_R             3
+     ram_6x8                         1
+
+   Area for cell type \ram_6x8 is unknown!
+
+   Chip area for module '\Queue_96': 5.161320
+
+=== Queue_97 ===
+
+   Number of wires:                 14
+   Number of wire bits:             14
+   Number of public wires:           4
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R               2
+     NAND3xp33_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R            1
+     NOR3xp33_ASAP7_75t_R            1
+     O2A1O1Ixp33_ASAP7_75t_R         1
+     XNOR2xp5_ASAP7_75t_R            1
+
+   Chip area for module '\Queue_97': 1.458000
+
+=== RRArbiter ===
+
+   Number of wires:                946
+   Number of wire bits:           1480
+   Number of public wires:          66
+   Number of public wire bits:     600
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                939
+     A2O1A1Ixp33_ASAP7_75t_R         4
+     A2O1A1O1Ixp25_ASAP7_75t_R     134
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              2
+     AND4x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             89
+     AO31x2_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R              1
+     AO33x2_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           2
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R            4
+     INVx1_ASAP7_75t_R             189
+     NAND2xp33_ASAP7_75t_R          10
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R           10
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            2
+     O2A1O1Ixp33_ASAP7_75t_R        52
+     OA21x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R         357
+     OAI21xp33_ASAP7_75t_R           6
+     OAI22xp33_ASAP7_75t_R           1
+     OAI311xp33_ASAP7_75t_R          2
+     OAI31xp33_ASAP7_75t_R           3
+     OAI32xp33_ASAP7_75t_R           4
+     OR2x2_ASAP7_75t_R              49
+     OR3x1_ASAP7_75t_R               1
+     OR4x1_ASAP7_75t_R               3
+
+   Chip area for module '\RRArbiter': 80.233740
+
+=== RRArbiter_4 ===
+
+   Number of wires:                103
+   Number of wire bits:            224
+   Number of public wires:          16
+   Number of public wire bits:     137
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                133
+     AND2x2_ASAP7_75t_R              1
+     DFFHQNx1_ASAP7_75t_R            1
+     INVx1_ASAP7_75t_R              43
+     NAND2xp33_ASAP7_75t_R           2
+     NAND3xp33_ASAP7_75t_R          42
+     OAI21xp33_ASAP7_75t_R          43
+     OR2x2_ASAP7_75t_R               1
+
+   Chip area for module '\RRArbiter_4': 8.660520
+
+=== RecFNToIN ===
+
+   Number of wires:                114
+   Number of wire bits:            155
+   Number of public wires:           4
+   Number of public wire bits:      45
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                121
+     A2O1A1Ixp33_ASAP7_75t_R         8
+     AND2x2_ASAP7_75t_R              7
+     AND3x1_ASAP7_75t_R              6
+     AND4x1_ASAP7_75t_R              1
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             11
+     AOI211xp5_ASAP7_75t_R           7
+     AOI21xp33_ASAP7_75t_R           9
+     AOI31xp33_ASAP7_75t_R           2
+     INVx1_ASAP7_75t_R               5
+     NAND2xp33_ASAP7_75t_R          10
+     NAND3xp33_ASAP7_75t_R           1
+     NAND4xp25_ASAP7_75t_R           3
+     NAND5xp2_ASAP7_75t_R            1
+     NOR2xp33_ASAP7_75t_R            3
+     NOR3xp33_ASAP7_75t_R            3
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R         4
+     OA211x2_ASAP7_75t_R             1
+     OAI211xp5_ASAP7_75t_R           5
+     OAI21xp33_ASAP7_75t_R          10
+     OAI22xp33_ASAP7_75t_R           1
+     OAI31xp33_ASAP7_75t_R           5
+     OAI32xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R               1
+     OR4x1_ASAP7_75t_R               4
+     OR5x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R            8
+
+   Chip area for module '\RecFNToIN': 10.220580
+
+=== RecFNToIN_4 ===
+
+   Number of wires:                393
+   Number of wire bits:            458
+   Number of public wires:           4
+   Number of public wire bits:      69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                424
+     A2O1A1Ixp33_ASAP7_75t_R        37
+     A2O1A1O1Ixp25_ASAP7_75t_R       8
+     AND2x2_ASAP7_75t_R             10
+     AND3x1_ASAP7_75t_R             22
+     AND4x1_ASAP7_75t_R              1
+     AND5x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R             23
+     AO221x1_ASAP7_75t_R             1
+     AO32x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R          17
+     AOI21xp33_ASAP7_75t_R          36
+     AOI22xp33_ASAP7_75t_R           1
+     AOI31xp33_ASAP7_75t_R           2
+     INVx1_ASAP7_75t_R              17
+     NAND2xp33_ASAP7_75t_R          23
+     NAND3xp33_ASAP7_75t_R           9
+     NAND4xp25_ASAP7_75t_R           3
+     NAND5xp2_ASAP7_75t_R            1
+     NOR2xp33_ASAP7_75t_R           34
+     NOR3xp33_ASAP7_75t_R           18
+     NOR4xp25_ASAP7_75t_R            4
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R        15
+     OA211x2_ASAP7_75t_R             6
+     OA21x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R          15
+     OAI21xp33_ASAP7_75t_R          37
+     OAI31xp33_ASAP7_75t_R          22
+     OR2x2_ASAP7_75t_R               7
+     OR3x1_ASAP7_75t_R               6
+     OR4x1_ASAP7_75t_R               3
+     OR5x1_ASAP7_75t_R               3
+     XNOR2xp5_ASAP7_75t_R           21
+     XOR2xp5_ASAP7_75t_R            14
+
+   Chip area for module '\RecFNToIN_4': 35.662680
+
+=== ReservationStation ===
+
+   Number of wires:              35673
+   Number of wire bits:          36578
+   Number of public wires:         180
+   Number of public wire bits:    1085
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              36201
+     A2O1A1Ixp33_ASAP7_75t_R       283
+     A2O1A1O1Ixp25_ASAP7_75t_R     125
+     AND2x2_ASAP7_75t_R            360
+     AND3x1_ASAP7_75t_R             81
+     AND4x1_ASAP7_75t_R            110
+     AND5x1_ASAP7_75t_R             11
+     AO211x2_ASAP7_75t_R             3
+     AO21x1_ASAP7_75t_R            640
+     AO221x1_ASAP7_75t_R             6
+     AO22x1_ASAP7_75t_R              2
+     AO32x1_ASAP7_75t_R             48
+     AOI211xp5_ASAP7_75t_R         280
+     AOI21xp33_ASAP7_75t_R        4394
+     AOI221xp5_ASAP7_75t_R          98
+     AOI222xp33_ASAP7_75t_R          6
+     AOI22xp33_ASAP7_75t_R         111
+     AOI311xp33_ASAP7_75t_R         13
+     AOI31xp33_ASAP7_75t_R         112
+     AOI321xp33_ASAP7_75t_R          4
+     AOI32xp33_ASAP7_75t_R          28
+     DFFHQNx1_ASAP7_75t_R         7908
+     INVx1_ASAP7_75t_R            1044
+     MAJIxp5_ASAP7_75t_R           655
+     MAJx2_ASAP7_75t_R             167
+     NAND2xp33_ASAP7_75t_R        4764
+     NAND3xp33_ASAP7_75t_R         253
+     NAND4xp25_ASAP7_75t_R         128
+     NAND5xp2_ASAP7_75t_R          112
+     NOR2xp33_ASAP7_75t_R         4360
+     NOR3xp33_ASAP7_75t_R          469
+     NOR4xp25_ASAP7_75t_R           62
+     NOR5xp2_ASAP7_75t_R            72
+     O2A1O1Ixp33_ASAP7_75t_R       192
+     OA211x2_ASAP7_75t_R            35
+     OA21x2_ASAP7_75t_R            254
+     OA222x2_ASAP7_75t_R           540
+     OA22x2_ASAP7_75t_R             15
+     OA31x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R         230
+     OAI21xp33_ASAP7_75t_R        4629
+     OAI221xp5_ASAP7_75t_R        1149
+     OAI222xp33_ASAP7_75t_R          3
+     OAI22xp33_ASAP7_75t_R         700
+     OAI311xp33_ASAP7_75t_R          8
+     OAI31xp33_ASAP7_75t_R         150
+     OAI321xp33_ASAP7_75t_R         15
+     OAI32xp33_ASAP7_75t_R          23
+     OR2x2_ASAP7_75t_R             292
+     OR3x1_ASAP7_75t_R              67
+     OR4x1_ASAP7_75t_R             105
+     OR5x1_ASAP7_75t_R              57
+     XNOR2xp5_ASAP7_75t_R          633
+     XOR2xp5_ASAP7_75t_R           394
+
+   Chip area for module '\ReservationStation': 4477.838760
+
+=== RoundAnyRawFNToRecFN ===
+
+   Number of wires:                 13
+   Number of wire bits:             58
+   Number of public wires:           5
+   Number of public wire bits:      50
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 19
+     AOI21xp33_ASAP7_75t_R           1
+     INVx1_ASAP7_75t_R               9
+     NOR2xp33_ASAP7_75t_R            7
+     NOR3xp33_ASAP7_75t_R            1
+     XNOR2xp5_ASAP7_75t_R            1
+
+   Chip area for module '\RoundAnyRawFNToRecFN': 1.078920
+
+=== RoundAnyRawFNToRecFN_1 ===
+
+   Number of wires:                419
+   Number of wire bits:            492
+   Number of public wires:          12
+   Number of public wire bits:      85
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                443
+     A2O1A1Ixp33_ASAP7_75t_R        24
+     A2O1A1O1Ixp25_ASAP7_75t_R      19
+     AND2x2_ASAP7_75t_R             10
+     AND3x1_ASAP7_75t_R              5
+     AND4x1_ASAP7_75t_R              6
+     AND5x1_ASAP7_75t_R              3
+     AO21x1_ASAP7_75t_R             12
+     AO22x1_ASAP7_75t_R              2
+     AO31x2_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           8
+     AOI21xp33_ASAP7_75t_R          18
+     AOI221xp5_ASAP7_75t_R           9
+     AOI22xp33_ASAP7_75t_R           9
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           3
+     AOI32xp33_ASAP7_75t_R           6
+     AOI33xp33_ASAP7_75t_R           2
+     INVx1_ASAP7_75t_R              35
+     NAND2xp33_ASAP7_75t_R          31
+     NAND3xp33_ASAP7_75t_R           8
+     NAND4xp25_ASAP7_75t_R           3
+     NAND5xp2_ASAP7_75t_R            7
+     NOR2xp33_ASAP7_75t_R           34
+     NOR3xp33_ASAP7_75t_R           14
+     NOR4xp25_ASAP7_75t_R            3
+     NOR5xp2_ASAP7_75t_R             6
+     O2A1O1Ixp33_ASAP7_75t_R        14
+     OA21x2_ASAP7_75t_R              9
+     OAI211xp5_ASAP7_75t_R          14
+     OAI21xp33_ASAP7_75t_R          73
+     OAI221xp5_ASAP7_75t_R           3
+     OAI22xp33_ASAP7_75t_R           1
+     OAI311xp33_ASAP7_75t_R          3
+     OAI31xp33_ASAP7_75t_R           6
+     OAI321xp33_ASAP7_75t_R          2
+     OR2x2_ASAP7_75t_R              17
+     OR3x1_ASAP7_75t_R               6
+     OR4x1_ASAP7_75t_R               2
+     OR5x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R           12
+     XOR2xp5_ASAP7_75t_R             1
+
+   Chip area for module '\RoundAnyRawFNToRecFN_1': 36.304200
+
+=== RoundAnyRawFNToRecFN_8 ===
+
+   Number of wires:                 74
+   Number of wire bits:            145
+   Number of public wires:           5
+   Number of public wire bits:      76
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                101
+     AND2x2_ASAP7_75t_R              7
+     AND3x1_ASAP7_75t_R              4
+     AND5x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R           1
+     AOI21xp33_ASAP7_75t_R          11
+     AOI31xp33_ASAP7_75t_R           1
+     INVx1_ASAP7_75t_R               9
+     NAND2xp33_ASAP7_75t_R           7
+     NAND3xp33_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R           16
+     NOR3xp33_ASAP7_75t_R            6
+     NOR4xp25_ASAP7_75t_R            1
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R         2
+     OA211x2_ASAP7_75t_R             1
+     OAI21xp33_ASAP7_75t_R          11
+     OAI31xp33_ASAP7_75t_R           1
+     OR4x1_ASAP7_75t_R               2
+     XNOR2xp5_ASAP7_75t_R            9
+     XOR2xp5_ASAP7_75t_R             3
+
+   Chip area for module '\RoundAnyRawFNToRecFN_8': 8.019000
+
+=== RoundRawFNToRecFN ===
+
+   Number of wires:                 11
+   Number of wire bits:             84
+   Number of public wires:          11
+   Number of public wire bits:      84
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     RoundAnyRawFNToRecFN_1          1
+
+   Area for cell type \RoundAnyRawFNToRecFN_1 is unknown!
+
+=== ScalePipe ===
+
+   Number of wires:                442
+   Number of wire bits:            578
+   Number of public wires:          17
+   Number of public wire bits:     153
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                451
+     A2O1A1Ixp33_ASAP7_75t_R        32
+     A2O1A1O1Ixp25_ASAP7_75t_R       4
+     AND2x2_ASAP7_75t_R              2
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R              5
+     AOI211xp5_ASAP7_75t_R          16
+     AOI21xp33_ASAP7_75t_R          49
+     AOI311xp33_ASAP7_75t_R          3
+     AOI31xp33_ASAP7_75t_R           2
+     AOI32xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R           60
+     INToRecFN                       1
+     INVx1_ASAP7_75t_R              47
+     MulAddRecFN                     1
+     NAND2xp33_ASAP7_75t_R          53
+     NAND3xp33_ASAP7_75t_R           8
+     NAND4xp25_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R           30
+     NOR3xp33_ASAP7_75t_R            4
+     NOR4xp25_ASAP7_75t_R            3
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R        15
+     OA211x2_ASAP7_75t_R            15
+     OA21x2_ASAP7_75t_R              3
+     OAI211xp5_ASAP7_75t_R          15
+     OAI21xp33_ASAP7_75t_R          54
+     OAI22xp33_ASAP7_75t_R           5
+     OAI311xp33_ASAP7_75t_R          2
+     OAI32xp33_ASAP7_75t_R           1
+     OR4x1_ASAP7_75t_R               3
+     OR5x1_ASAP7_75t_R               4
+     RecFNToIN                       1
+     XNOR2xp5_ASAP7_75t_R            4
+     XOR2xp5_ASAP7_75t_R             1
+
+   Area for cell type \MulAddRecFN is unknown!
+   Area for cell type \INToRecFN is unknown!
+   Area for cell type \RecFNToIN is unknown!
+
+   Chip area for module '\ScalePipe': 46.612260
+
+=== Scratchpad ===
+
+   Number of wires:               9839
+   Number of wire bits:          24370
+   Number of public wires:        1381
+   Number of public wire bits:   15886
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8554
+     A2O1A1Ixp33_ASAP7_75t_R       197
+     A2O1A1O1Ixp25_ASAP7_75t_R       9
+     AND2x2_ASAP7_75t_R            409
+     AND3x1_ASAP7_75t_R             20
+     AND4x1_ASAP7_75t_R              4
+     AND5x1_ASAP7_75t_R              3
+     AO21x1_ASAP7_75t_R            178
+     AO222x2_ASAP7_75t_R           110
+     AO22x1_ASAP7_75t_R            513
+     AO33x2_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           3
+     AOI21xp33_ASAP7_75t_R         222
+     AOI221xp5_ASAP7_75t_R           7
+     AOI22xp33_ASAP7_75t_R           5
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           3
+     AccPipeShared                   1
+     AccumulatorMem                  2
+     AccumulatorScale                1
+     INVx1_ASAP7_75t_R            1045
+     MAJIxp5_ASAP7_75t_R             4
+     NAND2xp33_ASAP7_75t_R        2007
+     NAND3xp33_ASAP7_75t_R          13
+     NAND4xp25_ASAP7_75t_R           8
+     NAND5xp2_ASAP7_75t_R           11
+     NOR2xp33_ASAP7_75t_R          580
+     NOR3xp33_ASAP7_75t_R           33
+     NOR4xp25_ASAP7_75t_R            3
+     NOR5xp2_ASAP7_75t_R             3
+     O2A1O1Ixp33_ASAP7_75t_R       213
+     OA211x2_ASAP7_75t_R             4
+     OA21x2_ASAP7_75t_R              1
+     OA33x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R           1
+     OAI21xp33_ASAP7_75t_R        2777
+     OAI221xp5_ASAP7_75t_R           1
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R           2
+     OAI32xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              88
+     OR3x1_ASAP7_75t_R               3
+     OR4x1_ASAP7_75t_R               3
+     OR5x1_ASAP7_75t_R               1
+     Pipeline_1                      8
+     PixelRepeater                   1
+     PixelRepeater_1                 1
+     Queue_77                        1
+     Queue_78                        2
+     Queue_80                        1
+     Queue_81                        1
+     Queue_86                        1
+     ScratchpadBank                  4
+     StreamReader                    1
+     StreamWriter                    1
+     TLBuffer_14                     1
+     TLBuffer_15                     1
+     TLBuffer_16                     1
+     TLXbar_10                       1
+     VectorScalarMultiplier          1
+     VectorScalarMultiplier_1        1
+     XNOR2xp5_ASAP7_75t_R           22
+     XOR2xp5_ASAP7_75t_R            10
+     ZeroWriter                      1
+
+   Area for cell type \AccPipeShared is unknown!
+   Area for cell type \AccumulatorMem is unknown!
+   Area for cell type \AccumulatorScale is unknown!
+   Area for cell type \Pipeline_1 is unknown!
+   Area for cell type \PixelRepeater_1 is unknown!
+   Area for cell type \PixelRepeater is unknown!
+   Area for cell type \Queue_77 is unknown!
+   Area for cell type \Queue_78 is unknown!
+   Area for cell type \Queue_80 is unknown!
+   Area for cell type \Queue_81 is unknown!
+   Area for cell type \Queue_86 is unknown!
+   Area for cell type \ScratchpadBank is unknown!
+   Area for cell type \TLXbar_10 is unknown!
+   Area for cell type \StreamReader is unknown!
+   Area for cell type \StreamWriter is unknown!
+   Area for cell type \TLBuffer_14 is unknown!
+   Area for cell type \TLBuffer_15 is unknown!
+   Area for cell type \TLBuffer_16 is unknown!
+   Area for cell type \ZeroWriter is unknown!
+   Area for cell type \VectorScalarMultiplier is unknown!
+   Area for cell type \VectorScalarMultiplier_1 is unknown!
+
+   Chip area for module '\Scratchpad': 614.619900
+
+=== ScratchpadBank ===
+
+   Number of wires:                 80
+   Number of wire bits:            483
+   Number of public wires:          35
+   Number of public wire bits:     438
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 51
+     AND2x2_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R            2
+     INVx1_ASAP7_75t_R              16
+     NAND2xp33_ASAP7_75t_R          12
+     OA211x2_ASAP7_75t_R             1
+     OAI21xp33_ASAP7_75t_R          13
+     OAI31xp33_ASAP7_75t_R           1
+     Queue_82                        1
+     mem                             1
+
+   Area for cell type \mem is unknown!
+   Area for cell type \Queue_82 is unknown!
+
+   Chip area for module '\ScratchpadBank': 3.484620
+
+=== StoreController ===
+
+   Number of wires:               7290
+   Number of wire bits:           7854
+   Number of public wires:         126
+   Number of public wire bits:     690
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7281
+     A2O1A1Ixp33_ASAP7_75t_R        51
+     A2O1A1O1Ixp25_ASAP7_75t_R      15
+     AND2x2_ASAP7_75t_R             95
+     AND3x1_ASAP7_75t_R             50
+     AND4x1_ASAP7_75t_R             12
+     AND5x1_ASAP7_75t_R              3
+     AO21x1_ASAP7_75t_R             89
+     AO221x1_ASAP7_75t_R             2
+     AO22x1_ASAP7_75t_R              3
+     AO32x1_ASAP7_75t_R              3
+     AO33x2_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           9
+     AOI21xp33_ASAP7_75t_R         353
+     AOI221xp5_ASAP7_75t_R           7
+     AOI22xp33_ASAP7_75t_R          16
+     AOI311xp33_ASAP7_75t_R          2
+     AOI31xp33_ASAP7_75t_R          14
+     AOI32xp33_ASAP7_75t_R           4
+     DFFHQNx1_ASAP7_75t_R          157
+     DMACommandTracker_1             1
+     INVx1_ASAP7_75t_R             330
+     MAJIxp5_ASAP7_75t_R           460
+     MAJx2_ASAP7_75t_R             164
+     NAND2xp33_ASAP7_75t_R         673
+     NAND3xp33_ASAP7_75t_R          75
+     NAND4xp25_ASAP7_75t_R          22
+     NAND5xp2_ASAP7_75t_R           10
+     NOR2xp33_ASAP7_75t_R         1221
+     NOR3xp33_ASAP7_75t_R           89
+     NOR4xp25_ASAP7_75t_R          157
+     NOR5xp2_ASAP7_75t_R             9
+     O2A1O1Ixp33_ASAP7_75t_R        99
+     OA211x2_ASAP7_75t_R             4
+     OA21x2_ASAP7_75t_R             53
+     OA22x2_ASAP7_75t_R             12
+     OAI211xp5_ASAP7_75t_R          17
+     OAI21xp33_ASAP7_75t_R         291
+     OAI221xp5_ASAP7_75t_R           4
+     OAI22xp33_ASAP7_75t_R         188
+     OAI311xp33_ASAP7_75t_R          3
+     OAI31xp33_ASAP7_75t_R          51
+     OAI32xp33_ASAP7_75t_R           6
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              85
+     OR3x1_ASAP7_75t_R              47
+     OR4x1_ASAP7_75t_R             163
+     OR5x1_ASAP7_75t_R               6
+     Queue_89                        1
+     XNOR2xp5_ASAP7_75t_R         1334
+     XOR2xp5_ASAP7_75t_R           819
+
+   Area for cell type \DMACommandTracker_1 is unknown!
+   Area for cell type \Queue_89 is unknown!
+
+   Chip area for module '\StoreController': 701.560440
+
+=== StreamReader ===
+
+   Number of wires:                447
+   Number of wire bits:           2089
+   Number of public wires:         196
+   Number of public wire bits:    1835
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                337
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              1
+     BeatMerger                      1
+     DFFHQNx1_ASAP7_75t_R           84
+     INVx1_ASAP7_75t_R              80
+     NAND3xp33_ASAP7_75t_R          84
+     OAI21xp33_ASAP7_75t_R          84
+     StreamReaderCore                1
+     XactTracker                     1
+
+   Area for cell type \BeatMerger is unknown!
+   Area for cell type \StreamReaderCore is unknown!
+   Area for cell type \XactTracker is unknown!
+
+   Chip area for module '\StreamReader': 40.415760
+
+=== StreamReaderCore ===
+
+   Number of wires:               1712
+   Number of wire bits:           3413
+   Number of public wires:         276
+   Number of public wire bits:    1977
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1741
+     A2O1A1Ixp33_ASAP7_75t_R        39
+     A2O1A1O1Ixp25_ASAP7_75t_R       6
+     AND2x2_ASAP7_75t_R             18
+     AND3x1_ASAP7_75t_R             14
+     AND4x1_ASAP7_75t_R              3
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R             17
+     AO32x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R           4
+     AOI21xp33_ASAP7_75t_R          68
+     AOI221xp5_ASAP7_75t_R           2
+     AOI22xp33_ASAP7_75t_R           2
+     AOI31xp33_ASAP7_75t_R           7
+     AOI32xp33_ASAP7_75t_R           2
+     Arbiter                         1
+     DFFHQNx1_ASAP7_75t_R          297
+     INVx1_ASAP7_75t_R             310
+     MAJIxp5_ASAP7_75t_R            14
+     MAJx2_ASAP7_75t_R               8
+     NAND2xp33_ASAP7_75t_R         298
+     NAND3xp33_ASAP7_75t_R          22
+     NAND4xp25_ASAP7_75t_R           6
+     NAND5xp2_ASAP7_75t_R            4
+     NOR2xp33_ASAP7_75t_R           77
+     NOR3xp33_ASAP7_75t_R           20
+     NOR4xp25_ASAP7_75t_R            6
+     NOR5xp2_ASAP7_75t_R             4
+     O2A1O1Ixp33_ASAP7_75t_R        41
+     OA211x2_ASAP7_75t_R             2
+     OA21x2_ASAP7_75t_R             17
+     OAI211xp5_ASAP7_75t_R           3
+     OAI21xp33_ASAP7_75t_R         298
+     OAI221xp5_ASAP7_75t_R           1
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R          14
+     OAI32xp33_ASAP7_75t_R           1
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R               7
+     OR3x1_ASAP7_75t_R              14
+     OR4x1_ASAP7_75t_R               2
+     OR5x1_ASAP7_75t_R               4
+     Queue_66                        2
+     XNOR2xp5_ASAP7_75t_R           76
+     XOR2xp5_ASAP7_75t_R             6
+
+   Area for cell type \Arbiter is unknown!
+   Area for cell type \Queue_66 is unknown!
+
+   Chip area for module '\StreamReaderCore': 187.542540
+
+=== StreamWriter ===
+
+   Number of wires:              12478
+   Number of wire bits:          14554
+   Number of public wires:         300
+   Number of public wire bits:    2332
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              12443
+     A2O1A1Ixp33_ASAP7_75t_R       765
+     A2O1A1O1Ixp25_ASAP7_75t_R      68
+     AND2x2_ASAP7_75t_R             76
+     AND3x1_ASAP7_75t_R             33
+     AND4x1_ASAP7_75t_R              5
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R            123
+     AO22x1_ASAP7_75t_R              9
+     AO31x2_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R             16
+     AOI211xp5_ASAP7_75t_R         411
+     AOI21xp33_ASAP7_75t_R        1346
+     AOI221xp5_ASAP7_75t_R          26
+     AOI22xp33_ASAP7_75t_R          34
+     AOI311xp33_ASAP7_75t_R         12
+     AOI31xp33_ASAP7_75t_R          50
+     AOI321xp33_ASAP7_75t_R          1
+     AOI32xp33_ASAP7_75t_R           3
+     AOI33xp33_ASAP7_75t_R           2
+     Arbiter_1                       1
+     DFFHQNx1_ASAP7_75t_R         1452
+     INVx1_ASAP7_75t_R             836
+     MAJIxp5_ASAP7_75t_R            58
+     MAJx2_ASAP7_75t_R              12
+     NAND2xp33_ASAP7_75t_R        2078
+     NAND3xp33_ASAP7_75t_R          67
+     NAND4xp25_ASAP7_75t_R          21
+     NAND5xp2_ASAP7_75t_R            4
+     NOR2xp33_ASAP7_75t_R         1067
+     NOR3xp33_ASAP7_75t_R          108
+     NOR4xp25_ASAP7_75t_R           17
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R       627
+     OA211x2_ASAP7_75t_R            37
+     OA21x2_ASAP7_75t_R             80
+     OA22x2_ASAP7_75t_R              3
+     OA33x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R         117
+     OAI21xp33_ASAP7_75t_R        2365
+     OAI221xp5_ASAP7_75t_R          26
+     OAI22xp33_ASAP7_75t_R          69
+     OAI311xp33_ASAP7_75t_R         18
+     OAI31xp33_ASAP7_75t_R          51
+     OAI321xp33_ASAP7_75t_R          3
+     OAI32xp33_ASAP7_75t_R          28
+     OR2x2_ASAP7_75t_R              67
+     OR3x1_ASAP7_75t_R              87
+     OR4x1_ASAP7_75t_R              19
+     OR5x1_ASAP7_75t_R               6
+     Queue_66                        2
+     Queue_68                        1
+     XNOR2xp5_ASAP7_75t_R          107
+     XOR2xp5_ASAP7_75t_R            24
+
+   Area for cell type \Arbiter_1 is unknown!
+   Area for cell type \Queue_66 is unknown!
+   Area for cell type \Queue_68 is unknown!
+
+   Chip area for module '\StreamWriter': 1215.636660
+
+=== TLB_1 ===
+
+   Number of wires:               2437
+   Number of wire bits:           3494
+   Number of public wires:         194
+   Number of public wire bits:    1251
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2531
+     A2O1A1Ixp33_ASAP7_75t_R        63
+     A2O1A1O1Ixp25_ASAP7_75t_R      15
+     AND2x2_ASAP7_75t_R             21
+     AND3x1_ASAP7_75t_R              7
+     AND4x1_ASAP7_75t_R             21
+     AND5x1_ASAP7_75t_R              3
+     AO211x2_ASAP7_75t_R             1
+     AO21x1_ASAP7_75t_R            104
+     AO221x1_ASAP7_75t_R             1
+     AO222x2_ASAP7_75t_R             2
+     AO22x1_ASAP7_75t_R             15
+     AO32x1_ASAP7_75t_R              2
+     AOI211xp5_ASAP7_75t_R          24
+     AOI21xp33_ASAP7_75t_R          90
+     AOI221xp5_ASAP7_75t_R          11
+     AOI222xp33_ASAP7_75t_R          1
+     AOI22xp33_ASAP7_75t_R          40
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R          18
+     DFFHQNx1_ASAP7_75t_R          487
+     INVx1_ASAP7_75t_R             267
+     NAND2xp33_ASAP7_75t_R         384
+     NAND3xp33_ASAP7_75t_R          24
+     NAND4xp25_ASAP7_75t_R           3
+     NAND5xp2_ASAP7_75t_R            8
+     NOR2xp33_ASAP7_75t_R          201
+     NOR3xp33_ASAP7_75t_R           27
+     NOR4xp25_ASAP7_75t_R           15
+     NOR5xp2_ASAP7_75t_R             9
+     O2A1O1Ixp33_ASAP7_75t_R        18
+     OA211x2_ASAP7_75t_R             8
+     OA21x2_ASAP7_75t_R              4
+     OA222x2_ASAP7_75t_R             7
+     OAI211xp5_ASAP7_75t_R          50
+     OAI21xp33_ASAP7_75t_R         404
+     OAI221xp5_ASAP7_75t_R          12
+     OAI222xp33_ASAP7_75t_R          2
+     OAI22xp33_ASAP7_75t_R          22
+     OAI311xp33_ASAP7_75t_R          3
+     OAI31xp33_ASAP7_75t_R           9
+     OAI321xp33_ASAP7_75t_R          1
+     OAI32xp33_ASAP7_75t_R           3
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R              16
+     OR3x1_ASAP7_75t_R              12
+     OR4x1_ASAP7_75t_R              11
+     OR5x1_ASAP7_75t_R               2
+     OptimizationBarrier             7
+     PMPChecker_2                    1
+     XNOR2xp5_ASAP7_75t_R           60
+     XOR2xp5_ASAP7_75t_R            13
+
+   Area for cell type \OptimizationBarrier is unknown!
+   Area for cell type \PMPChecker_2 is unknown!
+
+   Chip area for module '\TLB_1': 290.812680
+
+=== TLBuffer_14 ===
+
+   Number of wires:                 42
+   Number of wire bits:            686
+   Number of public wires:          42
+   Number of public wire bits:     686
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     Queue_71                        1
+     Queue_72                        1
+
+   Area for cell type \Queue_71 is unknown!
+   Area for cell type \Queue_72 is unknown!
+
+=== TLBuffer_15 ===
+
+   Number of wires:                 41
+   Number of wire bits:            558
+   Number of public wires:          41
+   Number of public wire bits:     558
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     Queue_71                        1
+     Queue_72                        1
+
+   Area for cell type \Queue_71 is unknown!
+   Area for cell type \Queue_72 is unknown!
+
+=== TLBuffer_16 ===
+
+   Number of wires:                 42
+   Number of wire bits:            690
+   Number of public wires:          42
+   Number of public wire bits:     690
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     Queue_75                        1
+     Queue_76                        1
+
+   Area for cell type \Queue_75 is unknown!
+   Area for cell type \Queue_76 is unknown!
+
+=== TLXbar_10 ===
+
+   Number of wires:                162
+   Number of wire bits:           1130
+   Number of public wires:          63
+   Number of public wire bits:    1031
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                297
+     A2O1A1Ixp33_ASAP7_75t_R         3
+     A2O1A1O1Ixp25_ASAP7_75t_R       2
+     AND2x2_ASAP7_75t_R              2
+     AND3x1_ASAP7_75t_R              1
+     AND4x1_ASAP7_75t_R              2
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R              1
+     AO22x1_ASAP7_75t_R            191
+     AOI211xp5_ASAP7_75t_R           5
+     AOI21xp33_ASAP7_75t_R           9
+     AOI221xp5_ASAP7_75t_R           1
+     AOI311xp33_ASAP7_75t_R          1
+     AOI31xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R           12
+     INVx1_ASAP7_75t_R              20
+     NAND2xp33_ASAP7_75t_R           6
+     NAND3xp33_ASAP7_75t_R           4
+     NAND4xp25_ASAP7_75t_R           1
+     NAND5xp2_ASAP7_75t_R            1
+     NOR2xp33_ASAP7_75t_R            3
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R            3
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R         8
+     OA21x2_ASAP7_75t_R              1
+     OAI21xp33_ASAP7_75t_R           6
+     OAI311xp33_ASAP7_75t_R          1
+     OAI31xp33_ASAP7_75t_R           3
+     XNOR2xp5_ASAP7_75t_R            5
+
+   Chip area for module '\TLXbar_10': 35.808480
+
+=== TagQueue ===
+
+   Number of wires:               1583
+   Number of wire bits:           1717
+   Number of public wires:          62
+   Number of public wire bits:     196
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1675
+     A2O1A1Ixp33_ASAP7_75t_R        91
+     A2O1A1O1Ixp25_ASAP7_75t_R       9
+     AND2x2_ASAP7_75t_R              7
+     AND3x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R             38
+     AOI211xp5_ASAP7_75t_R          27
+     AOI21xp33_ASAP7_75t_R         206
+     AOI221xp5_ASAP7_75t_R           4
+     AOI22xp33_ASAP7_75t_R           3
+     AOI31xp33_ASAP7_75t_R           7
+     DFFHQNx1_ASAP7_75t_R          237
+     INVx1_ASAP7_75t_R             166
+     MAJIxp5_ASAP7_75t_R             1
+     NAND2xp33_ASAP7_75t_R         179
+     NAND3xp33_ASAP7_75t_R           5
+     NOR2xp33_ASAP7_75t_R          174
+     NOR3xp33_ASAP7_75t_R            9
+     NOR4xp25_ASAP7_75t_R            2
+     O2A1O1Ixp33_ASAP7_75t_R        68
+     OA211x2_ASAP7_75t_R             5
+     OA21x2_ASAP7_75t_R             12
+     OA22x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R          63
+     OAI21xp33_ASAP7_75t_R         260
+     OAI221xp5_ASAP7_75t_R          18
+     OAI222xp33_ASAP7_75t_R         18
+     OAI22xp33_ASAP7_75t_R          19
+     OAI311xp33_ASAP7_75t_R          6
+     OAI31xp33_ASAP7_75t_R           7
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R               3
+     OR3x1_ASAP7_75t_R              16
+     OR4x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R            7
+     XOR2xp5_ASAP7_75t_R             2
+
+   Chip area for module '\TagQueue': 173.035440
+
+=== Tile ===
+
+   Number of wires:                 20
+   Number of wire bits:            122
+   Number of public wires:          20
+   Number of public wire bits:     122
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     PE_256                          1
+
+   Area for cell type \PE_256 is unknown!
+
+=== TransposePreloadUnroller ===
+
+   Number of wires:                328
+   Number of wire bits:            876
+   Number of public wires:          25
+   Number of public wire bits:     573
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                447
+     A2O1A1Ixp33_ASAP7_75t_R         1
+     AND2x2_ASAP7_75t_R              5
+     AO21x1_ASAP7_75t_R              4
+     AOI211xp5_ASAP7_75t_R           1
+     AOI21xp33_ASAP7_75t_R           2
+     DFFHQNx1_ASAP7_75t_R            3
+     INVx1_ASAP7_75t_R             109
+     MultiHeadedQueue                1
+     NAND2xp33_ASAP7_75t_R         139
+     NAND3xp33_ASAP7_75t_R          34
+     NAND4xp25_ASAP7_75t_R           1
+     NOR2xp33_ASAP7_75t_R            5
+     NOR5xp2_ASAP7_75t_R             2
+     O2A1O1Ixp33_ASAP7_75t_R         2
+     OAI21xp33_ASAP7_75t_R         134
+     OR3x1_ASAP7_75t_R               1
+     OR4x1_ASAP7_75t_R               3
+
+   Area for cell type \MultiHeadedQueue is unknown!
+
+   Chip area for module '\TransposePreloadUnroller': 28.256040
+
+=== TwoPortSyncMem ===
+
+   Number of wires:                103
+   Number of wire bits:           1622
+   Number of public wires:         103
+   Number of public wire bits:    1622
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     mem_0                           1
+
+   Area for cell type \mem_0 is unknown!
+
+=== VectorScalarMultiplier ===
+
+   Number of wires:               5659
+   Number of wire bits:           6867
+   Number of public wires:         292
+   Number of public wire bits:    1500
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6318
+     A2O1A1Ixp33_ASAP7_75t_R        11
+     A2O1A1O1Ixp25_ASAP7_75t_R       3
+     AND2x2_ASAP7_75t_R              5
+     AND3x1_ASAP7_75t_R             10
+     AND4x1_ASAP7_75t_R              2
+     AND5x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R            674
+     AO22x1_ASAP7_75t_R              1
+     AO32x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R          10
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R         1706
+     INVx1_ASAP7_75t_R             745
+     NAND2xp33_ASAP7_75t_R         477
+     NAND3xp33_ASAP7_75t_R          24
+     NAND4xp25_ASAP7_75t_R           9
+     NAND5xp2_ASAP7_75t_R            4
+     NOR2xp33_ASAP7_75t_R          452
+     NOR3xp33_ASAP7_75t_R           16
+     NOR4xp25_ASAP7_75t_R            7
+     NOR5xp2_ASAP7_75t_R             8
+     O2A1O1Ixp33_ASAP7_75t_R         4
+     OA21x2_ASAP7_75t_R              1
+     OA31x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R          98
+     OAI21xp33_ASAP7_75t_R        1784
+     OAI222xp33_ASAP7_75t_R        225
+     OAI22xp33_ASAP7_75t_R           5
+     OR2x2_ASAP7_75t_R              15
+     OR3x1_ASAP7_75t_R               2
+     OR4x1_ASAP7_75t_R               1
+     OR5x1_ASAP7_75t_R               3
+     RRArbiter                       4
+     ScalePipe                       4
+     XNOR2xp5_ASAP7_75t_R            3
+
+   Area for cell type \RRArbiter is unknown!
+   Area for cell type \ScalePipe is unknown!
+
+   Chip area for module '\VectorScalarMultiplier': 827.779500
+
+=== VectorScalarMultiplier_1 ===
+
+   Number of wires:               2200
+   Number of wire bits:           3814
+   Number of public wires:         268
+   Number of public wire bits:    1882
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2559
+     A2O1A1Ixp33_ASAP7_75t_R         4
+     AND2x2_ASAP7_75t_R              2
+     AND3x1_ASAP7_75t_R              2
+     AND4x1_ASAP7_75t_R              2
+     AND5x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           7
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R          626
+     INVx1_ASAP7_75t_R             627
+     NAND2xp33_ASAP7_75t_R         616
+     NAND4xp25_ASAP7_75t_R           2
+     NAND5xp2_ASAP7_75t_R            1
+     NOR2xp33_ASAP7_75t_R           11
+     NOR3xp33_ASAP7_75t_R           10
+     NOR4xp25_ASAP7_75t_R            1
+     NOR5xp2_ASAP7_75t_R             1
+     OAI21xp33_ASAP7_75t_R         624
+     OAI22xp33_ASAP7_75t_R          13
+     OAI31xp33_ASAP7_75t_R           1
+     Pipeline                        1
+     XNOR2xp5_ASAP7_75t_R            5
+
+   Area for cell type \Pipeline is unknown!
+
+   Chip area for module '\VectorScalarMultiplier_1': 296.805060
+
+=== WeightedArbiter ===
+
+   Number of wires:                346
+   Number of wire bits:            775
+   Number of public wires:          23
+   Number of public wire bits:     452
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                456
+     A2O1A1O1Ixp25_ASAP7_75t_R       5
+     AND3x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R           1
+     INVx1_ASAP7_75t_R             148
+     MAJIxp5_ASAP7_75t_R             1
+     NAND2xp33_ASAP7_75t_R           5
+     NAND3xp33_ASAP7_75t_R           2
+     NOR2xp33_ASAP7_75t_R            8
+     NOR3xp33_ASAP7_75t_R            4
+     NOR4xp25_ASAP7_75t_R            2
+     NOR5xp2_ASAP7_75t_R             3
+     OA21x2_ASAP7_75t_R              1
+     OAI211xp5_ASAP7_75t_R         129
+     OAI21xp33_ASAP7_75t_R         130
+     OAI221xp5_ASAP7_75t_R           2
+     OAI22xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R               1
+     OR4x1_ASAP7_75t_R               4
+     XNOR2xp5_ASAP7_75t_R            1
+     XOR2xp5_ASAP7_75t_R             6
+
+   Chip area for module '\WeightedArbiter': 31.726080
+
+=== XactTracker ===
+
+   Number of wires:               9467
+   Number of wire bits:           9734
+   Number of public wires:          36
+   Number of public wire bits:     303
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9597
+     A2O1A1Ixp33_ASAP7_75t_R       131
+     A2O1A1O1Ixp25_ASAP7_75t_R      45
+     AND2x2_ASAP7_75t_R             25
+     AND3x1_ASAP7_75t_R             16
+     AND4x1_ASAP7_75t_R              1
+     AO21x1_ASAP7_75t_R             22
+     AO221x1_ASAP7_75t_R             2
+     AO222x2_ASAP7_75t_R             2
+     AO32x1_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R          45
+     AOI21xp33_ASAP7_75t_R         686
+     AOI221xp5_ASAP7_75t_R           3
+     AOI22xp33_ASAP7_75t_R           4
+     AOI311xp33_ASAP7_75t_R          9
+     AOI31xp33_ASAP7_75t_R          14
+     AOI321xp33_ASAP7_75t_R          9
+     DFFHQNx1_ASAP7_75t_R         2096
+     INVx1_ASAP7_75t_R             194
+     MAJIxp5_ASAP7_75t_R             9
+     MAJx2_ASAP7_75t_R               2
+     NAND2xp33_ASAP7_75t_R        1833
+     NAND3xp33_ASAP7_75t_R          15
+     NAND4xp25_ASAP7_75t_R           6
+     NAND5xp2_ASAP7_75t_R            2
+     NOR2xp33_ASAP7_75t_R          859
+     NOR3xp33_ASAP7_75t_R           23
+     NOR4xp25_ASAP7_75t_R            4
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R       182
+     OA211x2_ASAP7_75t_R            34
+     OA21x2_ASAP7_75t_R              9
+     OA222x2_ASAP7_75t_R             2
+     OAI211xp5_ASAP7_75t_R         194
+     OAI21xp33_ASAP7_75t_R        2293
+     OAI221xp5_ASAP7_75t_R           2
+     OAI222xp33_ASAP7_75t_R        216
+     OAI22xp33_ASAP7_75t_R         458
+     OAI311xp33_ASAP7_75t_R          5
+     OAI31xp33_ASAP7_75t_R          36
+     OR2x2_ASAP7_75t_R              46
+     OR3x1_ASAP7_75t_R              10
+     OR4x1_ASAP7_75t_R               5
+     OR5x1_ASAP7_75t_R               3
+     XNOR2xp5_ASAP7_75t_R           31
+     XOR2xp5_ASAP7_75t_R            12
+
+   Chip area for module '\XactTracker': 1155.450420
+
+=== ZeroWriter ===
+
+   Number of wires:                639
+   Number of wire bits:            744
+   Number of public wires:          37
+   Number of public wire bits:     142
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                669
+     A2O1A1Ixp33_ASAP7_75t_R         8
+     A2O1A1O1Ixp25_ASAP7_75t_R      10
+     AND2x2_ASAP7_75t_R             23
+     AND3x1_ASAP7_75t_R             11
+     AND4x1_ASAP7_75t_R              2
+     AO21x1_ASAP7_75t_R             12
+     AOI211xp5_ASAP7_75t_R           5
+     AOI21xp33_ASAP7_75t_R          19
+     AOI221xp5_ASAP7_75t_R           1
+     AOI22xp33_ASAP7_75t_R           2
+     AOI311xp33_ASAP7_75t_R          2
+     AOI31xp33_ASAP7_75t_R           1
+     DFFHQNx1_ASAP7_75t_R           76
+     INVx1_ASAP7_75t_R              68
+     MAJIxp5_ASAP7_75t_R            23
+     MAJx2_ASAP7_75t_R               7
+     NAND2xp33_ASAP7_75t_R         107
+     NAND3xp33_ASAP7_75t_R           8
+     NAND4xp25_ASAP7_75t_R           3
+     NOR2xp33_ASAP7_75t_R           48
+     NOR3xp33_ASAP7_75t_R           14
+     NOR4xp25_ASAP7_75t_R            9
+     O2A1O1Ixp33_ASAP7_75t_R         3
+     OA21x2_ASAP7_75t_R             12
+     OA22x2_ASAP7_75t_R              6
+     OAI211xp5_ASAP7_75t_R           1
+     OAI21xp33_ASAP7_75t_R          92
+     OAI221xp5_ASAP7_75t_R           1
+     OAI22xp33_ASAP7_75t_R           9
+     OAI31xp33_ASAP7_75t_R           9
+     OR2x2_ASAP7_75t_R              10
+     OR3x1_ASAP7_75t_R               5
+     OR4x1_ASAP7_75t_R               5
+     XNOR2xp5_ASAP7_75t_R           39
+     XOR2xp5_ASAP7_75t_R            18
+
+   Chip area for module '\ZeroWriter': 68.861340
+
+=== mem ===
+
+   Number of wires:                  7
+   Number of wire bits:            287
+   Number of public wires:           7
+   Number of public wire bits:     287
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     mem_ext                         1
+
+   Area for cell type \mem_ext is unknown!
+
+=== mem_0 ===
+
+   Number of wires:                  9
+   Number of wire bits:           1110
+   Number of public wires:           9
+   Number of public wire bits:    1110
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     mem_0_ext                       1
+
+   Area for cell type \mem_0_ext is unknown!
+
+=== ram_2x147 ===
+
+   Number of wires:               1187
+   Number of wire bits:           1479
+   Number of public wires:           8
+   Number of public wire bits:     300
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1326
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R          294
+     INVx1_ASAP7_75t_R             148
+     NAND2xp33_ASAP7_75t_R         294
+     NAND3xp33_ASAP7_75t_R         147
+     OAI21xp33_ASAP7_75t_R         441
+
+   Chip area for module '\ram_2x147': 152.390160
+
+=== ram_2x148 ===
+
+   Number of wires:               1195
+   Number of wire bits:           1489
+   Number of public wires:           8
+   Number of public wire bits:     302
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1335
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R          296
+     INVx1_ASAP7_75t_R             149
+     NAND2xp33_ASAP7_75t_R         296
+     NAND3xp33_ASAP7_75t_R         148
+     OAI21xp33_ASAP7_75t_R         444
+
+   Chip area for module '\ram_2x148': 153.425340
+
+=== ram_2x191 ===
+
+   Number of wires:               1539
+   Number of wire bits:           1919
+   Number of public wires:           8
+   Number of public wire bits:     388
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1722
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R          382
+     INVx1_ASAP7_75t_R             192
+     NAND2xp33_ASAP7_75t_R         382
+     NAND3xp33_ASAP7_75t_R         191
+     OAI21xp33_ASAP7_75t_R         573
+
+   Chip area for module '\ram_2x191': 197.938080
+
+=== ram_2x192 ===
+
+   Number of wires:               1547
+   Number of wire bits:           1929
+   Number of public wires:           8
+   Number of public wire bits:     390
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1731
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R          384
+     INVx1_ASAP7_75t_R             193
+     NAND2xp33_ASAP7_75t_R         384
+     NAND3xp33_ASAP7_75t_R         192
+     OAI21xp33_ASAP7_75t_R         576
+
+   Chip area for module '\ram_2x192': 198.973260
+
+=== ram_2x274 ===
+
+   Number of wires:               2203
+   Number of wire bits:           2749
+   Number of public wires:           8
+   Number of public wire bits:     554
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2469
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R          548
+     INVx1_ASAP7_75t_R             275
+     NAND2xp33_ASAP7_75t_R         548
+     NAND3xp33_ASAP7_75t_R         274
+     OAI21xp33_ASAP7_75t_R         822
+
+   Chip area for module '\ram_2x274': 283.858020
+
+=== ram_2x382 ===
+
+   Number of wires:               3067
+   Number of wire bits:           3829
+   Number of public wires:           8
+   Number of public wire bits:     770
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3441
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R          764
+     INVx1_ASAP7_75t_R             383
+     NAND2xp33_ASAP7_75t_R         764
+     NAND3xp33_ASAP7_75t_R         382
+     OAI21xp33_ASAP7_75t_R        1146
+
+   Chip area for module '\ram_2x382': 395.657460
+
+=== ram_2x550 ===
+
+   Number of wires:               4411
+   Number of wire bits:           5509
+   Number of public wires:           8
+   Number of public wire bits:    1106
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4953
+     AND2x2_ASAP7_75t_R              2
+     DFFHQNx1_ASAP7_75t_R         1100
+     INVx1_ASAP7_75t_R             551
+     NAND2xp33_ASAP7_75t_R        1100
+     NAND3xp33_ASAP7_75t_R         550
+     OAI21xp33_ASAP7_75t_R        1650
+
+   Chip area for module '\ram_2x550': 569.567700
+
+=== ram_5x189 ===
+
+   Number of wires:               4368
+   Number of wire bits:           4748
+   Number of public wires:           8
+   Number of public wire bits:     388
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4549
+     A2O1A1Ixp33_ASAP7_75t_R       189
+     AND2x2_ASAP7_75t_R              1
+     DFFHQNx1_ASAP7_75t_R          945
+     INVx1_ASAP7_75t_R             572
+     NAND2xp33_ASAP7_75t_R         568
+     NAND3xp33_ASAP7_75t_R         189
+     NAND4xp25_ASAP7_75t_R         378
+     NAND5xp2_ASAP7_75t_R          378
+     NOR2xp33_ASAP7_75t_R            1
+     NOR3xp33_ASAP7_75t_R            2
+     NOR4xp25_ASAP7_75t_R            3
+     OAI211xp5_ASAP7_75t_R         378
+     OAI21xp33_ASAP7_75t_R         945
+
+   Chip area for module '\ram_5x189': 538.176960
+
+=== ram_5x258 ===
+
+   Number of wires:               5955
+   Number of wire bits:           6473
+   Number of public wires:           8
+   Number of public wire bits:     526
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6205
+     A2O1A1Ixp33_ASAP7_75t_R       258
+     AND2x2_ASAP7_75t_R              1
+     DFFHQNx1_ASAP7_75t_R         1290
+     INVx1_ASAP7_75t_R             779
+     NAND2xp33_ASAP7_75t_R         775
+     NAND3xp33_ASAP7_75t_R         258
+     NAND4xp25_ASAP7_75t_R         516
+     NAND5xp2_ASAP7_75t_R          516
+     NOR2xp33_ASAP7_75t_R            1
+     NOR3xp33_ASAP7_75t_R            2
+     NOR4xp25_ASAP7_75t_R            3
+     OAI211xp5_ASAP7_75t_R         516
+     OAI21xp33_ASAP7_75t_R        1290
+
+   Chip area for module '\ram_5x258': 734.350860
+
+=== ram_5x88 ===
+
+   Number of wires:               2045
+   Number of wire bits:           2223
+   Number of public wires:           8
+   Number of public wire bits:     186
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2125
+     A2O1A1Ixp33_ASAP7_75t_R        88
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R          88
+     DFFHQNx1_ASAP7_75t_R          440
+     INVx1_ASAP7_75t_R             269
+     NAND2xp33_ASAP7_75t_R         265
+     NAND3xp33_ASAP7_75t_R          89
+     NAND4xp25_ASAP7_75t_R          88
+     NAND5xp2_ASAP7_75t_R          176
+     NOR2xp33_ASAP7_75t_R            1
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R           90
+     OAI211xp5_ASAP7_75t_R         176
+     OAI21xp33_ASAP7_75t_R         352
+
+   Chip area for module '\ram_5x88': 251.023860
+
+=== ram_6x382 ===
+
+   Number of wires:              10336
+   Number of wire bits:          11102
+   Number of public wires:           8
+   Number of public wire bits:     774
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10710
+     A2O1A1Ixp33_ASAP7_75t_R      1146
+     AND2x2_ASAP7_75t_R              1
+     DFFHQNx1_ASAP7_75t_R         2292
+     INVx1_ASAP7_75t_R            1151
+     NAND2xp33_ASAP7_75t_R         383
+     NAND3xp33_ASAP7_75t_R         382
+     NAND4xp25_ASAP7_75t_R        1146
+     NAND5xp2_ASAP7_75t_R          764
+     NOR2xp33_ASAP7_75t_R          765
+     NOR3xp33_ASAP7_75t_R            3
+     NOR4xp25_ASAP7_75t_R            3
+     OAI211xp5_ASAP7_75t_R         382
+     OAI21xp33_ASAP7_75t_R        2292
+
+   Chip area for module '\ram_6x382': 1293.041880
+
+=== ram_6x8 ===
+
+   Number of wires:                238
+   Number of wire bits:            256
+   Number of public wires:           8
+   Number of public wire bits:      26
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                238
+     A2O1A1Ixp33_ASAP7_75t_R        24
+     AND2x2_ASAP7_75t_R              1
+     AND3x1_ASAP7_75t_R              1
+     AOI21xp33_ASAP7_75t_R          16
+     DFFHQNx1_ASAP7_75t_R           48
+     INVx1_ASAP7_75t_R              29
+     NAND2xp33_ASAP7_75t_R           9
+     NAND3xp33_ASAP7_75t_R          10
+     NAND4xp25_ASAP7_75t_R           8
+     NAND5xp2_ASAP7_75t_R           16
+     NOR2xp33_ASAP7_75t_R           17
+     NOR3xp33_ASAP7_75t_R            1
+     NOR4xp25_ASAP7_75t_R           18
+     OAI211xp5_ASAP7_75t_R           8
+     OAI21xp33_ASAP7_75t_R          32
+
+   Chip area for module '\ram_6x8': 27.964440
+
+=== ram_8x246 ===
+
+   Number of wires:               8632
+   Number of wire bits:           9126
+   Number of public wires:           8
+   Number of public wire bits:     502
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8870
+     A2O1A1Ixp33_ASAP7_75t_R       492
+     AND2x2_ASAP7_75t_R            246
+     DFFHQNx1_ASAP7_75t_R         1968
+     INVx1_ASAP7_75t_R             497
+     NAND2xp33_ASAP7_75t_R        2461
+     NOR2xp33_ASAP7_75t_R          492
+     NOR3xp33_ASAP7_75t_R            4
+     NOR4xp25_ASAP7_75t_R            4
+     OAI211xp5_ASAP7_75t_R         492
+     OAI21xp33_ASAP7_75t_R        1968
+     OAI311xp33_ASAP7_75t_R        246
+
+   Chip area for module '\ram_8x246': 1044.642420
+
+=== design hierarchy ===
+
+   Gemmini                           1
+     Arbiter_4                       4
+     Arbiter_8                       1
+     CounterController               1
+       CounterFile                   1
+     ExecuteController               1
+       MeshWithDelays                1
+         AlwaysOutTransposer         1
+           PE                      256
+         Mesh                        1
+           Tile                    256
+             PE_256                  1
+               MacUnit               1
+         Queue_96                    1
+           ram_6x8                   1
+         TagQueue                    1
+       MultiHeadedQueue_1            1
+       Queue_95                      1
+         ram_5x88                    1
+       TransposePreloadUnroller      1
+         MultiHeadedQueue            1
+     FrontendTLB                     1
+       DecoupledTLB                  1
+         TLB_1                       1
+           OptimizationBarrier       7
+           PMPChecker_2              1
+       RRArbiter_4                   1
+     Im2Col                          1
+       Queue_97                      1
+     LoadController                  1
+       DMACommandTracker             1
+       Queue_93                      1
+         ram_8x246                   1
+     LoopConv                        1
+       Arbiter_2                     1
+       LoopConvExecute               1
+         Pipeline_13                 1
+       LoopConvLdBias                1
+         Pipeline_10                 1
+       LoopConvLdInput               1
+         Pipeline_11                 1
+       LoopConvLdWeight              1
+         Pipeline_12                 1
+       LoopConvSt                    1
+         Pipeline_14                 1
+       Queue_89                      1
+         ram_2x274                   1
+     LoopMatmul                      1
+       Arbiter_3                     1
+       LoopMatmulExecute             1
+       LoopMatmulLdA                 1
+       LoopMatmulLdB                 1
+       LoopMatmulLdD                 1
+       LoopMatmulStC                 1
+       Queue_89                      1
+         ram_2x274                   1
+       WeightedArbiter               1
+     Queue_89                        2
+       ram_2x274                     1
+     ReservationStation              1
+     Scratchpad                      1
+       AccPipeShared                 1
+         AccPipe                    16
+       AccumulatorMem                2
+         Queue_87                    1
+         TwoPortSyncMem              1
+           mem_0                     1
+       AccumulatorScale              1
+         INToRecFN_4                16
+           RoundAnyRawFNToRecFN_8      1
+         MulAddRecFN                16
+           MulAddRecFNToRaw_postMul      1
+           MulAddRecFNToRaw_preMul      1
+           RoundRawFNToRecFN         1
+             RoundAnyRawFNToRecFN_1      1
+         Pipeline_9                  1
+         RecFNToIN_4                16
+       Pipeline_1                    8
+       PixelRepeater                 1
+       PixelRepeater_1               1
+       Queue_77                      1
+         ram_2x382                   1
+       Queue_78                      2
+         ram_6x382                   1
+       Queue_80                      1
+         ram_5x189                   1
+       Queue_81                      1
+         ram_5x258                   1
+       Queue_86                      1
+         ram_2x550                   1
+       ScratchpadBank                4
+         Queue_82                    1
+         mem                         1
+       StreamReader                  1
+         BeatMerger                  1
+         StreamReaderCore            1
+           Arbiter                   1
+           Queue_66                  2
+         XactTracker                 1
+       StreamWriter                  1
+         Arbiter_1                   1
+         Queue_66                    2
+         Queue_68                    1
+       TLBuffer_14                   1
+         Queue_71                    1
+           ram_2x191                 1
+         Queue_72                    1
+           ram_2x147                 1
+       TLBuffer_15                   1
+         Queue_71                    1
+           ram_2x191                 1
+         Queue_72                    1
+           ram_2x147                 1
+       TLBuffer_16                   1
+         Queue_75                    1
+           ram_2x192                 1
+         Queue_76                    1
+           ram_2x148                 1
+       TLXbar_10                     1
+       VectorScalarMultiplier        1
+         RRArbiter                   4
+         ScalePipe                   4
+           INToRecFN                 1
+             RoundAnyRawFNToRecFN      1
+           MulAddRecFN               1
+             MulAddRecFNToRaw_postMul      1
+             MulAddRecFNToRaw_preMul      1
+             RoundRawFNToRecFN       1
+               RoundAnyRawFNToRecFN_1      1
+           RecFNToIN                 1
+       VectorScalarMultiplier_1      1
+         Pipeline                    1
+       ZeroWriter                    1
+     StoreController                 1
+       DMACommandTracker_1           1
+       Queue_89                      1
+         ram_2x274                   1
+
+   Number of wires:             1085942
+   Number of wire bits:         1358411
+   Number of public wires:       33782
+   Number of public wire bits:  291458
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             1123382
+     A2O1A1Ixp33_ASAP7_75t_R     21482
+     A2O1A1O1Ixp25_ASAP7_75t_R    6231
+     AND2x2_ASAP7_75t_R          15030
+     AND3x1_ASAP7_75t_R           9248
+     AND4x1_ASAP7_75t_R           8298
+     AND5x1_ASAP7_75t_R            477
+     AO211x2_ASAP7_75t_R           659
+     AO21x1_ASAP7_75t_R          24552
+     AO221x1_ASAP7_75t_R           817
+     AO222x2_ASAP7_75t_R           234
+     AO22x1_ASAP7_75t_R           2324
+     AO31x2_ASAP7_75t_R             60
+     AO32x1_ASAP7_75t_R            296
+     AO33x2_ASAP7_75t_R             42
+     AOI211xp5_ASAP7_75t_R       11039
+     AOI21xp33_ASAP7_75t_R       61594
+     AOI221xp5_ASAP7_75t_R        1161
+     AOI222xp33_ASAP7_75t_R         20
+     AOI22xp33_ASAP7_75t_R       13200
+     AOI311xp33_ASAP7_75t_R        213
+     AOI31xp33_ASAP7_75t_R        4229
+     AOI321xp33_ASAP7_75t_R         22
+     AOI32xp33_ASAP7_75t_R         933
+     AOI33xp33_ASAP7_75t_R         148
+     DFFHQNx1_ASAP7_75t_R        96890
+     HB1xp67_ASAP7_75t_R             7
+     INVx1_ASAP7_75t_R           83801
+     MAJIxp5_ASAP7_75t_R         35801
+     MAJx2_ASAP7_75t_R            9456
+     NAND2xp33_ASAP7_75t_R      115012
+     NAND3xp33_ASAP7_75t_R       26349
+     NAND4xp25_ASAP7_75t_R       14555
+     NAND5xp2_ASAP7_75t_R         3899
+     NOR2xp33_ASAP7_75t_R        90393
+     NOR3xp33_ASAP7_75t_R        17179
+     NOR4xp25_ASAP7_75t_R         8802
+     NOR5xp2_ASAP7_75t_R          1703
+     O2A1O1Ixp33_ASAP7_75t_R     22401
+     OA211x2_ASAP7_75t_R          2354
+     OA21x2_ASAP7_75t_R          11357
+     OA222x2_ASAP7_75t_R           597
+     OA22x2_ASAP7_75t_R            830
+     OA31x2_ASAP7_75t_R             57
+     OA33x2_ASAP7_75t_R             30
+     OAI211xp5_ASAP7_75t_R       26711
+     OAI21xp33_ASAP7_75t_R      142841
+     OAI221xp5_ASAP7_75t_R        6275
+     OAI222xp33_ASAP7_75t_R        843
+     OAI22xp33_ASAP7_75t_R       10852
+     OAI311xp33_ASAP7_75t_R       2522
+     OAI31xp33_ASAP7_75t_R        4485
+     OAI321xp33_ASAP7_75t_R        101
+     OAI32xp33_ASAP7_75t_R         841
+     OAI33xp33_ASAP7_75t_R          10
+     OR2x2_ASAP7_75t_R           24170
+     OR3x1_ASAP7_75t_R           13440
+     OR4x1_ASAP7_75t_R            5068
+     OR5x1_ASAP7_75t_R             425
+     XNOR2xp5_ASAP7_75t_R       105782
+     XOR2xp5_ASAP7_75t_R         55228
+     mem_0_ext                       2
+     mem_ext                         4
+
+   Chip area for top module '\Gemmini': 114195.560940
+

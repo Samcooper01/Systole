@@ -1,0 +1,47 @@
+diff --git a/src/main/scala/gemmini/DMA.scala b/src/main/scala/gemmini/DMA.scala
+index 5b91185..cca2feb 100644
+--- a/src/main/scala/gemmini/DMA.scala
++++ b/src/main/scala/gemmini/DMA.scala
+@@ -283,7 +283,9 @@ class StreamReaderCore[T <: Data, U <: Data, V <: Data](config: GemminiArrayConf
+       // when (send_size >= bytesLeft) {
+       when (read_bytes_read >= bytesLeft) {
+         // We're done with this request at this point
+-        state_machine_ready_for_req := true.B
++        // Systole (patch 0015): the same-cycle early ready put the byte-counter subtract and compare in
++        // front of the request register's 2048-bit load enable (the Scratchpad shell's wall, 2026-10-06)
++        if (!config.dma_registered_ready) state_machine_ready_for_req := true.B
+         state := s_idle
+       }
+     }
+@@ -350,7 +352,8 @@ class StreamWriteRequest(val dataWidth: Int, val maxBytes: Int)(implicit p: Para
+ 
+ class StreamWriter[T <: Data: Arithmetic](nXacts: Int, beatBits: Int, maxBytes: Int, dataWidth: Int, aligned_to: Int,
+                                           inputType: T, block_cols: Int, use_tlb_register_filter: Boolean,
+-                                          use_firesim_simulation_counters: Boolean)
++                                          use_firesim_simulation_counters: Boolean,
++                                          registered_ready: Boolean = false)
+                   (implicit p: Parameters) extends LazyModule {
+   val node = TLClientNode(Seq(TLMasterPortParameters.v1(Seq(TLClientParameters(
+     name = "stream-writer", sourceId = IdRange(0, nXacts))))))
+@@ -568,7 +571,9 @@ class StreamWriter[T <: Data: Arithmetic](nXacts: Int, beatBits: Int, maxBytes:
+         when (write_beats === 1.U) {
+           when (bytes_written_this_beat >= bytesLeft) {
+             // We're done with this request at this point
+-            state_machine_ready_for_req := true.B
++            // Systole (patch 0015): the same-cycle early ready put the byte-counter subtract and compare in
++            // front of the request register's 2048-bit load enable (the Scratchpad shell's wall, 2026-10-06)
++            if (!registered_ready) state_machine_ready_for_req := true.B
+             state := s_idle
+           }
+         }.otherwise {
+@@ -583,7 +588,9 @@ class StreamWriter[T <: Data: Arithmetic](nXacts: Int, beatBits: Int, maxBytes:
+         when (beatsLeft === 1.U) {
+           when (bytes_written_this_beat >= bytesLeft) {
+             // We're done with this request at this point
+-            state_machine_ready_for_req := true.B
++            // Systole (patch 0015): the same-cycle early ready put the byte-counter subtract and compare in
++            // front of the request register's 2048-bit load enable (the Scratchpad shell's wall, 2026-10-06)
++            if (!registered_ready) state_machine_ready_for_req := true.B
+             state := s_idle
+           }.otherwise {
+             state := s_writing_new_block

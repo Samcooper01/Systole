@@ -1,0 +1,2 @@
+runtest.sh: line 9: 790056 Killed                  $SIM +permissive +dramsim +dramsim_ini_dir=$INI +max-cycles=$MAXC +permissive-off $ELF < /dev/null > $OUT 2>&1
+[mvin_mvout_acc] exit=137 :: 

@@ -1,0 +1,2 @@
+check_pin_access: AccumulatorSubsystem: 1 instances x 11517 pins = 11517 checked; 1 NOT accessible
+  FAIL acc_subsystem/_acc_scale_unit_io_out_bits_full_data_3_11_bits[5] (M4): UP=child OBS M5 | DOWN=ok (7/14 windows) | APPR=ok

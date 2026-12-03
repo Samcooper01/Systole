@@ -1,0 +1,2 @@
+532 ports renamed (532 buses); e.g. [('n1', 'n217'), ('n10', 'n240'), ('n100', 'n400')]
+new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0

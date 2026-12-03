@@ -1,0 +1,13 @@
+# Systole: the tokenize stage. Raw text becomes a list of token numbers (integers).
+# Stage 1 of the inference loop.
+# render:  d2 tokenize.d2 tokenize.svg
+direction: down
+
+text: "raw text\n\"what's the capital of france\"" {shape: text}
+pretok: "pre-tokenize\nsplit the text into word-level chunks"
+bpe: "byte-pair encoding\nmerge characters into subword tokens\nusing the learned merge table"
+lookup: "vocabulary lookup\neach subword token maps to its integer number"
+special: "add special tokens\n(such as a start-of-sequence marker)"
+ids: "token numbers (integers)\n3923, 885, 262, 5347, 286, 8085" {shape: text}
+
+text -> pretok -> bpe -> lookup -> special -> ids

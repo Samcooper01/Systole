@@ -1,0 +1,45 @@
+OpenSTA 2.3.1 4f13a213e1 Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: io_in_control_propagate (input port clocked by clk)
+Endpoint: io_out_c_bits[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 v input external delay
+   0.0000    0.0000 v io_in_control_propagate (in)
+  77.0259   77.0259 ^ _2380_/Y (INVx1_ASAP7_75t_R)
+  29.9402  106.9661 v _2848_/Y (AOI211xp5_ASAP7_75t_R)
+ 112.3526  219.3186 ^ _2849_/Y (AOI21xp33_ASAP7_75t_R)
+  45.8316  265.1502 v _2888_/Y (OAI21xp33_ASAP7_75t_R)
+  32.8390  297.9893 ^ _2984_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+  17.4526  315.4418 v _2989_/Y (AOI211xp5_ASAP7_75t_R)
+  40.0102  355.4521 ^ _2990_/Y (AOI21xp33_ASAP7_75t_R)
+  14.3791  369.8312 v _3148_/Y (OAI21xp33_ASAP7_75t_R)
+   0.0000  369.8312 v io_out_c_bits[2] (out)
+           369.8312   data arrival time
+
+1000.0000 1000.0000   clock clk (rise edge)
+   0.0000 1000.0000   clock network delay (ideal)
+   0.0000 1000.0000   clock reconvergence pessimism
+   0.0000 1000.0000   output external delay
+          1000.0000   data required time
+-------------------------------------------------------------
+          1000.0000   data required time
+          -369.8312   data arrival time
+-------------------------------------------------------------
+           630.1688   slack (MET)
+
+
+===================== SUMMARY =====================
+WORST_SLACK_PS  630.17
+MIN_PERIOD_PS   369.83
+FMAX_GHZ        2.704
+==================================================

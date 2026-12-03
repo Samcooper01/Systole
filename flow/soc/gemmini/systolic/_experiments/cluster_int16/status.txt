@@ -1,0 +1,16 @@
+[2026-09-19 13:51:59] === INT C2 16x16 TILE harden RESTART from route (SKIP_INCREMENTAL_REPAIR=1; synth/floorplan/place/cts kept) ===
+[2026-09-19 13:51:59] >> make route
+[2026-09-19 13:58:34]    route -> 0
+[2026-09-19 13:58:34] === ROUTE OK ===
+[2026-09-19 13:58:34] >> make finish
+[2026-09-19 13:59:28]    finish -> 2
+[2026-09-19 13:59:28] finish nonzero
+[2026-09-19 13:59:28]    FMAX(SS): core_clock period_min = 1562.30 fmax = 640.08
+[2026-09-19 13:59:28]    DRC: 4
+[2026-09-19 13:59:28] === INT C2 DONE ===
+[2026-09-19 13:59:37] generate_abstract -> 0
+[2026-09-19 13:59:39] detailed_abstract -> 0
+[2026-09-19 14:05:30] carve: carve_pin_obs: PEClusterInt16.lef: 1921 pins; same-layer carves + 3842 adjacent-layer via landings (0 fully covered by real metal); 7092 OBS rects split; real-metal DEF read
+[2026-09-19 14:05:30] C2 abstract pins off-grid: 0/1920
+[2026-09-19 14:05:30] LAUNCHED C3 (64x64) pid 4033468 with 17g available
+[2026-09-19 14:05:30] === C2 ABSTRACT CHAIN DONE ===

@@ -1,0 +1,20 @@
+10:46 PM NIGHT 0027 START: waiting for the 0027 elaboration
+10:46 PM partition (timestamps kept for unchanged files)
+1596 ports (673 inputs, 923 outputs)
+changed: /home/sam/Geetus2.0/Systole/rtl/patches/0010-scratchpad-partition/AccumulatorSubsystem.v
+changed: /home/sam/Geetus2.0/Systole/rtl/patches/0010-scratchpad-partition/AccumulatorSubsystem_bb.v
+changed: /home/sam/Geetus2.0/Systole/rtl/patches/0010-scratchpad-partition/Scratchpad_partitioned.v
+changed: /home/sam/Geetus2.0/Systole/rtl/patches/0010-scratchpad-partition/Scratchpad_shell.v
+PARTITION KEEP_TS: 3 unchanged (timestamps restored), 4 changed; rc=0
+boundary internal pins identical: True (2001)
+MACRO SAME
+10:50 PM fake v7 for the current names
+ss: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+tt: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+ff: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+BUDGET pins 11124 (registered 9015); harder than the old macro: 2532 pins, worst +658 ps; registered pins the parent still needs more than the promise on: 4
+BUDGET pins 11124 (registered 9015); harder than the old macro: 2404 pins, worst +658 ps; registered pins the parent still needs more than the promise on: 294
+signature: 1596 ports
+10:53 PM wp21 waits for wp20 to finish (memory: the macro route is running)
+10:53 PM wp21
+12:48 AM NIGHT 0027 DONE (wp21 rc=0)

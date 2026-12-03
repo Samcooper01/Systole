@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systole Mesh - Tile Pin Verification</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0f1115; color:#e6e6e6;
+         font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:22px 26px; border-bottom:1px solid #232833; background:#141824; }
+  h1 { margin:0 0 4px; font-size:20px; }
+  .sub { color:#9aa4b2; font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:22px 26px 60px; }
+  section { margin:30px 0; }
+  h2 { font-size:16px; margin:0 0 6px; color:#cdd6e4; }
+  p.cap { color:#9aa4b2; font-size:13px; margin:0 0 12px; max-width:820px; }
+  figure { margin:0; background:#141824; border:1px solid #232833; border-radius:8px;
+           padding:12px; overflow-x:auto; }
+  img { display:block; max-width:100%; height:auto; border-radius:4px; }
+  .ok { color:#5fd08a; font-weight:600; }
+  .warn { color:#e0b64f; }
+  code { background:#1c2230; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  footer { color:#6b7482; font-size:12px; padding:20px 26px; border-top:1px solid #232833; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Systole Mesh - Tile Pin Verification</h1>
+  <div class="sub">128x128 systolic array (8x8 grid of 64 sixteen-wide Tiles) - ASAP7 (Arizona State University 7nm predictive Process Design Kit) flow</div>
+  <div class="sub" style="margin-top:8px"><a href="macro-status.html" style="color:#7fb2ff">Macro status monitor -&gt;</a></div>
+</header>
+<main>
+
+  <section>
+    <h2>Tile pins - corrected</h2>
+    <p class="cap">
+      All 1632 datapath pins on the correct edge, snapped to the M4 (Metal 4) / M5 (Metal 5) track grid,
+      with landing pads whose long axis points inward. Outputs on TOP / RIGHT, inputs on BOTTOM / LEFT.
+      <span class="ok">Verified: 1632/1632 on the right side, 816/816 abutment nets aligned per index.</span>
+    </p>
+    <figure><img src="Tile/tile_pins_check.png" alt="Tile pins corrected"></figure>
+  </section>
+
+  <section>
+    <h2>Mesh grid placement (8x8)</h2>
+    <p class="cap">
+      Hand-placed logical Tile (i,j) into physical grid slot (i,j) so systolic neighbors abut.
+      The automatic macro placer scattered them, which exploded timing-driven placement.
+    </p>
+    <figure><img src="mesh_floorplan_grid.png" alt="Mesh 8x8 grid placement"></figure>
+  </section>
+
+  <section>
+    <h2>Inter-tile abutment (2x2, from the real database)</h2>
+    <p class="cap">
+      Every inter-tile connection collapses to a 40um wire across the channel, taken from the hardened
+      placement database (not a mock-up).
+    </p>
+    <figure><img src="mesh_pin_alignment_actual.png" alt="2x2 mesh pin alignment from real DB"></figure>
+  </section>
+
+  <section>
+    <h2>Reference images</h2>
+    <p class="cap">Earlier renders kept for comparison.</p>
+    <figure style="margin-bottom:14px"><img src="mesh_floorplan.png" alt="Mesh floorplan (scattered)"></figure>
+    <figure style="margin-bottom:14px"><img src="mesh_pin_alignment.png" alt="Mesh pin alignment (planned)"></figure>
+    <figure><img src="tile_pin_alignment.png" alt="Single tile pin alignment"></figure>
+  </section>
+
+</main>
+<footer>
+  Served locally by python http.server. Status: pins fixed and verified; a clean Tile route to confirm
+  DRT-0074 (no access point) is cleared is still pending.
+</footer>
+</body>
+</html>

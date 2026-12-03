@@ -1,0 +1,9 @@
+# Generated ORFS outputs at ANY depth (WORK_HOME points at each block folder).
+results/
+reports/
+logs/
+objects/
+# per-block logs, summaries, stale intermediates
+logs_*.txt
+*.log
+overnight_summary.txt

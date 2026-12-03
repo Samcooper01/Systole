@@ -1,0 +1,8 @@
+10-07_08:22 lat6 elab start
+10-07_08:23 lat6 elab end rc=0
+10-07_08:23 lat6 build start
+10-07_08:26 lat6 build end rc=0
+10-07_08:26 lat6 checks start (~85 min)
+10-07_09:41 VERIFY LAT6 scale_check: IDENTICAL to stock (3116 words)
+10-07_09:41 VERIFY LAT6 acc_accumulate_check: IDENTICAL to stock (1548 words)
+10-07_09:41 VERIFY LAT6 PASSED

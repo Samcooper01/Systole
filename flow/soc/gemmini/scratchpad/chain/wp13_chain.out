@@ -1,0 +1,47 @@
+02:40 PM regen + repartition
+collateral closure: 88 files
+5 refreshed, 0 added; full list 105 files
+patch 0007 applied to BeatMerger.sv
+patch 0007 re-applied to BeatMerger.sv and re-proven
+1601 ports (678 inputs, 923 outputs)
+macro closure: 36 files; staged pieces: 4
+shell closure: 52 files; queues left in shell: 0
+submodules: 0 old, 0 new, 0 differ
+top instances identical: True (8)
+boundary internal pins identical: True (2147)
+MACRO SAME
+02:43 PM macro unchanged; matching the fake macro's timing models to the boundary names
+ss: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+tt: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+ff: new netlist pins without a lib pin: 0; lib pins not in the new netlist: 0
+pins per edge: {'L': 4662, 'R': 2405, 'T': 0, 'B': 4449} (capacity 7158)
+02:44 PM the half-rate region on the shell closure
+hr_region: 15 instances, 24 module types in the region (20 gated, 25 clocked blocks), 21 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+02:44 PM synthesis + floorplan (full clean: the shell RTL changed)
+HALF RATE REGION acc_dma_out_: 6172 registers
+HALF RATE REGION dma_read_pipe: 1025 registers
+HALF RATE REGION dma_read_pipe_1: 1025 registers
+HALF RATE REGION dma_read_pipe_2: 1025 registers
+HALF RATE REGION dma_read_pipe_3: 1025 registers
+HALF RATE REGION mvin_rep_out_: 2367 registers
+HALF RATE REGION mvin_scale_acc_out_: 4691 registers
+HALF RATE REGION mvin_scale_pixel_repeater: 1193 registers
+HALF RATE REGION read_issue_q: 485 registers
+HALF RATE REGION reader: 5506 registers
+HALF RATE REGION reader_resp_: 4824 registers
+HALF RATE REGION write_dispatch_q_q: 641 registers
+HALF RATE REGION write_issue_q: 381 registers
+HALF RATE REGION write_norm_q: 962 registers
+HALF RATE REGION write_scale_q: 962 registers
+HALF RATE REGION writer: 3493 registers
+HALF RATE REGION writer_req_q: 4429 registers
+HALF RATE REGION zero_writer: 55 registers
+HALF RATE REGION zero_writer_pixel_repeater: 176 registers
+HALF RATE REGION zero_writer_rep_out_: 328 registers
+HALF RATE REGION total: 40765 registers
+HALF RATE CROSSING bank write registers: 4652
+03:06 PM synthesis + floorplan ok; three placement seeds side by side
+03:06 PM seed 1 launched (pid 1391283)
+03:08 PM seed 2 launched (pid 1392810)
+03:10 PM seed 3 launched (pid 1394399)
+03:12 PM CHAIN DONE (seeds running; results in wp13_s<seed>_result.log)

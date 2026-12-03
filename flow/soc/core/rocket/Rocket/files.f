@@ -1,0 +1,12 @@
+/home/sam/Geetus2.0/Systole/rtl/sim/plusarg_reader.v
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/Arbiter3_LLWB.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/BreakpointUnit.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/CSRFile.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/EarlyVectorDecode.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/IBuf.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/MulDiv_1.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/PlusArgTimeout.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/RVCExpander.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/Rocket.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/RocketALU.sv
+/home/sam/Geetus2.0/Systole/rtl/soc/core/rocket/rf_31x64.sv

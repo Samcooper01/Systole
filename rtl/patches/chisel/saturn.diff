@@ -1,0 +1,989 @@
+diff --git a/src/main/scala/backend/ExecuteSequencer.scala b/src/main/scala/backend/ExecuteSequencer.scala
+index d9d599a..45db3d3 100644
+--- a/src/main/scala/backend/ExecuteSequencer.scala
++++ b/src/main/scala/backend/ExecuteSequencer.scala
+@@ -67,14 +67,34 @@ class ExecuteSequencer(supported_insns: Seq[VectorInstruction], maxPipeDepth: In
+   val acc_fold  = Reg(Bool())
+   val acc_fold_id = Reg(UInt(log2Ceil(dLenB).W))
+ 
+-  val compress = inst.opmf6 === OPMFunct6.compress && usesCompress.B
++  // Systole: the element-group ids of the operand reads and of the destination write are
++  // registered. They are pure functions of the sequencer state (vector register number, element
++  // index, element width), so they are computed for the next element group when the state
++  // advances (at dispatch and at each issue) instead of from the element index every cycle. They
++  // used to sit at the head of the issue decision: element index -> shift by the element width ->
++  // add -> one-hot decode -> hazard mask AND and OR-reduce -> issue valid -> everything the issue
++  // valid gates (the register-file read requests, the slide-buffer pop and its counter, the
++  // execution unit's stage-0 registers). The vector-indexed gather's element group is carried by
++  // the gather buffer (GatherUnit) since it depends on the gathered index.
++  val rvs1_eg  = Reg(UInt(log2Ceil(egsTotal).W))
++  val rvs2_eg  = Reg(UInt(log2Ceil(egsTotal).W)) // element-indexed or scalar-indexed read
++  val rvd_eg   = Reg(UInt(log2Ceil(egsTotal).W))
++  val rvm_eg   = Reg(UInt(log2Ceil(egsTotal).W))
++  val wvd_eg_r = Reg(UInt(log2Ceil(egsTotal).W))
++  def egT(x: UInt) = x.pad(log2Ceil(egsTotal))(log2Ceil(egsTotal)-1, 0)
++
++  // Systole: the decodes below are static for the life of the instruction; they are registered at
++  // dispatch instead of decoded from the instruction register every cycle. They select the
++  // register-file element groups, so the decode sat at the head of the read path
++  // (instruction register -> decode -> element-group mux -> crossbar -> bank -> operand register).
++  val compress   = Reg(Bool())
++  val uscalar    = Reg(UInt(64.W))
++  val sscalar    = Reg(UInt(64.W))
++  val rgather    = Reg(Bool())
++  val rgather_ix = Reg(Bool())
++  val rgather_v  = Reg(Bool())
+   val acc_copy = (vd_eew === 3.U && (dLenB == 8).B) || elementwise
+   val acc_last = acc_fold_id + 1.U === log2Ceil(dLenB).U - vd_eew || acc_copy
+-  val uscalar  = Mux(inst.funct3(2), inst.rs1_data, inst.imm5)
+-  val sscalar  = Mux(inst.funct3(2), inst.rs1_data, inst.imm5_sext)
+-  val rgather    = inst.opif6 === OPIFunct6.rgather && usesPerm.B
+-  val rgather_ix = rgather && inst.funct3.isOneOf(OPIVX, OPIVI)
+-  val rgather_v  = rgather && inst.funct3.isOneOf(OPIVV)
+   val renv1    = inst.renv1 && !inst.reduction
+   val renv2    = Mux(rgather_ix, head, inst.renv2) && (!inst.reduction || !acc_fold)
+   val renvd    = inst.renvd && usesRvd.B
+@@ -89,6 +109,13 @@ class ExecuteSequencer(supported_insns: Seq[VectorInstruction], maxPipeDepth: In
+ 
+   when (io.dis.fire) {
+     val dis_inst = io.dis.bits
++    compress   := dis_inst.opmf6 === OPMFunct6.compress && usesCompress.B
++    uscalar    := Mux(dis_inst.funct3(2), dis_inst.rs1_data, dis_inst.imm5)
++    sscalar    := Mux(dis_inst.funct3(2), dis_inst.rs1_data, dis_inst.imm5_sext)
++    rgather    := dis_inst.opif6 === OPIFunct6.rgather && usesPerm.B
++    val dis_rgather_ix = dis_inst.opif6 === OPIFunct6.rgather && usesPerm.B && dis_inst.funct3.isOneOf(OPIVX, OPIVI)
++    rgather_ix := dis_rgather_ix
++    rgather_v  := dis_inst.opif6 === OPIFunct6.rgather && usesPerm.B && dis_inst.funct3.isOneOf(OPIVV)
+ 
+     val dis_ctrl = Wire(new VectorDecodedControl(supported_insns, Seq(
+       SetsWMask, UsesGatherUnit, Elementwise, UsesNarrowingSext, ZextImm5,
+@@ -159,6 +186,13 @@ class ExecuteSequencer(supported_insns: Seq[VectorInstruction], maxPipeDepth: In
+     incr_eew      := dis_incr_eew
+     next_eidx     := get_next_eidx(dis_eff_vl, 0.U, dis_incr_eew, 0.U, dis_increments_as_mask, dis_ctrl.bool(Elementwise), dLen)
+     increments_as_mask := dis_increments_as_mask
++    rvs1_eg  := egT(getEgId(dis_inst.rs1, 0.U, dis_vs1_eew, dis_inst.reads_vs1_mask))
++    rvs2_eg  := egT(Mux(dis_rgather_ix,
++      getEgId(dis_inst.rs2, dis_uscalar, dis_vs2_eew, false.B),
++      getEgId(dis_inst.rs2, 0.U, dis_vs2_eew, dis_inst.reads_vs2_mask)))
++    rvd_eg   := egT(getEgId(dis_inst.rd, 0.U, dis_vs3_eew, false.B))
++    rvm_eg   := egT(getEgId(0.U, 0.U, 0.U, true.B))
++    wvd_eg_r := egT(getEgId(dis_inst.rd, 0.U, dis_vd_eew, dis_inst.writes_mask))
+ 
+     when (dis_mvnrr) {
+       dis_eff_vl := ((vLen/8).U >> dis_inst.vconfig.vtype.vsew) << dis_inst.emul
+@@ -209,16 +243,27 @@ class ExecuteSequencer(supported_insns: Seq[VectorInstruction], maxPipeDepth: In
+   val war_hazard = (vd_write_oh & io.older_reads) =/= 0.U
+   val data_hazard = raw_hazard || waw_hazard || war_hazard
+ 
+-  val rgatherv_e0_eidx = io.vgu.gather_eidx.bits
++  val rgatherv_e0_eidx = io.vgu.gather_eidx.bits.eidx
+   val rgather_eidx = Mux(rgather_ix, uscalar, rgatherv_e0_eidx)
+   val rgather_zero = rgather_eidx >= inst.vconfig.vtype.vlMax
+-  io.rvs1.bits.eg := getEgId(inst.rs1, eidx     , vs1_eew, inst.reads_vs1_mask)
+-  io.rvs2.bits.eg := Mux(rgather || rgatherei16,
+-    getEgId(inst.rs2, rgather_eidx, vs2_eew, false.B),
+-    getEgId(inst.rs2, eidx        , vs2_eew, inst.reads_vs2_mask)
+-  )
+-  io.rvd.bits.eg  := getEgId(inst.rd , eidx     , vs3_eew, false.B)
+-  io.rvm.bits.eg  := getEgId(0.U     , eidx     , 0.U    , true.B)
++  io.rvs1.bits.eg := rvs1_eg
++  io.rvs2.bits.eg := Mux(rgather_v || rgatherei16, io.vgu.gather_eidx.bits.eg, rvs2_eg)
++  io.rvd.bits.eg  := rvd_eg
++  io.rvm.bits.eg  := rvm_eg
++
++  // simulation-only check that the registered element groups match the per-cycle derivation
++  when (valid) {
++    assert(rvs1_eg === egT(getEgId(inst.rs1, eidx, vs1_eew, inst.reads_vs1_mask)), "rvs1_eg")
++    assert(rvs2_eg === egT(Mux(rgather_ix,
++      getEgId(inst.rs2, uscalar, vs2_eew, false.B),
++      getEgId(inst.rs2, eidx, vs2_eew, inst.reads_vs2_mask))), "rvs2_eg")
++    assert(rvd_eg  === egT(getEgId(inst.rd, eidx, vs3_eew, false.B)), "rvd_eg")
++    assert(rvm_eg  === egT(getEgId(0.U, eidx, 0.U, true.B)), "rvm_eg")
++    assert(wvd_eg_r === egT(getEgId(inst.rd, Mux(inst.reduction, 0.U, eidx), vd_eew, inst.writes_mask)), "wvd_eg")
++    when ((rgather_v || rgatherei16) && io.vgu.gather_eidx.valid) {
++      assert(io.vgu.gather_eidx.bits.eg === egT(getEgId(inst.rs2, rgatherv_e0_eidx, vs2_eew, false.B)), "gather_eg")
++    }
++  }
+ 
+   io.rvs1.valid := valid && renv1
+   io.rvs2.valid := valid && renv2
+@@ -237,10 +282,12 @@ class ExecuteSequencer(supported_insns: Seq[VectorInstruction], maxPipeDepth: In
+   exu_scheduler.io.reqs(0).fire := io.iss.fire
+   exu_scheduler.io.reqs(0).depth := pipe_stages
+ 
+-  val wvd_eg = getEgId(inst.rd, Mux(inst.reduction, 0.U, eidx), vd_eew, inst.writes_mask)
++  val wvd_eg = wvd_eg_r
+   io.pipe_write_req.request := valid && pipelined && exu_scheduler.io.reqs(0).available
+   io.pipe_write_req.bank_sel := (if (vrfBankBits == 0) 1.U else UIntToOH(wvd_eg(vrfBankBits-1,0)))
+-  io.pipe_write_req.pipe_depth := pipe_stages
++  // Systole: the register-file write lands one cycle after the unit's write stage (ExecutionUnit's
++  // write-back register), so the port is reserved one cycle later
++  io.pipe_write_req.pipe_depth := pipe_stages +& 1.U
+   io.pipe_write_req.oldest := oldest
+   io.pipe_write_req.fire := io.iss.fire
+ 
+@@ -360,6 +407,13 @@ class ExecuteSequencer(supported_insns: Seq[VectorInstruction], maxPipeDepth: In
+     val next_next_eidx = get_next_eidx(eff_vl, next_eidx, incr_eew, 0.U, increments_as_mask, elementwise, dLen)
+     next_eidx := next_next_eidx
+ 
++    val next_eidx_t = next_eidx(log2Ceil(maxVLMax)-1, 0) // the value eidx takes
++    rvs1_eg  := egT(getEgId(inst.rs1, next_eidx_t, vs1_eew, inst.reads_vs1_mask))
++    when (!rgather_ix) { rvs2_eg := egT(getEgId(inst.rs2, next_eidx_t, vs2_eew, inst.reads_vs2_mask)) }
++    rvd_eg   := egT(getEgId(inst.rd, next_eidx_t, vs3_eew, false.B))
++    rvm_eg   := egT(getEgId(0.U, next_eidx_t, 0.U, true.B))
++    wvd_eg_r := egT(getEgId(inst.rd, Mux(inst.reduction, 0.U, next_eidx_t), vd_eew, inst.writes_mask))
++
+     if (usesAcc) {
+       when (eidx_tail) { acc_fold := true.B }
+       when (acc_fold) { acc_fold_id := acc_fold_id + 1.U }
+diff --git a/src/main/scala/backend/GatherUnit.scala b/src/main/scala/backend/GatherUnit.scala
+index 01fb281..53e90d3 100644
+--- a/src/main/scala/backend/GatherUnit.scala
++++ b/src/main/scala/backend/GatherUnit.scala
+@@ -20,11 +20,19 @@ class GatherOp(implicit p: Parameters) extends CoreBundle()(p) with HasVectorPar
+   val src_eg = UInt(log2Ceil(egsTotal).W)
+ }
+ 
++// Systole: the gather buffer carries the element group of the gathered element in the data vector
++// next to the index, computed once when the index is extracted, so the execute sequencer's read
++// request and hazard check start from a register (see the registered element groups there).
++class GatherIndex(implicit p: Parameters) extends CoreBundle()(p) with HasVectorParams {
++  val eidx = UInt(64.W)
++  val eg   = UInt(log2Ceil(egsTotal).W)
++}
++
+ class GatherToExecuteIO(implicit p: Parameters) extends CoreBundle()(p) with HasVectorParams {
+   val slide_req = Flipped(Decoupled(new CompactorReq(dLenB)))
+   val slide_data = Output(UInt(dLen.W))
+ 
+-  val gather_eidx = Decoupled(UInt(64.W))
++  val gather_eidx = Decoupled(new GatherIndex)
+ }
+ 
+ class GatherUnit(implicit p: Parameters) extends CoreModule()(p) with HasVectorParams {
+@@ -35,7 +43,7 @@ class GatherUnit(implicit p: Parameters) extends CoreModule()(p) with HasVectorP
+ 
+   val q = Module(new DCEQueue(new SpecialMicroOpWithData, 2))
+   val slide_buffer = Module(new Compactor(dLenB, dLenB, UInt(8.W), false))
+-  val eidx_buffer = Module(new Queue(UInt(64.W), 2))
++  val eidx_buffer = Module(new Queue(new GatherIndex, 2))
+ 
+   io.vps.ready := q.io.enq.ready
+   q.io.enq.valid := io.vps.valid && !io.vps.bits.vmu
+@@ -52,7 +60,9 @@ class GatherUnit(implicit p: Parameters) extends CoreModule()(p) with HasVectorP
+   slide_buffer.io.push_data := q.io.deq.bits.rvs2_data.asTypeOf(Vec(dLenB, UInt(8.W)))
+ 
+   eidx_buffer.io.enq.valid := q.io.deq.valid && !q.io.deq.bits.slide
+-  eidx_buffer.io.enq.bits := extractElem(q.io.deq.bits.rvs2_data, q.io.deq.bits.rvs2_eew, q.io.deq.bits.eidx)
++  val gather_index = extractElem(q.io.deq.bits.rvs2_data, q.io.deq.bits.rvs2_eew, q.io.deq.bits.eidx)
++  eidx_buffer.io.enq.bits.eidx := gather_index
++  eidx_buffer.io.enq.bits.eg   := getEgId(q.io.deq.bits.gather_vreg, gather_index, q.io.deq.bits.sew, false.B)
+ 
+   slide_buffer.io.pop <> io.vxs.slide_req
+   io.vxs.slide_data := slide_buffer.io.pop_data.asUInt
+diff --git a/src/main/scala/backend/RegisterAccess.scala b/src/main/scala/backend/RegisterAccess.scala
+index c73667a..c11fbe0 100644
+--- a/src/main/scala/backend/RegisterAccess.scala
++++ b/src/main/scala/backend/RegisterAccess.scala
+@@ -38,16 +38,20 @@ class RegisterAccess(exSeqs: Int, maxExuDepth: Int)(implicit p: Parameters) exte
+     val load_write = Flipped(Decoupled(new VectorWrite(dLen)))
+   })
+ 
+-  // 3R1W banks
+-  //  read0 arbitrates between <- [vxs-rs1], vmu-index
+-  //  read1 arbitrates between <- [vxs-rs2], frontend-index
+-  //  read2 arbitrates between <- [vxs-rs3], vss-vrd
+-
+-  // Mask read arbitrates between <- [vxs], vls, vss, vps, frontend-mask
++  // Systole: the execute sequencers get dedicated read ports (data 0..2, mask 0); the other readers
++  // (permute / reduction sequencer, frontend index and mask reads, store data reads, load mask
++  // reads) get their own ports (data 3..5, mask 1). The banks used to arbitrate each execute read
++  // against one of those, whose request is decoded late in the cycle, so the execute sequencer's
++  // grant, and with it its whole operand read, waited for the other requester. Three more 32:1 read
++  // muxes per bank; no protocol change anywhere.
++  //  read0 <- [vxs-rs1]   read3 <- vps-rvs2
++  //  read1 <- [vxs-rs2]   read4 <- frontend-index
++  //  read2 <- [vxs-rs3]   read5 <- vss-vrd
++  //  mask0 <- [vxs]       mask1 <- vls, vss, vps, frontend-mask
+ 
+   val vrf = Module(new RegisterFile(
+-    reads = Seq(1 + exSeqs, 1 + exSeqs, 1 + exSeqs),
+-    maskReads = Seq(4 + exSeqs),
++    reads = Seq(exSeqs, exSeqs, exSeqs, 1, 1, 1),
++    maskReads = Seq(exSeqs, 4),
+     pipeWrites = exSeqs,
+     llWrites = exSeqs + 2, // load + reset
+     maxExuDepth
+@@ -80,14 +84,14 @@ class RegisterAccess(exSeqs: Int, maxExuDepth: Int)(implicit p: Parameters) exte
+     vrf.io.mask_read(0)(i) <> io.vxs(i).rvm
+   }
+ 
+-  vrf.io.read(0)(exSeqs) <> io.vps.rvs2
+-  vrf.io.read(1)(exSeqs) <> io.frontend.rindex
+-  vrf.io.read(2)(exSeqs) <> io.vss.rvd
++  vrf.io.read(3)(0) <> io.vps.rvs2
++  vrf.io.read(4)(0) <> io.frontend.rindex
++  vrf.io.read(5)(0) <> io.vss.rvd
+ 
+-  vrf.io.mask_read(0)(exSeqs)   <> io.vls.rvm
+-  vrf.io.mask_read(0)(exSeqs+1) <> io.vss.rvm
+-  vrf.io.mask_read(0)(exSeqs+2) <> io.vps.rvm
+-  vrf.io.mask_read(0)(exSeqs+3) <> io.frontend.rmask
++  vrf.io.mask_read(1)(0) <> io.vls.rvm
++  vrf.io.mask_read(1)(1) <> io.vss.rvm
++  vrf.io.mask_read(1)(2) <> io.vps.rvm
++  vrf.io.mask_read(1)(3) <> io.frontend.rmask
+ 
+   when (resetting) {
+     io.vls.rvm.req.ready := false.B
+diff --git a/src/main/scala/backend/RegisterFile.scala b/src/main/scala/backend/RegisterFile.scala
+index 6bae62f..11a4843 100644
+--- a/src/main/scala/backend/RegisterFile.scala
++++ b/src/main/scala/backend/RegisterFile.scala
+@@ -78,21 +78,22 @@ class RegisterFileBank(reads: Int, maskReads: Int, rows: Int, maskRows: Int)(imp
+   val write = WireInit(io.write)
+   io.ll_write.ready := false.B
+   if (vParams.vrfHiccupBuffer) {
+-    when (!io.write.valid) { // drain hiccup buffer
+-      write.valid := ll_write_valid || io.ll_write.valid
+-      write.bits := Mux(ll_write_valid, ll_write_bits, io.ll_write.bits)
++    // Systole: a late (load / iterative) write always passes through the buffer register and lands
++    // one cycle later; it used to be written straight from the load sequencer's combinational path
++    // when no pipelined write was pending, which made the load data path, the arbiters and the
++    // register-file write one cycle. The buffer accepts when it is empty or drains this cycle, and
++    // the read ports already stall on the element group it holds, so ordering is unchanged.
++    val drain = !io.write.valid && ll_write_valid
++    when (drain) {
++      write.valid := true.B
++      write.bits := ll_write_bits
++    }
++    io.ll_write.ready := !ll_write_valid || drain
++    when (io.ll_write.fire) {
++      ll_write_valid := true.B
++      ll_write_bits := io.ll_write.bits
++    } .elsewhen (drain) {
+       ll_write_valid := false.B
+-      when (io.ll_write.valid && ll_write_valid) {
+-        ll_write_valid := true.B
+-        ll_write_bits := io.ll_write.bits
+-      }
+-      io.ll_write.ready := true.B
+-    } .elsewhen (!ll_write_valid) { // fill hiccup buffer
+-      when (io.ll_write.valid) {
+-        ll_write_valid := true.B
+-        ll_write_bits := io.ll_write.bits
+-      }
+-      io.ll_write.ready := true.B
+     }
+   } else {
+     when (!io.write.valid) {
+diff --git a/src/main/scala/backend/SpecialSequencer.scala b/src/main/scala/backend/SpecialSequencer.scala
+index 960c837..df55068 100644
+--- a/src/main/scala/backend/SpecialSequencer.scala
++++ b/src/main/scala/backend/SpecialSequencer.scala
+@@ -154,6 +154,7 @@ class SpecialSequencer(exu_insns: Seq[VectorInstruction])(implicit p: Parameters
+   io.iss.bits.vmu       := inst.vmu
+   io.iss.bits.tail      := tail
+   io.iss.bits.slide     := slide
++  io.iss.bits.gather_vreg := inst.rs2
+ 
+   io.acc_init := Mux1H(acc_init_sel, Seq(
+     0.U(dLen.W),
+diff --git a/src/main/scala/common/Bundles.scala b/src/main/scala/common/Bundles.scala
+index 4241dbb..d4e1849 100644
+--- a/src/main/scala/common/Bundles.scala
++++ b/src/main/scala/common/Bundles.scala
+@@ -275,6 +275,7 @@ class SpecialMicroOp(implicit p: Parameters) extends CoreBundle()(p) with HasVec
+   val vmu = Bool()
+   val vl = UInt((1+log2Ceil(maxVLMax)).W)
+   val tail = Bool()
++  val gather_vreg = UInt(5.W) // Systole: the data vector register of a gather (GatherUnit)
+ }
+ 
+ class SpecialMicroOpWithData(implicit p: Parameters) extends SpecialMicroOp {
+diff --git a/src/main/scala/common/Compactor.scala b/src/main/scala/common/Compactor.scala
+index 45120a6..2e28427 100644
+--- a/src/main/scala/common/Compactor.scala
++++ b/src/main/scala/common/Compactor.scala
+@@ -46,14 +46,22 @@ class Compactor[T <: Data](pushN: Int, popN: Int, gen: => T, forward: Boolean)(i
+   val regs = Seq.fill(pushN) { Reg(gen) }
+   val valid = (1.U << count) - 1.U
+ 
+-  push.ready := pushN.U +& Mux(io.pop.valid, io.pop.bits.count, 0.U) >= count +& push.bits.count
+-  io.pop.ready := count +& Mux(push.valid, push.bits.count, 0.U) >= io.pop.bits.count
++  // Systole: the pop request's valid and the fires arrive late (the pop valid is the execute
++  // sequencer's issue decision), so they select between precomputed sums and comparisons instead of
++  // entering the adders. Same values as before in every reachable case.
++  val push_count = push.bits.count
++  val pop_count  = io.pop.bits.count
++  push.ready   := Mux(io.pop.valid, pushN.U +& pop_count >= count +& push_count, pushN.U >= count +& push_count)
++  io.pop.ready := Mux(push.valid, count +& push_count >= pop_count, count >= pop_count)
+ 
+   val regs_shr = wshr(regs, io.pop.bits.count)
+   val valid_shr = valid >> io.pop.bits.count
+ 
++  val count_push     = count +& push_count
++  val count_pop      = count - pop_count
++  val count_push_pop = (count +& push_count) - pop_count
+   when (push.fire || io.pop.fire) {
+-    count := count +& Mux(push.fire, push.bits.count, 0.U) - Mux(io.pop.fire, io.pop.bits.count, 0.U)
++    count := Mux(io.pop.fire, Mux(push.fire, count_push_pop, count_pop), count_push)
+   }
+ 
+   val push_elems = push_data
+diff --git a/src/main/scala/exu/ExecutionUnit.scala b/src/main/scala/exu/ExecutionUnit.scala
+index 568864b..85583fd 100644
+--- a/src/main/scala/exu/ExecutionUnit.scala
++++ b/src/main/scala/exu/ExecutionUnit.scala
+@@ -17,7 +17,11 @@ class ExecutionUnit(genFUs: Seq[FunctionalUnitFactory], desc: String)(implicit p
+   val pipe_fus: Seq[(PipelinedFunctionalUnit, Int)] = fus.zipWithIndex.collect { case (f: PipelinedFunctionalUnit, i: Int) => (f, i) }
+   val iter_fus: Seq[(IterativeFunctionalUnit, Int)] = fus.zipWithIndex.collect { case (f: IterativeFunctionalUnit, i: Int) => (f, i) }
+ 
+-  val maxPipeDepth = (pipe_fus.map(_._1.depth) :+ 0).max
++  // Systole: every pipelined functional unit's write is registered before the write-select mux and
++  // the register-file write (the write-back stage below), so this unit's pipeline is one stage
++  // deeper than its deepest functional unit: that stage carries a hazard entry and the register-file
++  // write port is reserved one cycle later (ExecuteSequencer). The units themselves are unchanged.
++  val maxPipeDepth = (pipe_fus.map(_._1.depth) :+ 0).max + (if (pipe_fus.nonEmpty) 1 else 0)
+ 
+   val io = IO(new Bundle {
+     val iss = Flipped(Decoupled(new ExecuteMicroOpWithData(nFUs)))
+@@ -99,16 +103,21 @@ class ExecutionUnit(genFUs: Seq[FunctionalUnitFactory], desc: String)(implicit p
+   io.scalar_write <> scalar_write_arb.io.out
+ 
+   if (pipe_fus.size > 0) {
+-    val pipe_valids    = Seq.fill(maxPipeDepth)(RegInit(false.B))
+-    val pipe_bits      = Seq.fill(maxPipeDepth)(Reg(new ExecuteMicroOpWithData(nFUs)))
+-
++    // Systole: the units keep their own depths and see exactly the stages they always saw; the extra
++    // stage is the write-back register below (fuMaxDepth = the deepest unit, maxPipeDepth = + 1).
++    val fuMaxDepth = maxPipeDepth - 1
++    val pipe_valids    = Seq.fill(fuMaxDepth)(RegInit(false.B))
++    val pipe_bits      = Seq.fill(fuMaxDepth)(Reg(new ExecuteMicroOpWithData(nFUs)))
++
++    // (An experiment that captured these stage registers unconditionally, to take the issue-fire
++    // enable fanout off the read path, measured no better: batches 10 to 13 of 2026-09-23/24.)
+     val pipe_iss = io.iss.fire && pipe_fus.map(t => io.iss.bits.fu_sel(t._2)).orR
+     pipe_valids.head := pipe_iss
+     when (pipe_iss) {
+       pipe_bits.head      := io.iss.bits
+     }
+ 
+-    for (i <- 1 until maxPipeDepth) {
++    for (i <- 1 until fuMaxDepth) {
+       val fire = pipe_valids(i-1)
+       pipe_valids(i) := fire && pipe_bits(i-1).pipe_depth =/= (i-1).U
+       when (fire) {
+@@ -118,8 +127,12 @@ class ExecutionUnit(genFUs: Seq[FunctionalUnitFactory], desc: String)(implicit p
+     for ((fu, j) <- pipe_fus) {
+       for (i <- 0 until fu.depth) {
+         fu.io.pipe(i).valid := pipe_valids(i) && pipe_bits(i).fu_sel(j)
+-        fu.io.pipe(i).bits  := Mux(pipe_valids(i) && pipe_bits(i).fu_sel(j),
+-          pipe_bits(i), 0.U.asTypeOf(new ExecuteMicroOpWithData(nFUs)))
++        // Systole: no operand gating. The stage's micro-op is presented to every unit as it is;
++        // only `valid` selects the unit. The gating mux (`Mux(valid && fu_sel(j), bits, 0)`) put a
++        // one-bit register with a fanout of every operand bit of every unit at the head of every
++        // datapath (some 400 ps of buffering at the slow corner). A unit whose valid is low sees
++        // another unit's operands and ignores them; every unit qualifies its state on `valid`.
++        fu.io.pipe(i).bits  := pipe_bits(i)
+       }
+     }
+ 
+@@ -130,26 +143,38 @@ class ExecutionUnit(genFUs: Seq[FunctionalUnitFactory], desc: String)(implicit p
+     // Selects which of all FUs has the write
+     val write_fu_sel = pipe_fus.map { case (_, j) => Mux1H(write_pipe_sel, pipe_bits.map(_.fu_sel))(j) }
+     assert(PopCount(write_pipe_sel) <= 1.U)
+-    pipe_write := write_pipe_sel.orR
+-    when (write_pipe_sel.orR) {
+-      assert(PopCount(write_fu_sel) <= 1.U)
+-      val acc = Mux1H(write_pipe_sel, pipe_bits.map(_.acc))
+-      val tail = Mux1H(write_pipe_sel, pipe_bits.map(_.tail))
+-      val vat = Mux1H(write_pipe_sel, pipe_bits.map(_.vat))
+-      io.pipe_write.valid := Mux1H(write_fu_sel, pipe_fus.map(_._1.io.write.valid)) && (!acc || tail)
+-      io.pipe_write.bits := Mux1H(write_fu_sel, pipe_fus.map(_._1.io.write.bits))
+-      io.acc_write.valid := acc && !tail
+-      io.acc_write.bits := Mux1H(write_fu_sel, pipe_fus.map(_._1.io.write.bits))
+-      io.completed.valid := tail
+-      io.completed.bits := vat
++    when (write_pipe_sel.orR) { assert(PopCount(write_fu_sel) <= 1.U) }
++
++    // Systole: the write-back stage. Every unit's write is registered, and the selection made at the
++    // unit's own write stage is registered with it, so the unit datapath, the write-select mux and
++    // the register-file write are no longer one cycle. The register-file port is reserved one cycle
++    // later than the unit's write stage (ExecuteSequencer), and this stage carries its own hazard.
++    val fu_writes = pipe_fus.map { case (fu, _) => RegNext(fu.io.write) }
++    val wb_valid  = RegNext(write_pipe_sel.orR, false.B)
++    val wb_fu_sel = write_fu_sel.map(sel => RegNext(sel, false.B))
++    val wb_acc    = RegNext(Mux1H(write_pipe_sel, pipe_bits.map(_.acc)))
++    val wb_tail   = RegNext(Mux1H(write_pipe_sel, pipe_bits.map(_.tail)))
++    val wb_vat    = RegNext(Mux1H(write_pipe_sel, pipe_bits.map(_.vat)))
++    pipe_write := wb_valid
++    when (wb_valid) {
++      io.pipe_write.valid := Mux1H(wb_fu_sel, fu_writes.map(_.valid)) && (!wb_acc || wb_tail)
++      io.pipe_write.bits := Mux1H(wb_fu_sel, fu_writes.map(_.bits))
++      io.acc_write.valid := wb_acc && !wb_tail
++      io.acc_write.bits := Mux1H(wb_fu_sel, fu_writes.map(_.bits))
++      io.completed.valid := wb_tail
++      io.completed.bits := wb_vat
+     }
+ 
+-    when (pipe_valids.orR) { io.busy := true.B }
+-    for (i <- 0 until maxPipeDepth) {
++    when (pipe_valids.orR || wb_valid) { io.busy := true.B }
++    for (i <- 0 until fuMaxDepth) {
+       io.pipe_hazards(i).valid       := pipe_valids(i)
+       io.pipe_hazards(i).bits.vat    := pipe_bits(i).vat
+       io.pipe_hazards(i).bits.eg     := pipe_bits(i).wvd_eg
+     }
++    // the write-back stage's hazard names the element group the registered write is about to write
++    io.pipe_hazards(fuMaxDepth).valid    := wb_valid
++    io.pipe_hazards(fuMaxDepth).bits.vat := wb_vat
++    io.pipe_hazards(fuMaxDepth).bits.eg  := Mux1H(wb_fu_sel, fu_writes.map(_.bits.eg))
+ 
+     // Compress instructions need special handling
+     val permFU = pipe_fus.map(_._1).collect { case f: PermuteUnit => f }.headOption.foreach { fu =>
+diff --git a/src/main/scala/exu/FunctionalUnit.scala b/src/main/scala/exu/FunctionalUnit.scala
+index e8c9963..301d013 100644
+--- a/src/main/scala/exu/FunctionalUnit.scala
++++ b/src/main/scala/exu/FunctionalUnit.scala
+@@ -73,10 +73,18 @@ abstract class IterativeFunctionalUnit(implicit p: Parameters) extends Functiona
+ 
+   io.busy := valid
+ 
++  // Systole: the micro-op register captures whenever the unit is idle, not only when the sequencer
++  // issues. Its enable no longer comes from the issue decision (decode, hazard checks, read-port
++  // ready) or from the write handshake, so nothing with a fanout of every operand bit sits in front
++  // of it; while idle the register just follows the issue port, and `valid` says whether it means
++  // anything. Every iterative unit therefore stalls issue while `valid` (one idle cycle between
++  // back-to-back ops), which IterativeIntegerDivider used to allow in its finishing cycle.
++  when (!valid) {
++    op := io.iss.op
++  }
+   when (io.iss.valid) {
+     assert(!valid || last)
+     valid := true.B
+-    op := io.iss.op
+   } .elsewhen (last) {
+     valid := false.B
+   }
+diff --git a/src/main/scala/exu/MaskUnit.scala b/src/main/scala/exu/MaskUnit.scala
+index 02496e8..2d13cdc 100644
+--- a/src/main/scala/exu/MaskUnit.scala
++++ b/src/main/scala/exu/MaskUnit.scala
+@@ -27,7 +27,9 @@ class MaskUnit(depth: Int)(implicit p: Parameters) extends PipelinedFunctionalUn
+ 
+   def accepts(op: ExecuteMicroOp): Bool = (op.opff6.isOneOf(OPFFunct6.wrfunary0) || op.opmf6.isOneOf(OPMFunct6.wrxunary0, OPMFunct6.munary0)) && !scalar_wb_busy
+ 
+-  io.stall := scalar_wb_busy || io.pipe(0).bits.tail
++  // Systole: `tail` qualified on the stage's valid. The operands are no longer zeroed for an idle
++  // unit (ExecutionUnit), so a stale or foreign micro-op's tail bit must not hold the stall.
++  io.stall := scalar_wb_busy || (io.pipe(0).valid && io.pipe(0).bits.tail)
+ 
+   io.set_vxsat := false.B
+   io.set_fflags.valid := false.B
+diff --git a/src/main/scala/exu/fp/FPComp.scala b/src/main/scala/exu/fp/FPComp.scala
+index 538b806..dc3b353 100644
+--- a/src/main/scala/exu/fp/FPComp.scala
++++ b/src/main/scala/exu/fp/FPComp.scala
+@@ -17,26 +17,34 @@ case object FPCmpFactory extends FunctionalUnitFactory {
+     MFLT.VV, MFLT.VF, MFLE.VV, MFLE.VF,
+     MFGT.VF, MFGE.VF,
+     FREDMIN.VV, FREDMAX.VV
+-  ).map(_.restrictSEW(1,2,3)).flatten.map(_.pipelined(2))
++  ).map(_.restrictSEW(1,2,3)).flatten.map(_.pipelined(3))
+   def generate(implicit p: Parameters) = new FPCompPipe()(p)
+ }
+ 
+-class FPCompPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(2)(p) with HasFPUParameters {
++// Systole: three stages instead of two. Stage 0 recodes the operands (a leading-zero count and a
++// shift per element) and registers the recoded values and NaN flags; stage 1 compares, selects
++// min / max, forms mask results and sign injections from the registered recodes and the operand
++// data carried in the pipe; stage 2 writes. The recode plus compare plus select was one cycle.
++class FPCompPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(3)(p) with HasFPUParameters {
+   val supported_insns = FPCmpFactory.insns
+ 
+   io.stall := false.B
+   io.set_vxsat := false.B
+ 
+-  val ctrl = new VectorDecoder(io.pipe(0).bits,
++  // stage-1 view of the micro-op (control decoded again from the pipe register; it is small)
++  val ctrl = new VectorDecoder(io.pipe(1).bits,
+     supported_insns, Seq(WritesAsMask, FPComp, FPCompMin, FPMEQ, FPMNE, FPMLT, FPMGT, FPSgnj))
+ 
+-  val ctrl_sgnjn = io.pipe(0).bits.funct6(0)
+-  val ctrl_sgnjx = io.pipe(0).bits.funct6(1)
+-  val rvs1_eew = io.pipe(0).bits.rvs1_eew
+-  val rvs2_eew = io.pipe(0).bits.rvs2_eew
+-  val rvd_eew  = io.pipe(0).bits.rvd_eew
+-  val rvs2_data = io.pipe(0).bits.rvs2_data
+-  val rvs1_data = io.pipe(0).bits.rvs1_data
++  val ctrl_sgnjn = io.pipe(1).bits.funct6(0)
++  val ctrl_sgnjx = io.pipe(1).bits.funct6(1)
++  val rvs1_eew = io.pipe(1).bits.rvs1_eew
++  val rvs2_eew = io.pipe(1).bits.rvs2_eew
++  val rvd_eew  = io.pipe(1).bits.rvd_eew
++  val rvs2_data = io.pipe(1).bits.rvs2_data
++  val rvs1_data = io.pipe(1).bits.rvs1_data
++  // stage-0 view: the operands to recode
++  val s0_rvs2_data = io.pipe(0).bits.rvs2_data
++  val s0_rvs1_data = io.pipe(0).bits.rvs1_data
+ 
+   val fTypes = Seq(FType.H, FType.S, FType.D)
+   val minmax_results = Wire(Vec(3, UInt(dLen.W)))       // results for vfmin/vfmax
+@@ -49,11 +57,14 @@ class FPCompPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(2)(p) w
+     val num_chunks = dLen / fType.ieeeWidth
+     val compare_modules = Seq.fill(num_chunks)(Module(new hardfloat.CompareRecFN(fType.exp, fType.sig)))
+ 
+-    val zip_compares = rvs2_data.asTypeOf(Vec(num_chunks, UInt(fType.ieeeWidth.W))).zip(rvs1_data.asTypeOf(Vec(num_chunks, UInt(fType.ieeeWidth.W)))).zip(compare_modules)
++    // stage 0: recode, registered; stage 1 (below) uses the recodes and the raw operands from pipe(1)
++    val s0_zip = s0_rvs2_data.asTypeOf(Vec(num_chunks, UInt(fType.ieeeWidth.W))).zip(s0_rvs1_data.asTypeOf(Vec(num_chunks, UInt(fType.ieeeWidth.W))))
++    val s1_recs = s0_zip.map { case (rvs2, rvs1) =>
++      (RegEnable(fType.recode(rvs2), io.pipe(0).valid), RegEnable(fType.recode(rvs1), io.pipe(0).valid))
++    }
++    val zip_compares = rvs2_data.asTypeOf(Vec(num_chunks, UInt(fType.ieeeWidth.W))).zip(rvs1_data.asTypeOf(Vec(num_chunks, UInt(fType.ieeeWidth.W)))).zip(compare_modules).zip(s1_recs)
+ 
+-    val gen_compares = zip_compares.map { case((rvs2, rvs1), comp) =>
+-      val rvs2_rec = fType.recode(rvs2)
+-      val rvs1_rec = fType.recode(rvs1)
++    val gen_compares = zip_compares.map { case(((rvs2, rvs1), comp), (rvs2_rec, rvs1_rec)) =>
+       val rvs2_nan = fType.isNaN(rvs2_rec)
+       val rvs1_nan = fType.isNaN(rvs1_rec)
+ 
+@@ -99,8 +110,8 @@ class FPCompPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(2)(p) w
+   }
+ 
+ 
+-  val rvs1_vals = io.pipe(0).bits.rvs1_data.asTypeOf(Vec(dLenB / 8, UInt(64.W)))
+-  val rvs2_vals = io.pipe(0).bits.rvs2_data.asTypeOf(Vec(dLenB / 8, UInt(64.W)))
++  val rvs1_vals = rvs1_data.asTypeOf(Vec(dLenB / 8, UInt(64.W)))
++  val rvs2_vals = rvs2_data.asTypeOf(Vec(dLenB / 8, UInt(64.W)))
+ 
+   // Sign-Injection Instructions
+   val sgnj = rvs2_vals.zip(rvs1_vals).map{ case(rvs2, rvs1) =>
+@@ -135,25 +146,24 @@ class FPCompPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(2)(p) w
+     out := sgnj.asUInt
+   }
+ 
+-  // Mask writing
++  // Mask writing (stage 2 = the write stage)
+   val mask_write_offset = VecInit.tabulate(4)({ eew =>
+-    Cat(io.pipe(1).bits.eidx(log2Ceil(dLen)-1, dLenOffBits-eew), 0.U((dLenOffBits-eew).W))
+-  })(io.pipe(1).bits.rvs1_eew)
++    Cat(io.pipe(2).bits.eidx(log2Ceil(dLen)-1, dLenOffBits-eew), 0.U((dLenOffBits-eew).W))
++  })(io.pipe(2).bits.rvs1_eew)
+   val mask_write_mask = (VecInit.tabulate(4)({ eew =>
+-    VecInit(io.pipe(1).bits.wmask.asBools.grouped(1 << eew).map(_.head).toSeq).asUInt
+-  })(io.pipe(1).bits.rvs1_eew) << mask_write_offset)(dLen-1,0)
+-
+-  val s1_writes_as_mask = RegEnable(ctrl.bool(WritesAsMask), io.pipe(0).valid)
+-  val s1_exceptions = RegEnable(exceptions, io.pipe(0).valid)
++    VecInit(io.pipe(2).bits.wmask.asBools.grouped(1 << eew).map(_.head).toSeq).asUInt
++  })(io.pipe(2).bits.rvs1_eew) << mask_write_offset)(dLen-1,0)
+ 
++  val s2_writes_as_mask = RegEnable(ctrl.bool(WritesAsMask), io.pipe(1).valid)
++  val s2_exceptions = RegEnable(exceptions, io.pipe(1).valid)
+ 
+-  io.write.valid := io.pipe(1).valid
+-  io.write.bits.eg := io.pipe(1).bits.wvd_eg
+-  io.write.bits.mask := Mux(s1_writes_as_mask, mask_write_mask, FillInterleaved(8, io.pipe(1).bits.wmask))
+-  io.write.bits.data := RegEnable(out, io.pipe(0).valid)
++  io.write.valid := io.pipe(2).valid
++  io.write.bits.eg := io.pipe(2).bits.wvd_eg
++  io.write.bits.mask := Mux(s2_writes_as_mask, mask_write_mask, FillInterleaved(8, io.pipe(2).bits.wmask))
++  io.write.bits.data := RegEnable(out, io.pipe(1).valid)
+ 
+   io.set_fflags.valid := io.write.valid
+-  io.set_fflags.bits := Mux(io.pipe(1).bits.rvd_eew === 3.U, s1_exceptions(1), s1_exceptions(0))
++  io.set_fflags.bits := Mux(io.pipe(2).bits.rvd_eew === 3.U, s2_exceptions(1), s2_exceptions(0))
+   io.scalar_write.valid := false.B
+   io.scalar_write.bits := DontCare
+ }
+diff --git a/src/main/scala/exu/fp/FPDiv.scala b/src/main/scala/exu/fp/FPDiv.scala
+index db306d8..e645677 100644
+--- a/src/main/scala/exu/fp/FPDiv.scala
++++ b/src/main/scala/exu/fp/FPDiv.scala
+@@ -277,15 +277,21 @@ class FPDivSqrt(implicit p: Parameters) extends IterativeFunctionalUnit()(p) wit
+ 
+   val iss_fire_pipe = Reg(Bool())
+   iss_fire_pipe := io.iss.valid
++  // Systole: the dividers start one cycle later, from registered operands. hardfloat's iterative
++  // divider does its first step in the cycle inValid is high, so the recode, operand swap and that
++  // first step were one path; the unit is busy from issue, so the op is stable across the extra cycle.
++  val iss_fire_pipe2 = RegNext(iss_fire_pipe, false.B)
++  val iss_fire_pipe3 = RegNext(iss_fire_pipe2, false.B)
+ 
+   val divSqrt_outs = divSqrts.zip(fTypes).map { case (f,ft) =>
+     val eew = log2Ceil(ft.ieeeWidth / 8)
+-    f.io.inValid := iss_fire_pipe && op.rvd_eew === eew.U && (div_op || (op.opff6 === OPFFunct6.funary1 && op.rs1 === 0.U))
++    f.io.inValid := iss_fire_pipe3 && RegNext(RegNext(op.rvd_eew === eew.U && (div_op || (op.opff6 === OPFFunct6.funary1 && op.rs1 === 0.U))))
+ 
+-    val recvs1 = ft.recode(rvs1_bits)
+-    val recvs2 = ft.recode(rvs2_bits)
+-    f.io.a := Mux(ctrl.bool(FPSwapVdV2) && div_op, recvs1, recvs2)
+-    f.io.b := Mux(ctrl.bool(FPSwapVdV2) || !div_op, recvs2, recvs1)
++    // two register stages: the recode (a leading-zero count and a shift) first, the operand swap second
++    val recvs1 = RegNext(ft.recode(rvs1_bits))
++    val recvs2 = RegNext(ft.recode(rvs2_bits))
++    f.io.a := RegNext(Mux(RegNext(ctrl.bool(FPSwapVdV2) && div_op), recvs1, recvs2))
++    f.io.b := RegNext(Mux(RegNext(ctrl.bool(FPSwapVdV2) || !div_op), recvs2, recvs1))
+     Fill(64 / ft.ieeeWidth, ft.ieee(f.io.out))
+   }
+ 
+@@ -327,21 +333,41 @@ class FPDivSqrt(implicit p: Parameters) extends IterativeFunctionalUnit()(p) wit
+   rec7.io.eew := op.rvs2_eew
+   rec7.io.frm := op.frm
+ 
+-  val out = Mux1H(
+-    Seq(vfclass_inst, vfrsqrt7_inst, vfrec7_inst, divsqrt_valid),
+-    Seq(gen_vfclass, recSqrt7.io.out, rec7.io.out, divsqrt_reg)
+-  )(63,0)
++  // Systole: the class and reciprocal-estimate results are registered and written one cycle later
++  // (the divider's result already was). They used to go combinationally from the operand register
++  // through the estimate tables into the register-file write and the reduction accumulator, the top
++  // wall of the vector backend once the pipelined units' writes were registered.
++  val est_inst = vfclass_inst || vfrsqrt7_inst || vfrec7_inst
++  val est_valid = RegInit(false.B)
++  val est_wait = RegInit(false.B)
++  val est_data = Reg(UInt(64.W))
++  val est_exc = Reg(UInt(5.W))
++  // The estimate tables are about two clock periods of logic. The operands are held (the unit is
++  // busy from issue), so the result is captured on the second cycle after the operands are stable,
++  // and the paths into est_data / est_exc carry a two-cycle setup exception in the block's
++  // constraints (flow/common/vb_multicycle.sdc). One more cycle per estimate instruction.
++  when (valid && est_inst && !est_valid) {
++    when (!est_wait) {
++      est_wait := true.B
++    } .otherwise {
++      est_wait := false.B
++      est_valid := true.B
++      est_data := Mux1H(Seq(vfclass_inst, vfrsqrt7_inst, vfrec7_inst), Seq(gen_vfclass, recSqrt7.io.out, rec7.io.out))(63,0)
++      est_exc := (recSqrt7.io.exc & Fill(5, vfrsqrt7_inst)) | (rec7.io.exc & Fill(5, vfrec7_inst))
++    }
++  }
++  when (io.write.fire) { est_valid := false.B }
++  val out = Mux(divsqrt_valid, divsqrt_reg, est_data)
+ 
+-  io.write.valid := valid && ((vfclass_inst || vfrsqrt7_inst || vfrec7_inst) || divsqrt_valid)
++  io.write.valid := (valid && est_inst && est_valid) || divsqrt_valid
+   io.write.bits.eg := op.wvd_eg
+   io.write.bits.mask := FillInterleaved(8, op.wmask)
+   io.write.bits.data := Fill(dLenB >> 3, out)
+   io.stall := valid
+   last := io.write.fire
+ 
+-  io.set_fflags.valid := divsqrt_valid || (vfrsqrt7_inst && io.write.fire) || (vfrec7_inst && io.write.fire)
+-  io.set_fflags.bits := Mux(divsqrt_valid, divsqrt_exc,
+-    (recSqrt7.io.exc & Fill(5, vfrsqrt7_inst)) | (rec7.io.exc & Fill(5, vfrec7_inst)))
++  io.set_fflags.valid := divsqrt_valid || ((vfrsqrt7_inst || vfrec7_inst) && io.write.fire)
++  io.set_fflags.bits := Mux(divsqrt_valid, divsqrt_exc, est_exc)
+ 
+   io.scalar_write.valid := false.B
+   io.scalar_write.bits := DontCare
+diff --git a/src/main/scala/exu/int/ElementwiseMultiplyPipe.scala b/src/main/scala/exu/int/ElementwiseMultiplyPipe.scala
+index 2654138..dbdcf43 100644
+--- a/src/main/scala/exu/int/ElementwiseMultiplyPipe.scala
++++ b/src/main/scala/exu/int/ElementwiseMultiplyPipe.scala
+@@ -27,22 +27,46 @@ class ElementwiseMultiplyPipe(depth: Int)(implicit p: Parameters) extends Pipeli
+   val in_vs2 = Mux(ctrl.bool(MULSign2), sextElem(io.pipe(0).bits.rvs2_elem, in_eew), io.pipe(0).bits.rvs2_elem)
+   val in_vd  = io.pipe(0).bits.rvd_elem
+ 
+-  val prod = in_vs1.asSInt * Mux(ctrl.bool(MULSwapVdV2), in_vd, in_vs2).asSInt
++  // Systole: the 65x65 signed multiply (the operands are 65 bits: sign-extended when signed, zero-
++  // extended when not) is split across two stages: the partial-product rows are reduced to
++  // carry-save form (sum, carry) with no carry propagation and registered, then one carry-propagate
++  // add forms the 130-bit product. The product is formed modulo 2^130 from both operands
++  // sign-extended to 130 bits: rows b(i) ? a_ext << i for i < 65, plus, when b is negative, the
++  // two's-complement pair (~(a_ext << 65), 1) standing in for the 65 sign rows. Exact.
++  // Four stages: the operand decode and sign-extension muxes are registered first (stage 0), the
++  // partial-product rows and the compressor tree form the second (stage 1), the carry-propagate add
++  // the third (stage 2, registered), and the post-processing (accumulate, saturating rounding and
++  // clipping, high/low select) the fourth (stage 3 = depth - 1), which feeds the execution unit's
++  // write-back register directly. A version with the adder and the post-processing in one stage
++  // measured that stage as the unit's top wall.
++  require(depth >= 4)
++  val mul_w = in_vs1.getWidth
++  val mul_a = Pipe(io.pipe(0).valid, in_vs1, 1).bits
++  val mul_b = Pipe(io.pipe(0).valid, Mux(ctrl.bool(MULSwapVdV2), in_vd, in_vs2).pad(mul_w), 1).bits
++  val pw = 2 * mul_w
++  val a_ext = Cat(Fill(mul_w, mul_a(mul_w-1)), mul_a)
++  val pp_rows = (0 until mul_w).map(i => Mux(mul_b(i), (a_ext << i)(pw-1, 0), 0.U(pw.W))) ++ Seq(
++    Mux(mul_b(mul_w-1), ~((a_ext << mul_w)(pw-1, 0)), 0.U(pw.W)),
++    Mux(mul_b(mul_w-1), 1.U(pw.W), 0.U(pw.W)))
++  val (pp_sum, pp_carry) = freechips.rocketchip.tile.MulAddRecFNPipe.carrySaveReduce(pp_rows, pw)
++  val pp_sum_s2   = Pipe(io.pipe(1).valid, pp_sum, 1).bits
++  val pp_carry_s2 = Pipe(io.pipe(1).valid, pp_carry, 1).bits
++  val prod = (pp_sum_s2 + pp_carry_s2)(pw-1, 0).asSInt
+   ///////////////// pipe
+-  val prod_pipe = Pipe(io.pipe(0).valid, prod, depth-2).bits
+-  val in_vs2_pipe = Pipe(io.pipe(0).valid, in_vs2, depth-2).bits
+-  val in_vd_pipe = Pipe(io.pipe(0).valid, in_vd, depth-2).bits
+-  val ctrl_MULSub = Pipe(io.pipe(0).valid, ctrl.bool(MULSub), depth-2).bits
+-  val ctrl_MULSwapVdV2 = Pipe(io.pipe(0).valid, ctrl.bool(MULSwapVdV2), depth-2).bits
+-  val ctrl_MULAccumulate = Pipe(io.pipe(0).valid, ctrl.bool(MULAccumulate), depth-2).bits
+-  val ctrl_MULHi = Pipe(io.pipe(0).valid, ctrl.bool(MULHi), depth-2).bits 
+-  val ctrl_smul = io.pipe(depth-2).bits.isOpi
+-  val out_eew = io.pipe(depth-2).bits.vd_eew
++  val prod_pipe = Pipe(io.pipe(2).valid, prod, depth-3).bits
++  val in_vs2_pipe = Pipe(io.pipe(0).valid, in_vs2, depth-1).bits
++  val in_vd_pipe = Pipe(io.pipe(0).valid, in_vd, depth-1).bits
++  val ctrl_MULSub = Pipe(io.pipe(0).valid, ctrl.bool(MULSub), depth-1).bits
++  val ctrl_MULSwapVdV2 = Pipe(io.pipe(0).valid, ctrl.bool(MULSwapVdV2), depth-1).bits
++  val ctrl_MULAccumulate = Pipe(io.pipe(0).valid, ctrl.bool(MULAccumulate), depth-1).bits
++  val ctrl_MULHi = Pipe(io.pipe(0).valid, ctrl.bool(MULHi), depth-1).bits 
++  val ctrl_smul = io.pipe(depth-1).bits.isOpi
++  val out_eew = io.pipe(depth-1).bits.vd_eew
+ 
+   val hi = VecInit.tabulate(4)({ eew => prod_pipe >> (8 << eew) })(out_eew)(63,0)
+   val lo = VecInit.tabulate(4)({ eew => prod_pipe((8 << eew)-1,0)})(out_eew)(63,0)
+   val madd = Mux(ctrl_MULSub, ~lo, lo) + ctrl_MULSub + Mux(ctrl_MULSwapVdV2, in_vs2_pipe, in_vd_pipe)
+-  val rounding_incr = VecInit.tabulate(4)({ eew => RoundingIncrement(io.pipe(depth-2).bits.vxrm, prod_pipe((8 << eew)-1,0)) })(out_eew)
++  val rounding_incr = VecInit.tabulate(4)({ eew => RoundingIncrement(io.pipe(depth-1).bits.vxrm, prod_pipe((8 << eew)-1,0)) })(out_eew)
+   val smul = VecInit.tabulate(4)({ eew => prod_pipe >> ((8 << eew) - 1) })(out_eew) + Cat(0.U(1.W), rounding_incr).asSInt
+   val smul_clip_neg = VecInit.tabulate(4)({ eew => (-1 << ((8 << eew)-1)).S })(out_eew)
+   val smul_clip_pos = VecInit.tabulate(4)({ eew => ((1 << ((8 << eew)-1)) - 1).S })(out_eew)
+@@ -52,9 +76,9 @@ class ElementwiseMultiplyPipe(depth: Int)(implicit p: Parameters) extends Pipeli
+   val smul_sat = smul_clip_hi || smul_clip_lo
+   val out = Mux(ctrl_MULAccumulate, madd, 0.U) | Mux(ctrl_smul, smul_clipped.asUInt, 0.U) | Mux(!ctrl_MULAccumulate && !ctrl_smul, Mux(ctrl_MULHi, hi, lo), 0.U)
+ 
+-  ///////////////// pipe
+-  val pipe_out = Pipe(io.pipe(depth-2).valid, out(63,0), 1).bits
+-  val pipe_vxsat = Pipe(io.pipe(depth-2).valid, smul_sat && ctrl_smul, 1).bits
++  ///////////////// the last stage writes straight into the execution unit's write-back register
++  val pipe_out = out(63,0)
++  val pipe_vxsat = smul_sat && ctrl_smul
+   val wdata = VecInit.tabulate(4)({ eew => Fill(dLenB >> eew, pipe_out((8<<eew)-1,0)) })(io.pipe(depth-1).bits.vd_eew)
+   io.write.valid     := io.pipe(depth-1).valid
+   io.write.bits.eg   := io.pipe(depth-1).bits.wvd_eg
+diff --git a/src/main/scala/exu/int/IntegerDivide.scala b/src/main/scala/exu/int/IntegerDivide.scala
+index 34dcd79..26d290b 100644
+--- a/src/main/scala/exu/int/IntegerDivide.scala
++++ b/src/main/scala/exu/int/IntegerDivide.scala
+@@ -44,13 +44,17 @@ class IterativeIntegerDivider(supportsMul: Boolean)(implicit p: Parameters) exte
+   val mul_insns = IntegerDivideFactory(supportsMul).mulInsns
+ 
+   val div = Module(new MulDiv(MulDivParams(mulUnroll = if (supportsMul) 8 else 0), 64, 1)) // 128 to make smul work
+-  io.stall := !div.io.req.ready || (valid && !last)
++  io.stall := !div.io.req.ready || valid   // Systole: no issue in the finishing cycle (see IterativeFunctionalUnit)
+ 
+   io.set_vxsat := false.B
+   io.set_fflags.valid := false.B
+   io.set_fflags.bits := DontCare
+ 
+-  div.io.req.valid := io.iss.valid
++  // Systole: the divider's request is registered one cycle after issue (the unit stalls further
++  // issue until the op finishes, so at most one request is in flight and the divider is idle when
++  // it arrives); the sign-extension muxes on the issued operands are no longer in the divider's
++  // first-cycle path.
++  div.io.req.valid := RegNext(RegNext(io.iss.valid, false.B), false.B)
+ 
+   val ctrl_fn = WireInit(VecInit(Seq(FN_DIVU, FN_DIV, FN_REMU, FN_REM))(io.iss.op.funct6(1,0)))
+   val ctrl_sign1 = WireInit(io.iss.op.funct6(0))
+@@ -72,13 +76,13 @@ class IterativeIntegerDivider(supportsMul: Boolean)(implicit p: Parameters) exte
+     }
+   }
+ 
+-  div.io.req.bits.fn := ctrl_fn
+-  div.io.req.bits.in1 := Mux(ctrl_swapvdv2, io.iss.op.rvd_elem, Mux(ctrl_sign2,
+-    sextElem(io.iss.op.rvs2_elem, io.iss.op.rvs2_eew),
+-    io.iss.op.rvs2_elem))
+-  div.io.req.bits.in2 := Mux(ctrl_sign1,
+-    sextElem(io.iss.op.rvs1_elem, io.iss.op.rvs1_eew),
+-    io.iss.op.rvs1_elem)
++  // two register stages: the issued operands and controls first, the sign-extension muxes second
++  val rq_rvs1 = RegNext(io.iss.op.rvs1_elem); val rq_rvs2 = RegNext(io.iss.op.rvs2_elem); val rq_rvd = RegNext(io.iss.op.rvd_elem)
++  val rq_rvs1_eew = RegNext(io.iss.op.rvs1_eew); val rq_rvs2_eew = RegNext(io.iss.op.rvs2_eew)
++  val rq_fn = RegNext(ctrl_fn); val rq_sign1 = RegNext(ctrl_sign1); val rq_sign2 = RegNext(ctrl_sign2); val rq_swap = RegNext(ctrl_swapvdv2)
++  div.io.req.bits.fn := RegNext(rq_fn)
++  div.io.req.bits.in1 := RegNext(Mux(rq_swap, rq_rvd, Mux(rq_sign2, sextElem(rq_rvs2, rq_rvs2_eew), rq_rvs2)))
++  div.io.req.bits.in2 := RegNext(Mux(rq_sign1, sextElem(rq_rvs1, rq_rvs1_eew), rq_rvs1))
+   div.io.req.bits.dw  := DW_64
+   div.io.req.bits.tag := DontCare
+ 
+diff --git a/src/main/scala/exu/int/IntegerPipe.scala b/src/main/scala/exu/int/IntegerPipe.scala
+index f2a692b..0a3eecd 100644
+--- a/src/main/scala/exu/int/IntegerPipe.scala
++++ b/src/main/scala/exu/int/IntegerPipe.scala
+@@ -226,7 +226,10 @@ class IntegerPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(2)(p)
+       CarryIn, AlwaysCarryIn, CmpLess, Swap12, WritesAsMask)
+   )).decode(io.iss.op)
+ 
+-  val ctrl = RegEnable(iss_ctrl, io.iss.valid)
++  // Systole: the issue-time captures below (control, widening expansions) are consumed by stage 0
++  // only, so they capture every cycle; the enable used to be the issue decision fanned out to every
++  // bit, and the register is meaningful exactly when io.pipe(0).valid is.
++  val ctrl = RegNext(iss_ctrl)
+ 
+   io.stall := false.B
+ 
+@@ -241,12 +244,12 @@ class IntegerPipe(implicit p: Parameters) extends PipelinedFunctionalUnit(2)(p)
+   val in1_bytes = Mux(ctrl.bool(Swap12), rvs2_bytes, rvs1_bytes)
+   val in2_bytes = Mux(ctrl.bool(Swap12), rvs1_bytes, rvs2_bytes)
+ 
+-  val narrow_vs1 = RegEnable(narrow2_expand(iss_rvs1_bytes, io.iss.op.rvs1_eew,
++  val narrow_vs1 = RegNext(narrow2_expand(iss_rvs1_bytes, io.iss.op.rvs1_eew,
+     (io.iss.op.eidx >> (dLenOffBits.U - io.iss.op.vd_eew))(0),
+-    iss_ctrl.bool(WideningSext)), io.iss.valid)
+-  val narrow_vs2 = RegEnable(narrow2_expand(iss_rvs2_bytes, io.iss.op.rvs2_eew,
++    iss_ctrl.bool(WideningSext)))
++  val narrow_vs2 = RegNext(narrow2_expand(iss_rvs2_bytes, io.iss.op.rvs2_eew,
+     (io.iss.op.eidx >> (dLenOffBits.U - io.iss.op.vd_eew))(0),
+-    iss_ctrl.bool(WideningSext)), io.iss.valid)
++    iss_ctrl.bool(WideningSext)))
+ 
+   val add_mask_carry = VecInit.tabulate(4)({ eew =>
+     VecInit((0 until dLenB >> eew).map { i => io.pipe(0).bits.rmask(i) | 0.U((1 << eew).W) }).asUInt
+diff --git a/src/main/scala/mem/AddrGen.scala b/src/main/scala/mem/AddrGen.scala
+index bcb8d15..6377ec6 100644
+--- a/src/main/scala/mem/AddrGen.scala
++++ b/src/main/scala/mem/AddrGen.scala
+@@ -8,8 +8,29 @@ import freechips.rocketchip.util._
+ import freechips.rocketchip.tile._
+ import saturn.common._
+ 
++// Systole: the per-instruction constants the address generator's first beat needs, computed once at
++// the memory unit's enqueue (Mem.scala) and held in the queue entry, so the per-beat address loop
++// carries neither the vstart multiplies nor the queue-select mux.
++class AddrGenPre(implicit p: Parameters) extends CoreBundle()(p) with HasVectorParams {
++  val fast_segmented = Bool()
++  val eidx0      = UInt((log2Ceil(maxVLMax) + 4).W)      // vstart * (nf + 1), or vstart
++  val start_addr = UInt(pgIdxBits.W)
++  val max_eidx   = UInt((1 + log2Ceil(maxVLMax) + 4).W)  // vl * (nf + 1), or vl
++  def load(op: VectorMemMacroOp): Unit = {
++    val fs = op.mop === mopUnit && op.segend === op.seg_nf && op.segstart === 0.U
++    fast_segmented := fs
++    eidx0 := op.vstart * (Mux(fs, op.seg_nf, 0.U) +& 1.U)
++    val start_offset = (op.vstart * Mux(op.mop === mopStrided,
++      op.stride,
++      (op.seg_nf +& 1.U) << op.elem_size))(pgIdxBits-1,0)
++    start_addr := op.base_offset + start_offset + (op.segstart << op.elem_size)
++    max_eidx := Mux(fs, op.vl * (op.seg_nf +& 1.U), op.vl)
++  }
++}
++
+ class AddrGen(implicit p: Parameters) extends CoreModule()(p) with HasVectorParams {
+   val io = IO(new Bundle {
++    val pre = Input(new AddrGenPre)
+     val valid = Input(Bool())
+     val lsiq_id = Input(UInt(lsiqIdBits.W))
+     val done = Output(Bool())
+@@ -39,15 +60,12 @@ class AddrGen(implicit p: Parameters) extends CoreModule()(p) with HasVectorPara
+   val r_sidx = Reg(UInt(3.W))
+   val r_head = RegInit(true.B)
+ 
+-  val fast_segmented = io.op.mop === mopUnit && io.op.segend === io.op.seg_nf && io.op.segstart === 0.U
+-  val eidx = Mux(r_head,
+-    io.op.vstart * (Mux(fast_segmented, io.op.seg_nf, 0.U) +& 1.U),
+-    r_eidx)
++  // Systole: fast_segmented, the first element index, the start address and the element limit come
++  // precomputed (AddrGenPre); the expressions are the ones that used to be evaluated here per beat.
++  val fast_segmented = io.pre.fast_segmented
++  val eidx = Mux(r_head, io.pre.eidx0, r_eidx)
+   val sidx = Mux(r_head, io.op.segstart             , r_sidx)
+-  val start_offset = (io.op.vstart * Mux(io.op.mop === mopStrided,
+-    io.op.stride,
+-    (io.op.seg_nf +& 1.U) << io.op.elem_size))(pgIdxBits-1,0)
+-  val start_addr = io.op.base_offset + start_offset + (io.op.segstart << io.op.elem_size)
++  val start_addr = io.pre.start_addr
+   val index_offset = io.maskindex.index & eewBitMask(io.op.idx_size)
+   val eaddr = Mux(io.op.indexed,
+     io.op.base_offset + index_offset + Mux(r_head, io.op.segstart << io.op.elem_size, 0.U),
+@@ -55,9 +73,7 @@ class AddrGen(implicit p: Parameters) extends CoreModule()(p) with HasVectorPara
+   val saddr = Mux(io.op.seg_nf =/= 0.U && !fast_segmented, Mux(r_head, eaddr, r_saddr), eaddr)
+ 
+   val mem_size = io.op.elem_size
+-  val max_eidx = Mux(fast_segmented,
+-    io.op.vl * (io.op.seg_nf +& 1.U),
+-    io.op.vl)
++  val max_eidx = io.pre.max_eidx
+ 
+   val next_max_elems = getElems(saddr, mem_size)
+   val next_contig_elems = Mux(fast_segmented,
+diff --git a/src/main/scala/mem/Mem.scala b/src/main/scala/mem/Mem.scala
+index 4803b24..03b0ae0 100644
+--- a/src/main/scala/mem/Mem.scala
++++ b/src/main/scala/mem/Mem.scala
+@@ -10,6 +10,7 @@ import saturn.common._
+ 
+ class LSIQEntry(implicit p: Parameters) extends CoreBundle()(p) with HasVectorParams {
+   val op = new VectorMemMacroOp
++  val pre = new AddrGenPre   // Systole: the address generator's per-instruction constants
+   def bound_all = op.mop =/= mopUnit
+   val bound_offset = UInt(pgIdxBits.W)
+   val ld_dep_mask = Vec(vParams.vliqEntries, Bool())
+@@ -167,6 +168,7 @@ class VectorMemUnit(sgSize: Option[BigInt] = None)(implicit p: Parameters) exten
+ 
+   when (liq_enq_fire) {
+     liq(liq_enq_ptr).op := io.enq.bits
++    liq(liq_enq_ptr).pre.load(io.enq.bits)
+     liq(liq_enq_ptr).bound_offset := enq_bound
+     liq(liq_enq_ptr).st_dep_mask := siq_valids
+     liq_las(liq_enq_ptr) := false.B
+@@ -185,6 +187,7 @@ class VectorMemUnit(sgSize: Option[BigInt] = None)(implicit p: Parameters) exten
+ 
+   when (siq_enq_fire) {
+     siq(siq_enq_ptr).op := io.enq.bits
++    siq(siq_enq_ptr).pre.load(io.enq.bits)
+     siq(siq_enq_ptr).bound_offset := enq_bound
+     siq(siq_enq_ptr).ld_dep_mask := liq_valids
+     siq_sss(siq_enq_ptr) := false.B
+@@ -277,9 +280,17 @@ class VectorMemUnit(sgSize: Option[BigInt] = None)(implicit p: Parameters) exten
+   }.orR
+   val dae_block = !vParams.enableDAE.B && (!io.vu.lresp.ready ||
+     io.vu.lresp.bits.debug_id =/= liq(liq_las_ptr).op.debug_id)
+-  las.io.valid := liq_las_valid && !las_order_block && !liq(liq_las_ptr).op.fast_sg && !dae_block
+-  las.io.lsiq_id := liq_las_ptr
+-  las.io.op := liq(liq_las_ptr).op
++  // Systole: the address generators run one cycle behind the queue pointers, from registered copies
++  // of the selected entry, so the pointer-select mux and the queue entry leave the per-beat address
++  // loop. The registered valid is masked the cycle after `done`, so the generator cannot restart the
++  // instruction it just finished while the pointer advances (one idle cycle per instruction). The
++  // ordering blocks it sees are one cycle stale, which is conservative: an older store can only
++  // stop blocking, never start.
++  val las_valid_c = liq_las_valid && !las_order_block && !liq(liq_las_ptr).op.fast_sg && !dae_block
++  las.io.valid := RegNext(las_valid_c, false.B) && !RegNext(las.io.done, false.B)
++  las.io.lsiq_id := RegNext(liq_las_ptr)
++  las.io.op := RegNext(liq(liq_las_ptr).op)
++  las.io.pre := RegNext(liq(liq_las_ptr).pre)
+   liq_las_fire := Mux(liq(liq_las_ptr).op.fast_sg,
+     sgas.map(_.io.done && maskindex_gather).getOrElse(false.B), las.io.done)
+ 
+@@ -319,16 +330,19 @@ class VectorMemUnit(sgSize: Option[BigInt] = None)(implicit p: Parameters) exten
+   }
+ 
+   // Load segment sequencing
+-  lss.io.valid := liq_lss_valid
+-  lss.io.op := liq(liq_lss_ptr).op
++  // Systole: the segmenters run one cycle behind their queue pointers too, from registered copies
++  // of the selected entry, with the valid masked the cycle after `done` (see las above): the
++  // pointer-select mux and the entry are no longer in the segmenters' per-beat element arithmetic.
++  lss.io.valid := RegNext(liq_lss_valid, false.B) && !RegNext(lss.io.done, false.B)
++  lss.io.op := RegNext(liq(liq_lss_ptr).op)
+   lcu.io.pop <> lss.io.compactor
+   lss.io.compactor_data := lcu.io.pop_data.asUInt
+   io.vu.lresp <> Queue(lss.io.resp)
+   liq_lss_fire := lss.io.done
+ 
+   // Store segment sequencing
+-  sss.io.valid := siq_sss_valid
+-  sss.io.op := siq(siq_sss_ptr).op
++  sss.io.valid := RegNext(siq_sss_valid, false.B) && !RegNext(sss.io.done, false.B)
++  sss.io.op := RegNext(siq(siq_sss_ptr).op)
+   scu.io.push <> sss.io.compactor
+   scu.io.push_data := sss.io.compactor_data
+   sss.io.stdata <> Queue(io.vu.sdata, if (vParams.bufferStdata) 1 else 0)
+@@ -339,9 +353,12 @@ class VectorMemUnit(sgSize: Option[BigInt] = None)(implicit p: Parameters) exten
+     val addr_conflict = liq(i).overlaps(siq(siq_sas_ptr))
+     liq_valids(i) && addr_conflict && siq(siq_sas_ptr).ld_dep_mask(i)
+   }.orR
+-  sas.io.valid := siq_sas_valid && !sas_order_block && !siq(siq_sas_ptr).op.fast_sg
+-  sas.io.lsiq_id := siq_sas_ptr
+-  sas.io.op := siq(siq_sas_ptr).op
++  // Systole: registered like the load side (see las above)
++  val sas_valid_c = siq_sas_valid && !sas_order_block && !siq(siq_sas_ptr).op.fast_sg
++  sas.io.valid := RegNext(sas_valid_c, false.B) && !RegNext(sas.io.done, false.B)
++  sas.io.lsiq_id := RegNext(siq_sas_ptr)
++  sas.io.op := RegNext(siq(siq_sas_ptr).op)
++  sas.io.pre := RegNext(siq(siq_sas_ptr).pre)
+   siq_sas_fire := Mux(siq(siq_sas_ptr).op.fast_sg, sgas.map(_.io.done && maskindex_scatter).getOrElse(false.B), sas.io.done)
+ 
+   val store_req_q = Module(new DCEQueue(new Bundle {

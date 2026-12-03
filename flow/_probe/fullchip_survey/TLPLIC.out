@@ -1,0 +1,237 @@
+DIE 13.09 13.09
+PIN auto_in_a_bits_address[0] INPUT SIGNAL B M5 10.19 0.04
+PIN auto_in_a_bits_address[10] INPUT SIGNAL L M4 0.04 3.66
+PIN auto_in_a_bits_address[11] INPUT SIGNAL B M5 4.72 0.04
+PIN auto_in_a_bits_address[12] INPUT SIGNAL T M5 8.17 13.04
+PIN auto_in_a_bits_address[13] INPUT SIGNAL L M4 0.04 4.91
+PIN auto_in_a_bits_address[14] INPUT SIGNAL L M4 0.04 5.48
+PIN auto_in_a_bits_address[15] INPUT SIGNAL B M5 4.62 0.04
+PIN auto_in_a_bits_address[16] INPUT SIGNAL B M5 4.43 0.04
+PIN auto_in_a_bits_address[17] INPUT SIGNAL B M5 3.66 0.04
+PIN auto_in_a_bits_address[18] INPUT SIGNAL B M5 5.48 0.04
+PIN auto_in_a_bits_address[19] INPUT SIGNAL B M5 7.02 0.04
+PIN auto_in_a_bits_address[1] INPUT SIGNAL B M5 1.64 0.04
+PIN auto_in_a_bits_address[20] INPUT SIGNAL B M5 6.83 0.04
+PIN auto_in_a_bits_address[21] INPUT SIGNAL T M5 8.08 13.04
+PIN auto_in_a_bits_address[22] INPUT SIGNAL L M4 0.04 5.68
+PIN auto_in_a_bits_address[23] INPUT SIGNAL L M4 0.04 6.06
+PIN auto_in_a_bits_address[24] INPUT SIGNAL L M4 0.04 4.14
+PIN auto_in_a_bits_address[25] INPUT SIGNAL B M5 5.87 0.04
+PIN auto_in_a_bits_address[26] INPUT SIGNAL B M5 1.26 0.04
+PIN auto_in_a_bits_address[27] INPUT SIGNAL B M5 2.12 0.04
+PIN auto_in_a_bits_address[2] INPUT SIGNAL B M5 0.78 0.04
+PIN auto_in_a_bits_address[3] INPUT SIGNAL L M4 0.04 7.31
+PIN auto_in_a_bits_address[4] INPUT SIGNAL L M4 0.04 6.92
+PIN auto_in_a_bits_address[5] INPUT SIGNAL L M4 0.04 7.02
+PIN auto_in_a_bits_address[6] INPUT SIGNAL L M4 0.04 6.25
+PIN auto_in_a_bits_address[7] INPUT SIGNAL T M5 7.12 13.04
+PIN auto_in_a_bits_address[8] INPUT SIGNAL L M4 0.04 4.24
+PIN auto_in_a_bits_address[9] INPUT SIGNAL L M4 0.04 4.81
+PIN auto_in_a_bits_corrupt INPUT SIGNAL B M5 2.22 0.04
+PIN auto_in_a_bits_data[0] INPUT SIGNAL T M5 7.31 13.04
+PIN auto_in_a_bits_data[10] INPUT SIGNAL B M5 2.41 0.04
+PIN auto_in_a_bits_data[11] INPUT SIGNAL B M5 10.09 0.04
+PIN auto_in_a_bits_data[12] INPUT SIGNAL B M5 1.55 0.04
+PIN auto_in_a_bits_data[13] INPUT SIGNAL B M5 4.04 0.04
+PIN auto_in_a_bits_data[14] INPUT SIGNAL B M5 2.51 0.04
+PIN auto_in_a_bits_data[15] INPUT SIGNAL B M5 1.84 0.04
+PIN auto_in_a_bits_data[16] INPUT SIGNAL B M5 10.00 0.04
+PIN auto_in_a_bits_data[17] INPUT SIGNAL B M5 2.03 0.04
+PIN auto_in_a_bits_data[18] INPUT SIGNAL B M5 6.06 0.04
+PIN auto_in_a_bits_data[19] INPUT SIGNAL B M5 3.28 0.04
+PIN auto_in_a_bits_data[1] INPUT SIGNAL B M5 5.68 0.04
+PIN auto_in_a_bits_data[20] INPUT SIGNAL B M5 3.37 0.04
+PIN auto_in_a_bits_data[21] INPUT SIGNAL B M5 3.18 0.04
+PIN auto_in_a_bits_data[22] INPUT SIGNAL B M5 3.47 0.04
+PIN auto_in_a_bits_data[23] INPUT SIGNAL B M5 1.16 0.04
+PIN auto_in_a_bits_data[24] INPUT SIGNAL B M5 0.97 0.04
+PIN auto_in_a_bits_data[25] INPUT SIGNAL B M5 6.73 0.04
+PIN auto_in_a_bits_data[26] INPUT SIGNAL B M5 4.14 0.04
+PIN auto_in_a_bits_data[27] INPUT SIGNAL B M5 2.99 0.04
+PIN auto_in_a_bits_data[28] INPUT SIGNAL B M5 3.08 0.04
+PIN auto_in_a_bits_data[29] INPUT SIGNAL B M5 4.24 0.04
+PIN auto_in_a_bits_data[2] INPUT SIGNAL B M5 9.04 0.04
+PIN auto_in_a_bits_data[30] INPUT SIGNAL B M5 8.65 0.04
+PIN auto_in_a_bits_data[31] INPUT SIGNAL B M5 6.16 0.04
+PIN auto_in_a_bits_data[32] INPUT SIGNAL T M5 5.20 13.04
+PIN auto_in_a_bits_data[33] INPUT SIGNAL B M5 1.93 0.04
+PIN auto_in_a_bits_data[34] INPUT SIGNAL B M5 1.45 0.04
+PIN auto_in_a_bits_data[35] INPUT SIGNAL B M5 2.32 0.04
+PIN auto_in_a_bits_data[36] INPUT SIGNAL B M5 6.25 0.04
+PIN auto_in_a_bits_data[37] INPUT SIGNAL B M5 6.35 0.04
+PIN auto_in_a_bits_data[38] INPUT SIGNAL B M5 9.13 0.04
+PIN auto_in_a_bits_data[39] INPUT SIGNAL B M5 5.29 0.04
+PIN auto_in_a_bits_data[3] INPUT SIGNAL B M5 4.33 0.04
+PIN auto_in_a_bits_data[40] INPUT SIGNAL B M5 4.52 0.04
+PIN auto_in_a_bits_data[41] INPUT SIGNAL B M5 1.36 0.04
+PIN auto_in_a_bits_data[42] INPUT SIGNAL B M5 4.81 0.04
+PIN auto_in_a_bits_data[43] INPUT SIGNAL B M5 4.91 0.04
+PIN auto_in_a_bits_data[44] INPUT SIGNAL B M5 5.00 0.04
+PIN auto_in_a_bits_data[45] INPUT SIGNAL B M5 5.10 0.04
+PIN auto_in_a_bits_data[46] INPUT SIGNAL B M5 5.20 0.04
+PIN auto_in_a_bits_data[47] INPUT SIGNAL B M5 7.31 0.04
+PIN auto_in_a_bits_data[48] INPUT SIGNAL B M5 5.39 0.04
+PIN auto_in_a_bits_data[49] INPUT SIGNAL B M5 5.58 0.04
+PIN auto_in_a_bits_data[4] INPUT SIGNAL B M5 7.21 0.04
+PIN auto_in_a_bits_data[50] INPUT SIGNAL B M5 5.96 0.04
+PIN auto_in_a_bits_data[51] INPUT SIGNAL B M5 8.75 0.04
+PIN auto_in_a_bits_data[52] INPUT SIGNAL B M5 8.08 0.04
+PIN auto_in_a_bits_data[53] INPUT SIGNAL B M5 6.92 0.04
+PIN auto_in_a_bits_data[54] INPUT SIGNAL B M5 7.88 0.04
+PIN auto_in_a_bits_data[55] INPUT SIGNAL B M5 6.44 0.04
+PIN auto_in_a_bits_data[56] INPUT SIGNAL B M5 6.54 0.04
+PIN auto_in_a_bits_data[57] INPUT SIGNAL B M5 6.64 0.04
+PIN auto_in_a_bits_data[58] INPUT SIGNAL B M5 10.48 0.04
+PIN auto_in_a_bits_data[59] INPUT SIGNAL B M5 7.50 0.04
+PIN auto_in_a_bits_data[5] INPUT SIGNAL B M5 7.12 0.04
+PIN auto_in_a_bits_data[60] INPUT SIGNAL B M5 1.74 0.04
+PIN auto_in_a_bits_data[61] INPUT SIGNAL B M5 8.84 0.04
+PIN auto_in_a_bits_data[62] INPUT SIGNAL B M5 7.40 0.04
+PIN auto_in_a_bits_data[63] INPUT SIGNAL B M5 7.98 0.04
+PIN auto_in_a_bits_data[6] INPUT SIGNAL B M5 7.60 0.04
+PIN auto_in_a_bits_data[7] INPUT SIGNAL B M5 7.69 0.04
+PIN auto_in_a_bits_data[8] INPUT SIGNAL B M5 7.79 0.04
+PIN auto_in_a_bits_data[9] INPUT SIGNAL B M5 9.80 0.04
+PIN auto_in_a_bits_mask[0] INPUT SIGNAL B M5 5.77 0.04
+PIN auto_in_a_bits_mask[1] INPUT SIGNAL B M5 0.88 0.04
+PIN auto_in_a_bits_mask[2] INPUT SIGNAL B M5 10.28 0.04
+PIN auto_in_a_bits_mask[3] INPUT SIGNAL B M5 8.17 0.04
+PIN auto_in_a_bits_mask[4] INPUT SIGNAL L M4 0.04 5.96
+PIN auto_in_a_bits_mask[5] INPUT SIGNAL L M4 0.04 7.12
+PIN auto_in_a_bits_mask[6] INPUT SIGNAL L M4 0.04 6.54
+PIN auto_in_a_bits_mask[7] INPUT SIGNAL L M4 0.04 7.21
+PIN auto_in_a_bits_opcode[0] INPUT SIGNAL T M5 6.92 13.04
+PIN auto_in_a_bits_opcode[1] INPUT SIGNAL T M5 6.83 13.04
+PIN auto_in_a_bits_opcode[2] INPUT SIGNAL T M5 6.64 13.04
+PIN auto_in_a_bits_param[0] INPUT SIGNAL B M5 9.90 0.04
+PIN auto_in_a_bits_param[1] INPUT SIGNAL B M5 10.57 0.04
+PIN auto_in_a_bits_param[2] INPUT SIGNAL B M5 1.07 0.04
+PIN auto_in_a_bits_size[0] INPUT SIGNAL T M5 3.85 13.04
+PIN auto_in_a_bits_size[1] INPUT SIGNAL T M5 6.73 13.04
+PIN auto_in_a_bits_source[0] INPUT SIGNAL T M5 6.54 13.04
+PIN auto_in_a_bits_source[10] INPUT SIGNAL T M5 4.91 13.04
+PIN auto_in_a_bits_source[11] INPUT SIGNAL T M5 5.68 13.04
+PIN auto_in_a_bits_source[12] INPUT SIGNAL T M5 3.76 13.04
+PIN auto_in_a_bits_source[1] INPUT SIGNAL T M5 8.36 13.04
+PIN auto_in_a_bits_source[2] INPUT SIGNAL T M5 8.27 13.04
+PIN auto_in_a_bits_source[3] INPUT SIGNAL T M5 7.40 13.04
+PIN auto_in_a_bits_source[4] INPUT SIGNAL T M5 5.96 13.04
+PIN auto_in_a_bits_source[5] INPUT SIGNAL L M4 0.04 8.65
+PIN auto_in_a_bits_source[6] INPUT SIGNAL T M5 4.14 13.04
+PIN auto_in_a_bits_source[7] INPUT SIGNAL T M5 4.72 13.04
+PIN auto_in_a_bits_source[8] INPUT SIGNAL L M4 0.04 8.56
+PIN auto_in_a_bits_source[9] INPUT SIGNAL T M5 5.00 13.04
+PIN auto_in_a_ready OUTPUT SIGNAL R M4 13.04 8.84
+PIN auto_in_a_valid INPUT SIGNAL T M5 6.35 13.04
+PIN auto_in_d_bits_data[0] OUTPUT SIGNAL R M4 13.04 5.68
+PIN auto_in_d_bits_data[10] OUTPUT SIGNAL L M4 0.04 3.28
+PIN auto_in_d_bits_data[11] OUTPUT SIGNAL L M4 0.04 8.36
+PIN auto_in_d_bits_data[12] OUTPUT SIGNAL R M4 13.04 9.90
+PIN auto_in_d_bits_data[13] OUTPUT SIGNAL L M4 0.04 9.42
+PIN auto_in_d_bits_data[14] OUTPUT SIGNAL B M5 9.23 0.04
+PIN auto_in_d_bits_data[15] OUTPUT SIGNAL L M4 0.04 8.94
+PIN auto_in_d_bits_data[16] OUTPUT SIGNAL L M4 0.04 9.80
+PIN auto_in_d_bits_data[17] OUTPUT SIGNAL T M5 9.61 13.04
+PIN auto_in_d_bits_data[18] OUTPUT SIGNAL T M5 9.90 13.04
+PIN auto_in_d_bits_data[19] OUTPUT SIGNAL R M4 13.04 9.71
+PIN auto_in_d_bits_data[1] OUTPUT SIGNAL R M4 13.04 6.35
+PIN auto_in_d_bits_data[20] OUTPUT SIGNAL L M4 0.04 10.00
+PIN auto_in_d_bits_data[21] OUTPUT SIGNAL T M5 3.28 13.04
+PIN auto_in_d_bits_data[22] OUTPUT SIGNAL B M5 2.60 0.04
+PIN auto_in_d_bits_data[23] OUTPUT SIGNAL L M4 0.04 2.80
+PIN auto_in_d_bits_data[24] OUTPUT SIGNAL B M5 8.56 0.04
+PIN auto_in_d_bits_data[25] OUTPUT SIGNAL B M5 2.80 0.04
+PIN auto_in_d_bits_data[26] OUTPUT SIGNAL B M5 3.76 0.04
+PIN auto_in_d_bits_data[27] OUTPUT SIGNAL L M4 0.04 10.09
+PIN auto_in_d_bits_data[28] OUTPUT SIGNAL R M4 13.04 10.67
+PIN auto_in_d_bits_data[29] OUTPUT SIGNAL B M5 9.71 0.04
+PIN auto_in_d_bits_data[2] OUTPUT SIGNAL R M4 13.04 3.08
+PIN auto_in_d_bits_data[30] OUTPUT SIGNAL R M4 13.04 8.94
+PIN auto_in_d_bits_data[31] OUTPUT SIGNAL T M5 9.71 13.04
+PIN auto_in_d_bits_data[32] OUTPUT SIGNAL R M4 13.04 6.73
+PIN auto_in_d_bits_data[33] OUTPUT SIGNAL R M4 13.04 2.41
+PIN auto_in_d_bits_data[34] OUTPUT SIGNAL R M4 13.04 2.60
+PIN auto_in_d_bits_data[35] OUTPUT SIGNAL B M5 9.52 0.04
+PIN auto_in_d_bits_data[36] OUTPUT SIGNAL L M4 0.04 3.18
+PIN auto_in_d_bits_data[37] OUTPUT SIGNAL T M5 2.60 13.04
+PIN auto_in_d_bits_data[38] OUTPUT SIGNAL L M4 0.04 7.98
+PIN auto_in_d_bits_data[39] OUTPUT SIGNAL B M5 9.42 0.04
+PIN auto_in_d_bits_data[3] OUTPUT SIGNAL B M5 8.27 0.04
+PIN auto_in_d_bits_data[40] OUTPUT SIGNAL R M4 13.04 9.80
+PIN auto_in_d_bits_data[41] OUTPUT SIGNAL B M5 8.94 0.04
+PIN auto_in_d_bits_data[42] OUTPUT SIGNAL T M5 10.28 13.04
+PIN auto_in_d_bits_data[43] OUTPUT SIGNAL B M5 9.61 0.04
+PIN auto_in_d_bits_data[44] OUTPUT SIGNAL B M5 2.89 0.04
+PIN auto_in_d_bits_data[45] OUTPUT SIGNAL B M5 3.95 0.04
+PIN auto_in_d_bits_data[46] OUTPUT SIGNAL R M4 13.04 10.00
+PIN auto_in_d_bits_data[47] OUTPUT SIGNAL L M4 0.04 8.84
+PIN auto_in_d_bits_data[48] OUTPUT SIGNAL L M4 0.04 9.23
+PIN auto_in_d_bits_data[49] OUTPUT SIGNAL T M5 9.80 13.04
+PIN auto_in_d_bits_data[4] OUTPUT SIGNAL B M5 3.85 0.04
+PIN auto_in_d_bits_data[50] OUTPUT SIGNAL R M4 13.04 2.51
+PIN auto_in_d_bits_data[51] OUTPUT SIGNAL T M5 2.89 13.04
+PIN auto_in_d_bits_data[52] OUTPUT SIGNAL T M5 2.70 13.04
+PIN auto_in_d_bits_data[53] OUTPUT SIGNAL L M4 0.04 8.08
+PIN auto_in_d_bits_data[54] OUTPUT SIGNAL B M5 3.56 0.04
+PIN auto_in_d_bits_data[55] OUTPUT SIGNAL R M4 13.04 9.13
+PIN auto_in_d_bits_data[56] OUTPUT SIGNAL L M4 0.04 9.04
+PIN auto_in_d_bits_data[57] OUTPUT SIGNAL T M5 2.99 13.04
+PIN auto_in_d_bits_data[58] OUTPUT SIGNAL B M5 8.46 0.04
+PIN auto_in_d_bits_data[59] OUTPUT SIGNAL R M4 13.04 9.61
+PIN auto_in_d_bits_data[5] OUTPUT SIGNAL B M5 8.36 0.04
+PIN auto_in_d_bits_data[60] OUTPUT SIGNAL L M4 0.04 8.27
+PIN auto_in_d_bits_data[61] OUTPUT SIGNAL B M5 9.32 0.04
+PIN auto_in_d_bits_data[62] OUTPUT SIGNAL B M5 10.38 0.04
+PIN auto_in_d_bits_data[63] OUTPUT SIGNAL T M5 10.09 13.04
+PIN auto_in_d_bits_data[6] OUTPUT SIGNAL R M4 13.04 2.99
+PIN auto_in_d_bits_data[7] OUTPUT SIGNAL R M4 13.04 10.48
+PIN auto_in_d_bits_data[8] OUTPUT SIGNAL R M4 13.04 10.57
+PIN auto_in_d_bits_data[9] OUTPUT SIGNAL B M5 2.70 0.04
+PIN auto_in_d_bits_opcode[0] OUTPUT SIGNAL R M4 13.04 7.50
+PIN auto_in_d_bits_opcode[1] OUTPUT SIGNAL R M4 13.04 3.18
+PIN auto_in_d_bits_opcode[2] OUTPUT SIGNAL R M4 13.04 9.04
+PIN auto_in_d_bits_size[0] OUTPUT SIGNAL T M5 3.95 13.04
+PIN auto_in_d_bits_size[1] OUTPUT SIGNAL T M5 7.21 13.04
+PIN auto_in_d_bits_source[0] OUTPUT SIGNAL T M5 7.02 13.04
+PIN auto_in_d_bits_source[10] OUTPUT SIGNAL T M5 5.29 13.04
+PIN auto_in_d_bits_source[11] OUTPUT SIGNAL T M5 6.06 13.04
+PIN auto_in_d_bits_source[12] OUTPUT SIGNAL T M5 3.66 13.04
+PIN auto_in_d_bits_source[1] OUTPUT SIGNAL T M5 9.23 13.04
+PIN auto_in_d_bits_source[2] OUTPUT SIGNAL T M5 9.04 13.04
+PIN auto_in_d_bits_source[3] OUTPUT SIGNAL T M5 7.79 13.04
+PIN auto_in_d_bits_source[4] OUTPUT SIGNAL T M5 6.25 13.04
+PIN auto_in_d_bits_source[5] OUTPUT SIGNAL L M4 0.04 8.46
+PIN auto_in_d_bits_source[6] OUTPUT SIGNAL T M5 4.52 13.04
+PIN auto_in_d_bits_source[7] OUTPUT SIGNAL T M5 5.10 13.04
+PIN auto_in_d_bits_source[8] OUTPUT SIGNAL L M4 0.04 8.17
+PIN auto_in_d_bits_source[9] OUTPUT SIGNAL T M5 5.39 13.04
+PIN auto_in_d_ready INPUT SIGNAL R M4 13.04 7.60
+PIN auto_in_d_valid OUTPUT SIGNAL R M4 13.04 7.69
+PIN auto_int_in_0 INPUT SIGNAL R M4 13.04 7.88
+PIN auto_int_out_0_0 OUTPUT SIGNAL R M4 13.04 3.95
+PIN auto_int_out_1_0 OUTPUT SIGNAL R M4 13.04 4.33
+PIN clock INPUT SIGNAL L M4 0.04 10.67
+PIN reset INPUT SIGNAL R M4 13.04 7.98
+PIN VDD INOUT POWER T M6 6.56 8.46
+PIN VSS INOUT GROUND T M6 6.56 8.07
+CLOCK core_clock 4000.000000
+Clock core_clock
+rise -> rise
+    min     max
+    0.0     0.0 source latency
+   51.8         network latency out_back_front_q.ram[94]$_DFFE_PP_/CLK
+           63.8 network latency out_back_front_q.ram[6]$_DFFE_PP_/CLK
+---------------
+   51.8    63.8 latency
+           12.0 skew
+
+fall -> fall
+    min     max
+    0.0     0.0 source latency
+   52.1         network latency out_back_front_q.ram[94]$_DFFE_PP_/CLK
+           63.2 network latency out_back_front_q.ram[6]$_DFFE_PP_/CLK
+---------------
+   52.1    63.2 latency
+           11.1 skew
+
+

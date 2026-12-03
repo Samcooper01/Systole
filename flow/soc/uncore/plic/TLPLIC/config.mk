@@ -1,0 +1,10 @@
+export PLATFORM    = asap7
+export DESIGN_NAME = TLPLIC
+BLK_DIR := $(dir $(lastword $(MAKEFILE_LIST)))
+export CORNER      = WC
+export SYSTOLE_CLK_PS = 4000
+export VERILOG_FILES = $(shell cat $(BLK_DIR)files.f)
+export SDC_FILE = /home/sam/Geetus2.0/Systole/flow/common/block.sdc
+export CORE_UTILIZATION  = 50
+export CORE_ASPECT_RATIO = 1
+export CORE_MARGIN       = 2

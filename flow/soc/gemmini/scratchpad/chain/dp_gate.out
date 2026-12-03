@@ -1,0 +1,6 @@
+13:18:26 detailed place start (fence held: write_dispatch_q in band Y1582-1742)
+13:30:48 detailed place failed
+Error: detail_place.tcl, 40 DPL-0036
+Elapsed time: 5:57.51[h:]min:sec. CPU time: user 355.96 sys 1.52 (99%). Peak memory: 6998496KB.
+make[1]: *** [Makefile:476: do-3_5_place_dp] Error 1
+make: *** [Makefile:476: /home/sam/Geetus2.0/Systole/flow/_probe/Scratchpad_fake/results/asap7/Scratchpad/base/3_5_place_dp.odb] Error 2

@@ -1,0 +1,7 @@
+hr_region: 12 instances, 20 module types in the region (16 gated, 20 clocked blocks), 17 files written to /home/sam/chipyard-saturn/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleAccCheckBankLocalConfig/hr_region
+10-23 07:18 PM 0026 build start
+10-23 07:22 PM 0026 build end rc=0
+10-23 07:22 PM 0026 checks start (about 85 min)
+10-23 08:34 PM VERIFY 0026 scale_check: IDENTICAL to stock (3116 words)
+10-23 08:34 PM VERIFY 0026 acc_accumulate_check: IDENTICAL to stock (1548 words)
+10-23 08:34 PM VERIFY 0026 PASSED

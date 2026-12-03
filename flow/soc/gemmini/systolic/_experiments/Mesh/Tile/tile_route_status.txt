@@ -1,0 +1,8 @@
+[2026-08-30 13:11:43] === Tile FULL (corrected pins: on-track + inward pads) START ===
+[2026-08-30 13:11:43] >> make place (timeout 7200s)
+[2026-08-30 14:12:13]    make place -> exit 0
+[2026-08-30 14:12:13]    GATE 3_2: PPL-0070=0
+0 (want 0)
+[2026-08-30 14:12:13] >> make cts (timeout 5400s)
+[2026-08-30 14:28:43]    make cts -> exit 0
+[2026-08-30 14:28:43] >> make route (timeout 21600s)

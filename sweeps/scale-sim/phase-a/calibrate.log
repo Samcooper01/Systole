@@ -1,0 +1,54 @@
+  scalesim ws 16x16 64x64x64 -> 1759 cycles
+  scalesim ws 16x16 128x64x64 -> 2783 cycles
+  scalesim ws 16x16 64x128x64 -> 3519 cycles
+  scalesim ws 16x16 64x64x128 -> 3519 cycles
+  scalesim ws 16x16 128x128x128 -> 11135 cycles
+  scalesim ws 16x16 256x64x64 -> 4831 cycles
+  scalesim ws 32x32 64x64x64 -> 631 cycles
+  scalesim ws 32x32 128x64x64 -> 887 cycles
+  scalesim ws 32x32 64x128x64 -> 1263 cycles
+  scalesim ws 32x32 64x64x128 -> 1263 cycles
+  scalesim ws 32x32 128x128x128 -> 3551 cycles
+  scalesim ws 32x32 256x64x64 -> 1399 cycles
+  scalesim os 16x16 64x64x64 -> 1503 cycles
+  scalesim os 16x16 128x64x64 -> 3007 cycles
+  scalesim os 16x16 64x128x64 -> 3007 cycles
+  scalesim os 16x16 64x64x128 -> 2527 cycles
+  scalesim os 16x16 128x128x128 -> 10111 cycles
+  scalesim os 16x16 256x64x64 -> 6015 cycles
+  scalesim os 32x32 64x64x64 -> 503 cycles
+  scalesim os 32x32 128x64x64 -> 1007 cycles
+  scalesim os 32x32 64x128x64 -> 1007 cycles
+  scalesim os 32x32 64x64x128 -> 759 cycles
+  scalesim os 32x32 128x128x128 -> 3039 cycles
+  scalesim os 32x32 256x64x64 -> 2015 cycles
+
+calibration: {'ws': {'rc': 2.9916992187500004, 'c': -1.9114583333333508}, 'os': {'rc': 1.9931640625000002, 'c': -1.9270833333333388}}
+
+=== validation (predicted vs SCALE-Sim actual) ===
+  ws 16x16 64x64x64: actual 1759, pred 1759, err +0.0%
+  ws 16x16 128x64x64: actual 2783, pred 2783, err +0.0%
+  ws 16x16 64x128x64: actual 3519, pred 3519, err -0.0%
+  ws 16x16 64x64x128: actual 3519, pred 3519, err -0.0%
+  ws 16x16 128x128x128: actual 11135, pred 11133, err -0.0%
+  ws 16x16 256x64x64: actual 4831, pred 4831, err +0.0%
+  ws 32x32 64x64x64: actual 631, pred 631, err +0.0%
+  ws 32x32 128x64x64: actual 887, pred 887, err +0.0%
+  ws 32x32 64x128x64: actual 1263, pred 1263, err -0.0%
+  ws 32x32 64x64x128: actual 1263, pred 1263, err -0.0%
+  ws 32x32 128x128x128: actual 3551, pred 3549, err -0.1%
+  ws 32x32 256x64x64: actual 1399, pred 1399, err +0.0%
+  os 16x16 64x64x64: actual 1503, pred 1503, err +0.0%
+  os 16x16 128x64x64: actual 3007, pred 3007, err -0.0%
+  os 16x16 64x128x64: actual 3007, pred 3007, err -0.0%
+  os 16x16 64x64x128: actual 2527, pred 2527, err +0.0%
+  os 16x16 128x128x128: actual 10111, pred 10110, err -0.0%
+  os 16x16 256x64x64: actual 6015, pred 6014, err -0.0%
+  os 32x32 64x64x64: actual 503, pred 503, err +0.1%
+  os 32x32 128x64x64: actual 1007, pred 1007, err -0.0%
+  os 32x32 64x128x64: actual 1007, pred 1007, err -0.0%
+  os 32x32 64x64x128: actual 759, pred 759, err +0.1%
+  os 32x32 128x128x128: actual 3039, pred 3038, err -0.0%
+  os 32x32 256x64x64: actual 2015, pred 2014, err -0.1%
+
+mean abs error: 0.03%, max: 0.08%

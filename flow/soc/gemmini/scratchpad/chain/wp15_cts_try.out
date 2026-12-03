@@ -1,0 +1,61 @@
+CLOCK PORT MOVED to the left edge at y 1502.7 um (the accumulator macro's clock pin)
+CLOCK GROUPS: bypassed 0 buffers on the clock input net
+CLOCK GROUPS sram_gap01: 8238 sinks behind clk_split_sram_gap01
+CLOCK GROUPS sram_gap12: 264 sinks behind clk_split_sram_gap12
+CLOCK GROUPS sram_gap23: 7480 sinks behind clk_split_sram_gap23
+CLOCK GROUPS sram_right: 107 sinks behind clk_split_sram_right
+CLOCK GROUPS sram_bottom: 512 sinks behind clk_split_sram_bottom
+CLOCK GROUPS left_strip: 4218 sinks behind clk_split_left_strip
+CLOCK GROUPS acc: 1 sinks behind clk_split_acc
+CLOCK GROUPS main: 35223 sinks behind clk_split_main
+CLOCK GROUPS: the clock input net now drives 8 inputs: clk_split_main/A clk_split_acc/A clk_split_left_strip/A clk_split_sram_bottom/A clk_split_sram_right/A clk_split_sram_gap23/A clk_split_sram_gap12/A clk_split_sram_gap01/A
+[INFO CTS-0010]  Clock net "clock" has 8 sinks.
+[INFO CTS-0010]  Clock net "clock_main" has 35223 sinks.
+[INFO CTS-0010]  Clock net "clock_left_strip" has 4218 sinks.
+[INFO CTS-0010]  Clock net "clock_sram_bottom" has 512 sinks.
+[INFO CTS-0010]  Clock net "clock_sram_right" has 107 sinks.
+[INFO CTS-0010]  Clock net "clock_sram_gap23" has 7480 sinks.
+[INFO CTS-0010]  Clock net "clock_sram_gap12" has 264 sinks.
+[INFO CTS-0010]  Clock net "clock_sram_gap01" has 8238 sinks.
+[INFO CTS-0102]  Path depth 9 - 9
+[INFO CTS-0102]  Path depth 14 - 15
+[INFO CTS-0102]  Path depth 6 - 7
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0102]  Path depth 8 - 9
+[INFO CTS-0102]  Path depth 4 - 4
+[INFO CTS-0102]  Path depth 8 - 9
+CLOCK BALANCE pass 1 target 2548: main 2093 sram_right 1252 sram_gap23 2062 left_strip 1834 sram_gap01 2179 sram_bottom 1896 sram_gap12 1780 acc 2548
+CLOCK BALANCE pass 1: 25 delay buffers in front of main
+CLOCK BALANCE pass 1: 72 delay buffers in front of sram_right
+CLOCK BALANCE pass 1: 27 delay buffers in front of sram_gap23
+CLOCK BALANCE pass 1: 40 delay buffers in front of left_strip
+CLOCK BALANCE pass 1: 20 delay buffers in front of sram_gap01
+CLOCK BALANCE pass 1: 36 delay buffers in front of sram_bottom
+CLOCK BALANCE pass 1: 43 delay buffers in front of sram_gap12
+CLOCK BALANCE pass 2 target 2786: main 2627 sram_right 2786 sram_gap23 2638 left_strip 2687 sram_gap01 2605 sram_bottom 2663 sram_gap12 2696 acc 2548
+CLOCK BALANCE pass 2: 9 delay buffers in front of main
+CLOCK BALANCE pass 2: 8 delay buffers in front of sram_gap23
+CLOCK BALANCE pass 2: 5 delay buffers in front of left_strip
+CLOCK BALANCE pass 2: 10 delay buffers in front of sram_gap01
+CLOCK BALANCE pass 2: 7 delay buffers in front of sram_bottom
+CLOCK BALANCE pass 2: 5 delay buffers in front of sram_gap12
+CLOCK BALANCE pass 2: 13 delay buffers in front of acc
+CLOCK BALANCE pass 3 target 2827: main 2819 sram_right 2786 sram_gap23 2809 left_strip 2793 sram_gap01 2818 sram_bottom 2812 sram_gap12 2803 acc 2827
+CLOCK BALANCE pass 3: 2 delay buffers in front of sram_right
+CLOCK BALANCE pass 3: 1 delay buffers in front of sram_gap23
+CLOCK BALANCE pass 3: 2 delay buffers in front of left_strip
+CLOCK BALANCE pass 3: 1 delay buffers in front of sram_gap01
+CLOCK BALANCE pass 3: 1 delay buffers in front of sram_bottom
+CLOCK BALANCE pass 3: 1 delay buffers in front of sram_gap12
+CLOCK BALANCE final: main 2819 sram_right 2828 sram_gap23 2830 left_strip 2836 sram_gap01 2839 sram_bottom 2833 sram_gap12 2824 acc 2827
+CLOCK BALANCE DONE (no repair)
+HRSTA wp15try_cts SS (clock 900 ps): worst -1040 ps, endpoints with negative slack 13288; hold worst -257 ps
+HRSTA_PATH -1040 writer_req_q/wrap_1$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -789 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -742 mvin_rep_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n220
+HRSTA wp15try_cts TT (clock 1000 ps): worst -460 ps, endpoints with negative slack 63; hold worst -254 ps
+HRSTA_PATH -460 writer_req_q/wrap_1$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -305 mvin_scale_acc_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n223
+HRSTA_PATH -273 mvin_rep_out_enq_ptr$_SDFF_PP0_/QN -> acc_subsystem/n220
+01:41 AM TRY DONE

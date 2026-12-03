@@ -1,0 +1,1027 @@
+diff --git a/software/gemmini-rocc-tests b/software/gemmini-rocc-tests
+--- a/software/gemmini-rocc-tests
++++ b/software/gemmini-rocc-tests
+@@ -1 +1 @@
+-Subproject commit 7c540b3adf1b86ad93d07f893abe3a73489b568e
++Subproject commit 7c540b3adf1b86ad93d07f893abe3a73489b568e-dirty
+diff --git a/src/main/scala/gemmini/AccumulatorMem.scala b/src/main/scala/gemmini/AccumulatorMem.scala
+index a199aee..4111138 100644
+--- a/src/main/scala/gemmini/AccumulatorMem.scala
++++ b/src/main/scala/gemmini/AccumulatorMem.scala
+@@ -67,7 +67,7 @@ class AccPipe[T <: Data : Arithmetic](latency: Int, t: T)(implicit ev: Arithmeti
+     val sum = Output(t.cloneType)
+   })
+   import ev._
+-  io.sum := ShiftRegister(io.op1 + io.op2, latency)
++  io.sum := io.op1.addPipelined(io.op2, latency) // Systole (patch 0011): registers inside the adder
+ }
+ 
+ class AccPipeShared[T <: Data : Arithmetic](latency: Int, t: Vec[Vec[T]], banks: Int) extends Module {
+@@ -93,7 +93,10 @@ class AccumulatorMem[T <: Data, U <: Data](
+   n: Int, t: Vec[Vec[T]], scale_func: (T, U) => T, scale_t: U,
+   acc_singleported: Boolean, acc_sub_banks: Int,
+   use_shared_ext_mem: Boolean, use_tl_ext_ram: Boolean,
+-  acc_latency: Int, acc_type: T, is_dummy: Boolean
++  acc_latency: Int, acc_type: T, is_dummy: Boolean,
++  read_resp_registered: Boolean = false,
++  adder_input_registered: Boolean = false,
++  read_req_registered: Boolean = false
+ )
+   (implicit ev: Arithmetic[T]) extends Module {
+   // TODO Do writes in this module work with matrices of size 2? If we try to read from an address right after writing
+@@ -108,6 +111,14 @@ class AccumulatorMem[T <: Data, U <: Data](
+   // TODO unify this with TwoPortSyncMemIO
+   val io = IO(new AccumulatorMemIO(n, t, scale_t, acc_sub_banks, use_shared_ext_mem))
+ 
++  // Systole (patch 0016, default off): the read request crosses the module boundary through a
++  // two-entry queue, so io.read.req.ready is the queue's not-full flag (a register) instead of a
++  // function of the response handshake, the write port and the address hazards (in the routed
++  // macro those were 400 to 660 ps input-to-output arcs that the shell closed a loop through). The
++  // issue rule below works on the queue's head; a read takes one cycle longer. Without the flag
++  // the request is issued straight from the boundary, as stock.
++  val read_req = if (read_req_registered) Queue(io.read.req, 2) else io.read.req
++
+   require (acc_latency >= 2)
+ 
+   val pipelined_writes = Reg(Vec(acc_latency, Valid(new AccumulatorWriteReq(n, t))))
+@@ -124,9 +135,21 @@ class AccumulatorMem[T <: Data, U <: Data](
+   rdata_for_read_resp := DontCare
+ 
+   val adder_sum = io.adder.sum
+-  io.adder.valid := pipelined_writes(0).valid && pipelined_writes(0).bits.acc
+-  io.adder.op1 := rdata_for_adder
+-  io.adder.op2 := pipelined_writes(0).bits.data
++  // Systole (patch 0014, default off): the SRAM's read data went from the bank output through the
++  // bank mux and the recode straight into the adder's first pipeline stage (1.19 ns at the typical
++  // corner, the wall of the routed AccumulatorSubsystem after patches 0011-0013). With
++  // adder_input_registered both operands and the valid are registered here, one cycle later; the
++  // shared adder is then built one stage shorter (Scratchpad.scala) so the sum still arrives for the
++  // oldest pipelined write, and acc_latency is one deeper (5).
++  if (adder_input_registered) {
++    io.adder.valid := RegNext(pipelined_writes(0).valid && pipelined_writes(0).bits.acc, false.B)
++    io.adder.op1 := RegNext(rdata_for_adder)
++    io.adder.op2 := RegNext(pipelined_writes(0).bits.data)
++  } else {
++    io.adder.valid := pipelined_writes(0).valid && pipelined_writes(0).bits.acc
++    io.adder.op1 := rdata_for_adder
++    io.adder.op2 := pipelined_writes(0).bits.data
++  }
+ 
+   val block_read_req = WireInit(false.B)
+   val block_write_req = WireInit(false.B)
+@@ -184,8 +207,8 @@ class AccumulatorMem[T <: Data, U <: Data](
+     mem.io.mask := oldest_pipelined_write.bits.mask
+     rdata_for_adder := mem.io.rdata
+     rdata_for_read_resp := mem.io.rdata
+-    mem.io.raddr := Mux(io.write.fire && io.write.bits.acc, io.write.bits.addr, io.read.req.bits.addr)
+-    mem.io.ren := io.read.req.fire || (io.write.fire && io.write.bits.acc)
++    mem.io.raddr := Mux(io.write.fire && io.write.bits.acc, io.write.bits.addr, read_req.bits.addr)
++    mem.io.ren := read_req.fire || (io.write.fire && io.write.bits.acc)
+   } else if (!is_dummy) {
+     val rmw_req = Wire(Decoupled(UInt()))
+     rmw_req.valid := io.write.valid && io.write.bits.acc
+@@ -195,8 +218,8 @@ class AccumulatorMem[T <: Data, U <: Data](
+     block_write_req := !rmw_req.ready
+ 
+     val only_read_req = Wire(Decoupled(UInt()))
+-    only_read_req.valid := io.read.req.valid
+-    only_read_req.bits := io.read.req.bits.addr
++    only_read_req.valid := read_req.valid
++    only_read_req.bits := read_req.bits.addr
+     only_read_req.ready := true.B
+ 
+     block_read_req := !only_read_req.ready
+@@ -266,7 +289,7 @@ class AccumulatorMem[T <: Data, U <: Data](
+             rmw_req.ready := false.B
+           }
+ 
+-          when (isThisBank(io.read.req.bits.addr) && getBankIdx(io.read.req.bits.addr) === e.addr) {
++          when (isThisBank(read_req.bits.addr) && getBankIdx(read_req.bits.addr) === e.addr) {
+             only_read_req.ready := false.B
+           }
+         }
+@@ -344,7 +367,12 @@ class AccumulatorMem[T <: Data, U <: Data](
+     }
+   }
+ 
+-  val q = Module(new Queue(new AccumulatorReadResp(t, scale_t),  1, true, true))
++  // Systole (fallback for the read-response wall, default off): the stock queue is one entry with
++  // flow-through, so the SRAM output crosses the queue's select (a 2048-wide fanout) combinationally.
++  // The registered form is a plain two-entry queue; the read-issue rule below changes with it so the
++  // accumulator still serves one read per cycle (see q_has_room). Responses arrive one cycle later.
++  val q = if (read_resp_registered) Module(new Queue(new AccumulatorReadResp(t, scale_t), 2))
++          else Module(new Queue(new AccumulatorReadResp(t, scale_t),  1, true, true))
+   q.io.enq.bits.data := rdata_for_read_resp
+ 
+   if (is_dummy) {
+@@ -352,15 +380,15 @@ class AccumulatorMem[T <: Data, U <: Data](
+     rdata_for_adder := DontCare
+   }
+ 
+-  q.io.enq.bits.scale := RegNext(io.read.req.bits.scale)
+-  q.io.enq.bits.igelu_qb := RegNext(io.read.req.bits.igelu_qb)
+-  q.io.enq.bits.igelu_qc := RegNext(io.read.req.bits.igelu_qc)
+-  q.io.enq.bits.iexp_qln2 := RegNext(io.read.req.bits.iexp_qln2)
+-  q.io.enq.bits.iexp_qln2_inv := RegNext(io.read.req.bits.iexp_qln2_inv)
+-  q.io.enq.bits.act := RegNext(io.read.req.bits.act)
+-  q.io.enq.bits.fromDMA := RegNext(io.read.req.bits.fromDMA)
++  q.io.enq.bits.scale := RegNext(read_req.bits.scale)
++  q.io.enq.bits.igelu_qb := RegNext(read_req.bits.igelu_qb)
++  q.io.enq.bits.igelu_qc := RegNext(read_req.bits.igelu_qc)
++  q.io.enq.bits.iexp_qln2 := RegNext(read_req.bits.iexp_qln2)
++  q.io.enq.bits.iexp_qln2_inv := RegNext(read_req.bits.iexp_qln2_inv)
++  q.io.enq.bits.act := RegNext(read_req.bits.act)
++  q.io.enq.bits.fromDMA := RegNext(read_req.bits.fromDMA)
+   q.io.enq.bits.acc_bank_id := DontCare
+-  q.io.enq.valid := RegNext(io.read.req.fire)
++  q.io.enq.valid := RegNext(read_req.fire)
+ 
+   val p = q.io.deq
+ 
+@@ -376,11 +404,15 @@ class AccumulatorMem[T <: Data, U <: Data](
+   io.read.resp.valid := p.valid
+   p.ready := io.read.resp.ready
+ 
+-  val q_will_be_empty = (q.io.count +& q.io.enq.fire) - q.io.deq.fire === 0.U
+-  io.read.req.ready := q_will_be_empty && (
++  // A response arrives the cycle after its request fires and is not backpressured, so a request may
++  // only fire when the queue is certain to accept that response. Stock: the queue will be empty.
++  // Registered: the two-entry queue will hold at most one entry, so one slot is free for it.
++  val q_count_next = (q.io.count +& q.io.enq.fire) - q.io.deq.fire
++  val q_will_be_empty = if (read_resp_registered) q_count_next <= 1.U else q_count_next === 0.U
++  read_req.ready := q_will_be_empty && (
+       // Make sure we aren't accumulating, which would take over both ports
+       !(io.write.valid && io.write.bits.acc) &&
+-      !pipelined_writes.map(r => r.valid && r.bits.addr === io.read.req.bits.addr).reduce(_||_)  &&
++      !pipelined_writes.map(r => r.valid && r.bits.addr === read_req.bits.addr).reduce(_||_)  &&
+       !block_read_req
+   )
+ 
+@@ -391,6 +423,6 @@ class AccumulatorMem[T <: Data, U <: Data](
+     pipelined_writes.foreach(_.valid := false.B)
+   }
+ 
+-  // assert(!(io.read.req.valid && io.write.en && io.write.acc), "reading and accumulating simultaneously is not supported")
+-  assert(!(io.read.req.fire && io.write.fire && io.read.req.bits.addr === io.write.bits.addr), "reading from and writing to same address is not supported")
++  // assert(!(read_req.valid && io.write.en && io.write.acc), "reading and accumulating simultaneously is not supported")
++  assert(!(read_req.fire && io.write.fire && read_req.bits.addr === io.write.bits.addr), "reading from and writing to same address is not supported")
+ }
+diff --git a/src/main/scala/gemmini/AccumulatorScale.scala b/src/main/scala/gemmini/AccumulatorScale.scala
+index fdaf096..79905df 100644
+--- a/src/main/scala/gemmini/AccumulatorScale.scala
++++ b/src/main/scala/gemmini/AccumulatorScale.scala
+@@ -94,7 +94,8 @@ class AccumulatorScale[T <: Data, U <: Data](
+   scale_func: (T, U) => T,
+   num_scale_units: Int,
+   latency: Int,
+-  has_nonlinear_activations: Boolean, has_normalizations: Boolean)(implicit ev: Arithmetic[T]) extends Module {
++  has_nonlinear_activations: Boolean, has_normalizations: Boolean,
++  staged_float_scale: Boolean = false)(implicit ev: Arithmetic[T]) extends Module {
+ 
+   import ev._
+ 
+@@ -106,7 +107,95 @@ class AccumulatorScale[T <: Data, U <: Data](
+   val out = Wire(Decoupled(new AccumulatorScaleResp[T](
+     fullDataType, rDataType)(ev)))
+ 
+-  if (num_scale_units == -1) {
++  if (num_scale_units == -1 && staged_float_scale && FloatScaleStages.supports(t, scale_t) && latency >= 4) {
++    // Systole (patch 0012): the same scale-and-clip as the branch below, cut into the pipeline's
++    // stages (FloatScaleStages) instead of computed on the whole row before its first register.
++    // The activation and the choice of scale operand stay in stage 0, on the same transaction the
++    // original read them from (the pipeline applies its first function to its input).
++    val tf = t.asInstanceOf[Float]
++    val uf = scale_t.asInstanceOf[Float]
++    val rf = rDataType.head.head.asInstanceOf[Float]
++    val rows = fullDataType.size
++    val cols = fullDataType.head.size
++    class ScalePayload extends Bundle {
++      val resp = new AccumulatorReadRespWithFullData(fullDataType, scale_t)(ev)
++      val scale_rec = UInt(FloatScaleStages.scaleRecW(uf, tf).W)
++      val st = Vec(rows * cols, UInt(FloatScaleStages.stageW(tf).W))
++    }
++    // with a fifth stage the scale's resize gets its own stage (see FloatScaleStages.scaleResize)
++    val resize_stage = latency >= 5
++    def stageResize(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      y.scale_rec := FloatScaleStages.scaleResize(x.scale_rec, uf, tf)
++      y
++    }
++    val data = io.in.bits.acc_read_resp.data
++    val act = io.in.bits.acc_read_resp.act
++    val igelu_qb = io.in.bits.acc_read_resp.igelu_qb
++    val igelu_qc = io.in.bits.acc_read_resp.igelu_qc
++    val iexp_qln2 = io.in.bits.acc_read_resp.iexp_qln2
++    val iexp_qln2_inv = io.in.bits.acc_read_resp.iexp_qln2_inv
++    val scale = io.in.bits.acc_read_resp.scale
++    // stage 0 (activation, choice of scale operand, recode, scale resize) is computed below, on the
++    // module input, in front of the pipeline's first register: a stage function runs inside the
++    // Pipeline module and cannot read this module's ports
++    def stage1(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      for (k <- 0 until rows * cols) y.st(k) := FloatScaleStages.multiply(x.st(k), x.scale_rec, tf)
++      y
++    }
++    def stage2(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      for (k <- 0 until rows * cols) y.st(k) := FloatScaleStages.round(x.st(k), tf)
++      y
++    }
++    def stage3(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      for (i <- 0 until rows; j <- 0 until cols)
++        y.resp.resp.data(i)(j) := FloatScaleStages.output(x.st(i * cols + j), tf, rf).asTypeOf(rf)
++      y
++    }
++    val comb: Seq[ScalePayload => ScalePayload] =
++      if (resize_stage) Seq((x: ScalePayload) => x, stageResize _, stage1 _, stage2 _, stage3 _) ++ Seq.fill(latency - 4)((x: ScalePayload) => x)
++      else Seq((x: ScalePayload) => x, stage1 _, stage2 _, stage3 _) ++ Seq.fill(latency - 3)((x: ScalePayload) => x)
++    val pipe = Module(new Pipeline(new ScalePayload, latency)(comb))
++    pipe.io.in.valid := io.in.valid
++    io.in.ready := pipe.io.in.ready
++    pipe.io.in.bits.resp.resp := io.in.bits.acc_read_resp
++    pipe.io.in.bits.resp.full_data := acc_read_data
++    locally {
++      val scale_sel: U = if (has_normalizations) MuxCase(scale, Seq(
++        (has_nonlinear_activations.B && has_normalizations.B && act === Activation.LAYERNORM) ->
++          io.in.bits.inv_stddev,
++        (has_nonlinear_activations.B && has_normalizations.B && act === Activation.SOFTMAX) ->
++          io.in.bits.inv_sum_exp.asTypeOf(scale_t)
++      )).asTypeOf(scale_t) else scale.asTypeOf(scale_t)
++      pipe.io.in.bits.scale_rec := (if (resize_stage) FloatScaleStages.scaleRecOwn(scale_sel.asUInt, uf) else FloatScaleStages.scaleRec(scale_sel.asUInt, uf, tf))
++      for (i <- 0 until rows; j <- 0 until cols) {
++        val e = data(i)(j)
++        val e_act = MuxCase(e, if (has_normalizations) Seq(
++          (has_nonlinear_activations.B && act === Activation.RELU) -> e.relu,
++          (has_nonlinear_activations.B && has_normalizations.B && act === Activation.LAYERNORM) ->
++            (e - io.in.bits.mean),
++          (has_nonlinear_activations.B && has_normalizations.B && act === Activation.IGELU) ->
++            AccumulatorScale.igelu(e, igelu_qb, igelu_qc),
++          (has_nonlinear_activations.B && has_normalizations.B && act === Activation.SOFTMAX) ->
++            AccumulatorScale.iexp(e - io.in.bits.max, iexp_qln2, iexp_qln2_inv, igelu_qb, igelu_qc),
++        ) else Seq(
++          (has_nonlinear_activations.B && act === Activation.RELU) -> e.relu
++        ))
++        pipe.io.in.bits.st(i * cols + j) := FloatScaleStages.recode(e_act.asUInt, tf)
++      }
++    }
++    val pipe_out = pipe.io.out
++
++    out.valid := pipe_out.valid
++    pipe_out.ready := out.ready
++    out.bits.full_data := pipe_out.bits.resp.full_data
++    out.bits.data      := pipe_out.bits.resp.resp.data
++    out.bits.fromDMA   := pipe_out.bits.resp.resp.fromDMA
++    out.bits.acc_bank_id := pipe_out.bits.resp.resp.acc_bank_id
++  } else if (num_scale_units == -1) {
+     val data = io.in.bits.acc_read_resp.data
+     val act = io.in.bits.acc_read_resp.act
+     val igelu_qb = io.in.bits.acc_read_resp.igelu_qb
+diff --git a/src/main/scala/gemmini/Arithmetic.scala b/src/main/scala/gemmini/Arithmetic.scala
+index de059df..6dd6aee 100644
+--- a/src/main/scala/gemmini/Arithmetic.scala
++++ b/src/main/scala/gemmini/Arithmetic.scala
+@@ -32,6 +32,10 @@ abstract class ArithmeticOps[T <: Data](self: T) {
+   def *(t: T): T
+   def mac(m1: T, m2: T): T // Returns (m1 * m2 + self)
+   def +(t: T): T
++  // Systole (patch 0011): self + t with `latency` register stages, placed INSIDE the adder where the
++  // type allows (the floating-point add is a full multiply-add in one cycle, the accumulator's wall).
++  // The default keeps the old behaviour: the registers follow the combinational sum.
++  def addPipelined(t: T, latency: Int): T = ShiftRegister(this + t, latency)
+   def -(t: T): T
+   def >>(u: UInt): T // This is a rounding shift! Rounds away from 0
+   def >(t: T): Bool
+@@ -428,6 +432,40 @@ object Arithmetic {
+         result
+       }
+ 
++      // Systole (patch 0011): the same add as `+` (t * 1 + self through hardfloat's multiply-add), but
++      // through patch 0008's pipelined MulAddRecFNPipe (up to three stages: carry-save multiply, add,
++      // round), the remaining stages as plain registers. Bit-identical to `+`: the pipe splits the same
++      // computation. The accumulator (AccPipe) uses it so its latency buys frequency instead of sitting
++      // behind a 2.7 ns combinational add.
++      override def addPipelined(t: Float, latency: Int): Float = {
++        require(self.getWidth >= t.getWidth)
++        val t_rec = if (t.isRecoded) t.bits else recFNFromFN(t.expWidth, t.sigWidth, t.bits)
++        val self_rec = if (self.isRecoded) self.bits else recFNFromFN(self.expWidth, self.sigWidth, self.bits)
++        val in_to_rec_fn = Module(new INToRecFN(1, self.expWidth, self.sigWidth))
++        in_to_rec_fn.io.signedIn := false.B
++        in_to_rec_fn.io.in := 1.U
++        in_to_rec_fn.io.roundingMode := consts.round_near_even
++        in_to_rec_fn.io.detectTininess := consts.tininess_afterRounding
++        val one_rec = in_to_rec_fn.io.out
++        val t_resizer = Module(new RecFNToRecFN(t.expWidth, t.sigWidth, self.expWidth, self.sigWidth))
++        t_resizer.io.in := t_rec
++        t_resizer.io.roundingMode := consts.round_near_even
++        t_resizer.io.detectTininess := consts.tininess_afterRounding
++        val t_rec_resized = t_resizer.io.out
++        val pipe_latency = latency min 3
++        val muladder = Module(new freechips.rocketchip.tile.MulAddRecFNPipe(pipe_latency, self.expWidth, self.sigWidth))
++        muladder.io.validin := true.B
++        muladder.io.op := 0.U
++        muladder.io.roundingMode := consts.round_near_even
++        muladder.io.detectTininess := consts.tininess_afterRounding
++        muladder.io.a := t_rec_resized
++        muladder.io.b := one_rec
++        muladder.io.c := self_rec
++        val result = Wire(Float(self.expWidth, self.sigWidth, self.isRecoded))
++        result.bits := (if (result.isRecoded) muladder.io.out else fNFromRecFN(self.expWidth, self.sigWidth, muladder.io.out))
++        ShiftRegister(result, latency - pipe_latency)
++      }
++
+       override def -(t: Float): Float = {
+         val t_sgn = t.bits(t.getWidth-1)
+         val neg_t = Cat(~t_sgn, t.bits(t.getWidth-2,0)).asTypeOf(t)
+diff --git a/src/main/scala/gemmini/DMA.scala b/src/main/scala/gemmini/DMA.scala
+index 5b91185..9bbaf95 100644
+--- a/src/main/scala/gemmini/DMA.scala
++++ b/src/main/scala/gemmini/DMA.scala
+@@ -81,15 +81,47 @@ class StreamReader[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T
+     core.module.io.flush := io.flush
+ 
+     xactTracker.io.alloc <> core.module.io.reserve
+-    xactTracker.io.peek.xactid := RegEnableThru(core.module.io.beatData.bits.xactid, beatPacker.io.req.fire)
+-    xactTracker.io.peek.pop := beatPacker.io.in.fire && core.module.io.beatData.bits.last
+ 
+-    core.module.io.beatData.ready := beatPacker.io.in.ready
+-    beatPacker.io.req.valid := core.module.io.beatData.valid
+-    beatPacker.io.req.bits := xactTracker.io.peek.entry
+-    beatPacker.io.req.bits.lg_len_req := core.module.io.beatData.bits.lg_len_req
+-    beatPacker.io.in.valid := core.module.io.beatData.valid
+-    beatPacker.io.in.bits := core.module.io.beatData.bits.data
++    // Systole (patch 0019): with dma_reader_beat_registered each beat is registered together with its
++    // transaction entry, looked up from the beat's own transaction id when it arrives; the tracker entry is
++    // released when the transaction's last beat enters that stage. The beat packer then reads its request
++    // and its data from flops: before, accepting a new request let the tracker's 16-way entry select feed
++    // the packer's shift and buffer update in the same cycle (a 57-gate loop through the tracker, 1.5 ns at
++    // the slow corner). A move-in takes one cycle longer; one beat per cycle as before (two-entry queue).
++    val packer_entry = Wire(new XactTrackerEntry(maxBytes, spadWidth, accWidth, spad_rows, acc_rows, maxBytes, config.mvin_scale_t_bits, nCmds))
++    if (config.dma_reader_beat_registered) {
++      class BeatWithEntry extends Bundle {
++        val beat = new StreamReadBeat(nXacts, beatBits, maxBytes)
++        val entry = new XactTrackerEntry(maxBytes, spadWidth, accWidth, spad_rows, acc_rows, maxBytes, config.mvin_scale_t_bits, nCmds)
++      }
++      val beat_in = Wire(Decoupled(new BeatWithEntry))
++      beat_in.valid := core.module.io.beatData.valid
++      beat_in.bits.beat := core.module.io.beatData.bits
++      beat_in.bits.entry := xactTracker.io.peek.entry
++      core.module.io.beatData.ready := beat_in.ready
++      xactTracker.io.peek.xactid := core.module.io.beatData.bits.xactid
++      xactTracker.io.peek.pop := beat_in.fire && core.module.io.beatData.bits.last
++      val beat_q = regQueue2(beat_in)
++      beat_q.ready := beatPacker.io.in.ready
++      beatPacker.io.req.valid := beat_q.valid
++      beatPacker.io.req.bits := beat_q.bits.entry
++      beatPacker.io.req.bits.lg_len_req := beat_q.bits.beat.lg_len_req
++      beatPacker.io.in.valid := beat_q.valid
++      beatPacker.io.in.bits := beat_q.bits.beat.data
++      packer_entry := beat_q.bits.entry
++      io.busy := xactTracker.io.busy || beat_q.valid   // a beat still in the stage keeps the reader busy
++    } else {
++      xactTracker.io.peek.xactid := RegEnableThru(core.module.io.beatData.bits.xactid, beatPacker.io.req.fire)
++      xactTracker.io.peek.pop := beatPacker.io.in.fire && core.module.io.beatData.bits.last
++
++      core.module.io.beatData.ready := beatPacker.io.in.ready
++      beatPacker.io.req.valid := core.module.io.beatData.valid
++      beatPacker.io.req.bits := xactTracker.io.peek.entry
++      beatPacker.io.req.bits.lg_len_req := core.module.io.beatData.bits.lg_len_req
++      beatPacker.io.in.valid := core.module.io.beatData.valid
++      beatPacker.io.in.bits := core.module.io.beatData.bits.data
++      packer_entry := xactTracker.io.peek.entry
++    }
+ 
+     beatPacker.io.out.ready := io.resp.ready
+     io.resp.valid := beatPacker.io.out.valid
+@@ -99,12 +131,12 @@ class StreamReader[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T
+     io.resp.bits.is_acc := beatPacker.io.out.bits.is_acc
+     io.resp.bits.accumulate := beatPacker.io.out.bits.accumulate
+     io.resp.bits.has_acc_bitwidth := beatPacker.io.out.bits.has_acc_bitwidth
+-    io.resp.bits.scale := RegEnable(xactTracker.io.peek.entry.scale, beatPacker.io.req.fire)
+-    io.resp.bits.repeats := RegEnable(xactTracker.io.peek.entry.repeats, beatPacker.io.req.fire)
+-    io.resp.bits.pixel_repeats := RegEnable(xactTracker.io.peek.entry.pixel_repeats, beatPacker.io.req.fire)
+-    io.resp.bits.len := RegEnable(xactTracker.io.peek.entry.len, beatPacker.io.req.fire)
+-    io.resp.bits.cmd_id := RegEnable(xactTracker.io.peek.entry.cmd_id, beatPacker.io.req.fire)
+-    io.resp.bits.bytes_read := RegEnable(xactTracker.io.peek.entry.bytes_to_read, beatPacker.io.req.fire)
++    io.resp.bits.scale := RegEnable(packer_entry.scale, beatPacker.io.req.fire)
++    io.resp.bits.repeats := RegEnable(packer_entry.repeats, beatPacker.io.req.fire)
++    io.resp.bits.pixel_repeats := RegEnable(packer_entry.pixel_repeats, beatPacker.io.req.fire)
++    io.resp.bits.len := RegEnable(packer_entry.len, beatPacker.io.req.fire)
++    io.resp.bits.cmd_id := RegEnable(packer_entry.cmd_id, beatPacker.io.req.fire)
++    io.resp.bits.bytes_read := RegEnable(packer_entry.bytes_to_read, beatPacker.io.req.fire)
+     io.resp.bits.last := beatPacker.io.out.bits.last
+ 
+     io.counter := DontCare
+@@ -283,7 +315,9 @@ class StreamReaderCore[T <: Data, U <: Data, V <: Data](config: GemminiArrayConf
+       // when (send_size >= bytesLeft) {
+       when (read_bytes_read >= bytesLeft) {
+         // We're done with this request at this point
+-        state_machine_ready_for_req := true.B
++        // Systole (patch 0015): the same-cycle early ready put the byte-counter subtract and compare in
++        // front of the request register's 2048-bit load enable (the Scratchpad shell's wall, 2026-10-06)
++        if (!config.dma_registered_ready) state_machine_ready_for_req := true.B
+         state := s_idle
+       }
+     }
+@@ -350,7 +384,8 @@ class StreamWriteRequest(val dataWidth: Int, val maxBytes: Int)(implicit p: Para
+ 
+ class StreamWriter[T <: Data: Arithmetic](nXacts: Int, beatBits: Int, maxBytes: Int, dataWidth: Int, aligned_to: Int,
+                                           inputType: T, block_cols: Int, use_tlb_register_filter: Boolean,
+-                                          use_firesim_simulation_counters: Boolean)
++                                          use_firesim_simulation_counters: Boolean,
++                                          registered_ready: Boolean = false)
+                   (implicit p: Parameters) extends LazyModule {
+   val node = TLClientNode(Seq(TLMasterPortParameters.v1(Seq(TLClientParameters(
+     name = "stream-writer", sourceId = IdRange(0, nXacts))))))
+@@ -568,7 +603,9 @@ class StreamWriter[T <: Data: Arithmetic](nXacts: Int, beatBits: Int, maxBytes:
+         when (write_beats === 1.U) {
+           when (bytes_written_this_beat >= bytesLeft) {
+             // We're done with this request at this point
+-            state_machine_ready_for_req := true.B
++            // Systole (patch 0015): the same-cycle early ready put the byte-counter subtract and compare in
++            // front of the request register's 2048-bit load enable (the Scratchpad shell's wall, 2026-10-06)
++            if (!registered_ready) state_machine_ready_for_req := true.B
+             state := s_idle
+           }
+         }.otherwise {
+@@ -583,7 +620,9 @@ class StreamWriter[T <: Data: Arithmetic](nXacts: Int, beatBits: Int, maxBytes:
+         when (beatsLeft === 1.U) {
+           when (bytes_written_this_beat >= bytesLeft) {
+             // We're done with this request at this point
+-            state_machine_ready_for_req := true.B
++            // Systole (patch 0015): the same-cycle early ready put the byte-counter subtract and compare in
++            // front of the request register's 2048-bit load enable (the Scratchpad shell's wall, 2026-10-06)
++            if (!registered_ready) state_machine_ready_for_req := true.B
+             state := s_idle
+           }.otherwise {
+             state := s_writing_new_block
+diff --git a/src/main/scala/gemmini/GemminiConfigs.scala b/src/main/scala/gemmini/GemminiConfigs.scala
+index e5a73de..fc3524e 100644
+--- a/src/main/scala/gemmini/GemminiConfigs.scala
++++ b/src/main/scala/gemmini/GemminiConfigs.scala
+@@ -49,6 +49,34 @@ case class GemminiArrayConfig[T <: Data : Arithmetic, U <: Data, V <: Data](
+                                                                              acc_sub_banks: Int = -1,
+                                                                              acc_capacity: GemminiMemCapacity = CapacityInKilobytes(64),
+                                                                              acc_latency: Int = 2,
++                                                                             // Systole (patch 0012): cut the Float scale multiply of the
++                                                                             // accumulator and move-in scalers into their pipeline stages
++                                                                             staged_float_scale: Boolean = false,
++                                                                             // Systole (fallback, default off): registered two-entry
++                                                                             // accumulator read-response queue with full read bandwidth
++                                                                             acc_read_resp_registered: Boolean = false,
++                                                                             // Systole (patch 0014, default off): register the accumulate
++                                                                             // adder's operands after the SRAM read (needs acc_latency >= 5)
++                                                                             acc_adder_input_registered: Boolean = false,
++                                                                             // Systole (patch 0015, default off): the DMA engines signal ready
++                                                                             // for a new request from their idle state only (no same-cycle early
++                                                                             // ready from the byte counters), one idle cycle between requests
++                                                                             dma_registered_ready: Boolean = false,
++                                                                             // Systole (patch 0016, default off): the accumulator's read request
++                                                                             // enters a two-entry queue at the bank boundary (registered ready)
++                                                                             acc_read_req_registered: Boolean = false,
++                                                                             // Systole (patch 0017, default off): the DMA writer's request goes
++                                                                             // through a two-entry queue (registered ready seen by the merge)
++                                                                             dma_writer_req_registered: Boolean = false,
++                                                                             // Systole (patch 0018, default off): each pixel repeater's response goes
++                                                                             // through a two-entry queue (registered ready, valid and data)
++                                                                             pixel_repeater_resp_registered: Boolean = false,
++                                                                             // Systole (patch 0019, default off): the DMA reader registers each beat with its
++                                                                             // transaction entry before the beat packer (cuts the packer / tracker loop)
++                                                                             dma_reader_beat_registered: Boolean = false,
++                                                                             // Systole (patch 0020, default off): the pixel repeater queues keep their head in a
++                                                                             // plain register (the scratchpad write data leaves them from flops)
++                                                                             spad_write_head_registered: Boolean = false,
+ 
+                                                                              dma_maxbytes: Int = 64, // TODO get this from cacheblockbytes
+                                                                              dma_buswidth: Int = 128, // TODO get this from SystemBusKey
+diff --git a/src/main/scala/gemmini/Mesh.scala b/src/main/scala/gemmini/Mesh.scala
+index 03d2ab9..99cd71c 100644
+--- a/src/main/scala/gemmini/Mesh.scala
++++ b/src/main/scala/gemmini/Mesh.scala
+@@ -4,6 +4,7 @@ package gemmini
+ import chisel3._
+ import chisel3.util._
+ import chisel3.experimental._
++import chisel3.experimental.hierarchy.{Definition, Instance}
+ 
+ /**
+   * A Grid is a 2D array of Tile modules with registers in between each tile and
+@@ -36,7 +37,8 @@ class Mesh[T <: Data : Arithmetic](inputType: T, weightType: T, outputType: T, a
+   })
+ 
+   // mesh(r)(c) => Tile at row r, column c
+-  val mesh: Seq[Seq[Tile[T]]] = Seq.fill(meshRows, meshColumns)(Module(new Tile(inputType, weightType, outputType, accType, df, tree_reduction, max_simultaneous_matmuls, tileRows, tileColumns)))
++  val tileDef = Definition(new Tile(inputType, weightType, outputType, accType, df, tree_reduction, max_simultaneous_matmuls, tileRows, tileColumns))
++  val mesh: Seq[Seq[Instance[Tile[T]]]] = Seq.fill(meshRows, meshColumns)(Instance(tileDef))
+   val meshT = mesh.transpose
+ 
+   def pipe[T <: Data](valid: Bool, t: T, latency: Int): T = {
+diff --git a/src/main/scala/gemmini/Scratchpad.scala b/src/main/scala/gemmini/Scratchpad.scala
+index 5c01958..c439a57 100644
+--- a/src/main/scala/gemmini/Scratchpad.scala
++++ b/src/main/scala/gemmini/Scratchpad.scala
+@@ -210,10 +210,10 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     use_firesim_simulation_counters))
+   val writer = LazyModule(new StreamWriter(max_in_flight_mem_reqs, dataBits, maxBytes,
+     if (acc_read_full_width) acc_w else spad_w, aligned_to, inputType, block_cols, use_tlb_register_filter,
+-    use_firesim_simulation_counters))
++    use_firesim_simulation_counters, config.dma_registered_ready))
+   val spad_writer = Option.when(config.use_tl_ext_mem)(LazyModule(new StreamWriter(max_in_flight_mem_reqs, dataBits, maxBytes,
+     if (acc_read_full_width) acc_w else spad_w, aligned_to, inputType, block_cols, use_tlb_register_filter,
+-    use_firesim_simulation_counters)))
++    use_firesim_simulation_counters, config.dma_registered_ready)))
+ 
+   // TODO make a cross-bar vs two separate ports a config option
+   // id_node :=* reader.node
+@@ -313,23 +313,33 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+       write_issue_q.io.deq.bits.laddr.is_acc_addr && write_issue_q.io.deq.bits.laddr.read_full_acc_row
+     val writeData_is_all_zeros = write_issue_q.io.deq.bits.laddr.is_garbage()
+ 
+-    writer.module.io.req.valid := write_issue_q.io.deq.valid && writeData.valid && !write_issue_q.io.deq.bits.dest.asBool
+-    // write_issue_q.io.deq.ready := writer.module.io.req.ready && writeData.valid
+-    writer.module.io.req.bits.vaddr := write_issue_q.io.deq.bits.vaddr
+-    writer.module.io.req.bits.physical := write_issue_q.io.deq.bits.dest
+-    writer.module.io.req.bits.len := Mux(writeData_is_full_width,
++    // Systole (patch 0017, default off): the DMA writer's request (its 2048-bit data merged here
++    // from the accumulator read-out and the scratchpad read) goes through a two-entry queue, so the
++    // writer's ready that this merge logic and the scratchpad read pipes see is a register, and the
++    // merge can sit away from the writer. A store takes one cycle longer.
++    val writer_req = if (config.dma_writer_req_registered) {
++      val writer_req_q = Module(new Queue(chiselTypeOf(writer.module.io.req.bits), 2))
++      writer.module.io.req <> writer_req_q.io.deq
++      writer_req_q.io.enq
++    } else writer.module.io.req
++
++    writer_req.valid := write_issue_q.io.deq.valid && writeData.valid && !write_issue_q.io.deq.bits.dest.asBool
++    // write_issue_q.io.deq.ready := writer_req.ready && writeData.valid
++    writer_req.bits.vaddr := write_issue_q.io.deq.bits.vaddr
++    writer_req.bits.physical := write_issue_q.io.deq.bits.dest
++    writer_req.bits.len := Mux(writeData_is_full_width,
+       write_issue_q.io.deq.bits.len * (accType.getWidth / 8).U,
+       write_issue_q.io.deq.bits.len * (inputType.getWidth / 8).U)
+-    writer.module.io.req.bits.data := MuxCase(writeData.bits, Seq(
++    writer_req.bits.data := MuxCase(writeData.bits, Seq(
+        writeData_is_all_zeros -> 0.U,
+        writeData_is_full_width -> fullAccWriteData
+     ))
+-    writer.module.io.req.bits.block := write_issue_q.io.deq.bits.block
+-    writer.module.io.req.bits.status := write_issue_q.io.deq.bits.status
+-    writer.module.io.req.bits.pool_en := write_issue_q.io.deq.bits.pool_en
+-    writer.module.io.req.bits.store_en := write_issue_q.io.deq.bits.store_en
++    writer_req.bits.block := write_issue_q.io.deq.bits.block
++    writer_req.bits.status := write_issue_q.io.deq.bits.status
++    writer_req.bits.pool_en := write_issue_q.io.deq.bits.pool_en
++    writer_req.bits.store_en := write_issue_q.io.deq.bits.store_en
+ 
+-    write_issue_q.io.deq.ready := writer.module.io.req.ready &&
++    write_issue_q.io.deq.ready := writer_req.ready &&
+       spad_writer.map(_.module.io.req.ready).getOrElse(true.B) && writeData.valid
+     spad_writer.foreach { spad_writer =>
+       spad_writer.module.io.req.valid := write_issue_q.io.deq.valid && writeData.valid && write_issue_q.io.deq.bits.dest.asBool
+@@ -386,7 +396,19 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     }
+ 
+     zero_writer.io.resp.ready := zero_writer_pixel_repeater.io.req.ready
+-    zero_writer_pixel_repeater.io.resp.ready := false.B
++    // Systole (patch 0018): with pixel_repeater_resp_registered the repeater's response (its multiply,
++    // shift and floorSub, a full clock cycle at the slow corner) ends in a two-entry queue next to it;
++    // the scratchpad and accumulator writes, and the finished signals, see the queue's dequeue side.
++    // A move-in takes one cycle longer; the order of the writes is unchanged.
++    // The queue is built from registers (Util.regQueue2): a chisel3.util.Queue memory kept an unread 2048-bit
++    // tag field alive back through the macro's scaler. Systole (patch 0020): with
++    // spad_write_head_registered the queue's head is a plain register (Util.headRegQueue2), so the write
++    // data leaves it from flops instead of through a read-pointer select over all of its bits.
++    def repQueue[T <: Data](x: DecoupledIO[T]): DecoupledIO[T] =
++      if (config.spad_write_head_registered) headRegQueue2(x) else regQueue2(x)
++    val zero_writer_rep_out = if (config.pixel_repeater_resp_registered) repQueue(zero_writer_pixel_repeater.io.resp)
++      else zero_writer_pixel_repeater.io.resp
++    zero_writer_rep_out.ready := false.B
+ 
+     reader.module.io.req.valid := read_issue_q.io.deq.valid
+     read_issue_q.io.deq.ready := reader.module.io.req.ready
+@@ -407,13 +429,15 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     val (mvin_scale_in, mvin_scale_out) = VectorScalarMultiplier(
+       config.mvin_scale_args,
+       config.inputType, config.meshColumns * config.tileColumns, chiselTypeOf(reader.module.io.resp.bits),
+-      is_acc = false
++      is_acc = false,
++      staged_float_scale = config.staged_float_scale
+     )
+     val (mvin_scale_acc_in, mvin_scale_acc_out) = if (mvin_scale_shared) (mvin_scale_in, mvin_scale_out) else (
+       VectorScalarMultiplier(
+         config.mvin_scale_acc_args,
+         config.accType, config.meshColumns * config.tileColumns, chiselTypeOf(reader.module.io.resp.bits),
+-        is_acc = true
++        is_acc = true,
++        staged_float_scale = config.staged_float_scale
+       )
+     )
+ 
+@@ -438,7 +462,10 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     mvin_scale_pixel_repeater.io.req.bits.tag := mvin_scale_out.bits.tag
+ 
+     mvin_scale_out.ready := mvin_scale_pixel_repeater.io.req.ready
+-    mvin_scale_pixel_repeater.io.resp.ready := false.B
++    // Systole (patch 0018): see zero_writer_rep_out
++    val mvin_rep_out = if (config.pixel_repeater_resp_registered) repQueue(mvin_scale_pixel_repeater.io.resp)
++      else mvin_scale_pixel_repeater.io.resp
++    mvin_rep_out.ready := false.B
+ 
+     if (!mvin_scale_shared) {
+       mvin_scale_acc_in.valid := reader.module.io.resp.valid &&
+@@ -456,26 +483,26 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     reader.module.io.resp.ready := Mux(reader.module.io.resp.bits.is_acc && reader.module.io.resp.bits.has_acc_bitwidth,
+       mvin_scale_acc_in.ready, mvin_scale_in.ready)
+ 
+-    val mvin_scale_finished = mvin_scale_pixel_repeater.io.resp.fire && mvin_scale_pixel_repeater.io.resp.bits.last
++    val mvin_scale_finished = mvin_rep_out.fire && mvin_rep_out.bits.last
+     val mvin_scale_acc_finished = mvin_scale_acc_out.fire && mvin_scale_acc_out.bits.last
+-    val zero_writer_finished = zero_writer_pixel_repeater.io.resp.fire && zero_writer_pixel_repeater.io.resp.bits.last
++    val zero_writer_finished = zero_writer_rep_out.fire && zero_writer_rep_out.bits.last
+ 
+-    val zero_writer_bytes_read = Mux(zero_writer_pixel_repeater.io.resp.bits.laddr.is_acc_addr,
+-      zero_writer_pixel_repeater.io.resp.bits.tag.cols * (accType.getWidth / 8).U,
+-      zero_writer_pixel_repeater.io.resp.bits.tag.cols * (inputType.getWidth / 8).U)
++    val zero_writer_bytes_read = Mux(zero_writer_rep_out.bits.laddr.is_acc_addr,
++      zero_writer_rep_out.bits.tag.cols * (accType.getWidth / 8).U,
++      zero_writer_rep_out.bits.tag.cols * (inputType.getWidth / 8).U)
+ 
+     // For DMA read responses, mvin_scale gets first priority, then mvin_scale_acc, and then zero_writer
+     io.dma.read.resp.valid := mvin_scale_finished || mvin_scale_acc_finished || zero_writer_finished
+ 
+     // io.dma.read.resp.bits.cmd_id := MuxCase(zero_writer.io.resp.bits.tag.cmd_id, Seq(
+-    io.dma.read.resp.bits.cmd_id := MuxCase(zero_writer_pixel_repeater.io.resp.bits.tag.cmd_id, Seq(
++    io.dma.read.resp.bits.cmd_id := MuxCase(zero_writer_rep_out.bits.tag.cmd_id, Seq(
+       // mvin_scale_finished -> mvin_scale_out.bits.tag.cmd_id,
+-      mvin_scale_finished -> mvin_scale_pixel_repeater.io.resp.bits.tag.cmd_id,
++      mvin_scale_finished -> mvin_rep_out.bits.tag.cmd_id,
+       mvin_scale_acc_finished -> mvin_scale_acc_out.bits.tag.cmd_id))
+ 
+     io.dma.read.resp.bits.bytesRead := MuxCase(zero_writer_bytes_read, Seq(
+       // mvin_scale_finished -> mvin_scale_out.bits.tag.bytes_read,
+-      mvin_scale_finished -> mvin_scale_pixel_repeater.io.resp.bits.tag.bytes_read,
++      mvin_scale_finished -> mvin_rep_out.bits.tag.bytes_read,
+       mvin_scale_acc_finished -> mvin_scale_acc_out.bits.tag.bytes_read))
+ 
+     io.tlb(0) <> writer.module.io.tlb
+@@ -552,7 +579,7 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+ 
+         bio.read.resp.ready := Mux(bio.read.resp.bits.fromDMA, dma_read_resp.ready, ex_read_resp.ready)
+ 
+-        dma_read_pipe.io.deq.ready := writer.module.io.req.ready &&
++        dma_read_pipe.io.deq.ready := writer_req.ready &&
+           spad_writer.map(_.module.io.req.ready).getOrElse(true.B) &&
+           (!write_issue_q.io.deq.bits.laddr.is_acc_addr && write_issue_q.io.deq.bits.laddr.sp_bank() === i.U && // I believe we don't need to check that write_issue_q is valid here, because if the SRAM's resp is valid, then that means that the write_issue_q's deq should also be valid
+           write_issue_q.io.deq.valid) && !write_issue_q.io.deq.bits.laddr.is_garbage()
+@@ -570,20 +597,20 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+         io.srams.write(i).ready := bio.write.ready
+ 
+         // val laddr = mvin_scale_out.bits.tag.addr.asTypeOf(local_addr_t) + mvin_scale_out.bits.row
+-        val laddr = mvin_scale_pixel_repeater.io.resp.bits.laddr
++        val laddr = mvin_rep_out.bits.laddr
+ 
+         // val dmaread = mvin_scale_out.valid && !mvin_scale_out.bits.tag.is_acc &&
+-        val dmaread = mvin_scale_pixel_repeater.io.resp.valid && !mvin_scale_pixel_repeater.io.resp.bits.tag.is_acc &&
++        val dmaread = mvin_rep_out.valid && !mvin_rep_out.bits.tag.is_acc &&
+           (laddr.sp_bank() === i.U) && bio.write.ready
+ 
+         // We need to make sure that we don't try to return a dma read resp from both zero_writer and either mvin_scale
+         // or mvin_acc_scale at the same time. The scalers always get priority in those cases
+         /* val zerowrite = zero_writer.io.resp.valid && !zero_writer.io.resp.bits.laddr.is_acc_addr &&
+           zero_writer.io.resp.bits.laddr.sp_bank() === i.U && */
+-        val zerowrite = zero_writer_pixel_repeater.io.resp.valid && !zero_writer_pixel_repeater.io.resp.bits.laddr.is_acc_addr &&
+-          zero_writer_pixel_repeater.io.resp.bits.laddr.sp_bank() === i.U &&
++        val zerowrite = zero_writer_rep_out.valid && !zero_writer_rep_out.bits.laddr.is_acc_addr &&
++          zero_writer_rep_out.bits.laddr.sp_bank() === i.U &&
+           // !((mvin_scale_out.valid && mvin_scale_out.bits.last) || (mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.last))
+-          !((mvin_scale_pixel_repeater.io.resp.valid && mvin_scale_pixel_repeater.io.resp.bits.last) || (mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.last)) &&
++          !((mvin_rep_out.valid && mvin_rep_out.bits.last) || (mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.last)) &&
+           bio.write.ready
+ 
+         bio.write.valid := exwrite || dmaread || zerowrite
+@@ -594,16 +621,16 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+           bio.write.mask := io.srams.write(i).mask
+         }.elsewhen (dmaread) {
+           bio.write.addr := laddr.sp_row()
+-          bio.write.data := mvin_scale_pixel_repeater.io.resp.bits.out.asUInt
+-          bio.write.mask := mvin_scale_pixel_repeater.io.resp.bits.mask take ((spad_w / (aligned_to * 8)) max 1)
++          bio.write.data := mvin_rep_out.bits.out.asUInt
++          bio.write.mask := mvin_rep_out.bits.mask take ((spad_w / (aligned_to * 8)) max 1)
+ 
+-          mvin_scale_pixel_repeater.io.resp.ready := true.B // TODO we combinationally couple valid and ready signals
++          mvin_rep_out.ready := true.B // TODO we combinationally couple valid and ready signals
+         }.elsewhen (zerowrite) {
+-          bio.write.addr := zero_writer_pixel_repeater.io.resp.bits.laddr.sp_row()
++          bio.write.addr := zero_writer_rep_out.bits.laddr.sp_row()
+           bio.write.data := 0.U
+-          bio.write.mask := zero_writer_pixel_repeater.io.resp.bits.mask
++          bio.write.mask := zero_writer_rep_out.bits.mask
+ 
+-          zero_writer_pixel_repeater.io.resp.ready := true.B // TODO we combinationally couple valid and ready signals
++          zero_writer_rep_out.ready := true.B // TODO we combinationally couple valid and ready signals
+         }.otherwise {
+           bio.write.addr := DontCare
+           bio.write.data := DontCare
+@@ -643,6 +670,7 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+       acc_scale_latency,
+       has_nonlinear_activations,
+       has_normalizations,
++      config.staged_float_scale,
+     ))
+ 
+     val acc_waiting_to_be_scaled = write_scale_q.io.deq.valid &&
+@@ -661,7 +689,7 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+     acc_scale_unit.io.out.ready := false.B
+ 
+     val dma_resp_ready =
+-      (writer.module.io.req.ready && spad_writer.map(_.module.io.req.ready).getOrElse(true.B)) &&
++      (writer_req.ready && spad_writer.map(_.module.io.req.ready).getOrElse(true.B)) &&
+         write_issue_q.io.deq.bits.laddr.is_acc_addr &&
+         !write_issue_q.io.deq.bits.laddr.is_garbage()
+ 
+@@ -682,14 +710,20 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+       }
+     }
+ 
+-    val acc_adders = Module(new AccPipeShared(acc_latency-1, acc_row_t, acc_banks))
++    // Systole (patch 0014): one stage of the accumulate latency is spent registering the adder's
++    // operands inside AccumulatorMem, so the shared adder pipeline is one stage shorter
++    if (config.acc_adder_input_registered) require(acc_latency >= 5, "acc_adder_input_registered needs acc_latency >= 5")
++    val acc_adders = Module(new AccPipeShared(acc_latency - 1 - (if (config.acc_adder_input_registered) 1 else 0), acc_row_t, acc_banks))
+ 
+     val acc_mems = {
+       val banks = Seq.fill(acc_banks) { Module(new AccumulatorMem(
+         acc_bank_entries, acc_row_t, acc_scale_func, acc_scale_t.asInstanceOf[V],
+         acc_singleported, acc_sub_banks,
+         use_shared_ext_mem, use_tl_ext_mem,
+-        acc_latency, accType, is_dummy
++        acc_latency, accType, is_dummy,
++        config.acc_read_resp_registered,
++        config.acc_adder_input_registered,
++        config.acc_read_req_registered
+       )) }
+       val bank_ios = VecInit(banks.map(_.io))
+ 
+@@ -781,11 +815,11 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+         assert(!(exwrite && !bio.write.ready), "Execute controller write to AccumulatorMem was skipped")
+ 
+         // val from_mvin_scale = mvin_scale_out.valid && mvin_scale_out.bits.tag.is_acc
+-        val from_mvin_scale = mvin_scale_pixel_repeater.io.resp.valid && mvin_scale_pixel_repeater.io.resp.bits.tag.is_acc
++        val from_mvin_scale = mvin_rep_out.valid && mvin_rep_out.bits.tag.is_acc
+         val from_mvin_scale_acc = mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.tag.is_acc
+ 
+         // val mvin_scale_laddr = mvin_scale_out.bits.tag.addr.asTypeOf(local_addr_t) + mvin_scale_out.bits.row
+-        val mvin_scale_laddr = mvin_scale_pixel_repeater.io.resp.bits.laddr
++        val mvin_scale_laddr = mvin_rep_out.bits.laddr
+         val mvin_scale_acc_laddr = mvin_scale_acc_out.bits.tag.addr.asTypeOf(local_addr_t) + mvin_scale_acc_out.bits.row
+ 
+         val dmaread_bank = Mux(from_mvin_scale, mvin_scale_laddr.acc_bank(),
+@@ -794,7 +828,7 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+ 
+         // We need to make sure that we don't try to return a dma read resp from both mvin_scale and mvin_scale_acc
+         // at the same time. mvin_scale always gets priority in this cases
+-        val spad_last = mvin_scale_pixel_repeater.io.resp.valid && mvin_scale_pixel_repeater.io.resp.bits.last && !mvin_scale_pixel_repeater.io.resp.bits.tag.is_acc
++        val spad_last = mvin_rep_out.valid && mvin_rep_out.bits.last && !mvin_rep_out.bits.tag.is_acc
+ 
+         val dmaread = (from_mvin_scale || from_mvin_scale_acc) &&
+           dmaread_bank === i.U /* &&
+@@ -804,10 +838,10 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+         // or mvin_acc_scale at the same time. The scalers always get priority in those cases
+         /* val zerowrite = zero_writer.io.resp.valid && zero_writer.io.resp.bits.laddr.is_acc_addr &&
+           zero_writer.io.resp.bits.laddr.acc_bank() === i.U && */
+-        val zerowrite = zero_writer_pixel_repeater.io.resp.valid && zero_writer_pixel_repeater.io.resp.bits.laddr.is_acc_addr &&
+-          zero_writer_pixel_repeater.io.resp.bits.laddr.acc_bank() === i.U &&
++        val zerowrite = zero_writer_rep_out.valid && zero_writer_rep_out.bits.laddr.is_acc_addr &&
++          zero_writer_rep_out.bits.laddr.acc_bank() === i.U &&
+           // !((mvin_scale_out.valid && mvin_scale_out.bits.last) || (mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.last))
+-          !((mvin_scale_pixel_repeater.io.resp.valid && mvin_scale_pixel_repeater.io.resp.bits.last) || (mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.last))
++          !((mvin_rep_out.valid && mvin_rep_out.bits.last) || (mvin_scale_acc_out.valid && mvin_scale_acc_out.bits.last))
+ 
+         val consecutive_write_block = RegInit(false.B)
+         if (acc_singleported) {
+@@ -825,14 +859,14 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+         bio.write.valid := false.B
+ 
+         // bio.write.bits.acc := MuxCase(zero_writer.io.resp.bits.laddr.accumulate,
+-        bio.write.bits.acc := MuxCase(zero_writer_pixel_repeater.io.resp.bits.laddr.accumulate,
++        bio.write.bits.acc := MuxCase(zero_writer_rep_out.bits.laddr.accumulate,
+           Seq(exwrite -> io.acc.write(i).bits.acc,
+             // from_mvin_scale -> mvin_scale_out.bits.tag.accumulate,
+-            from_mvin_scale -> mvin_scale_pixel_repeater.io.resp.bits.tag.accumulate,
++            from_mvin_scale -> mvin_rep_out.bits.tag.accumulate,
+             from_mvin_scale_acc -> mvin_scale_acc_out.bits.tag.accumulate))
+ 
+         // bio.write.bits.addr := MuxCase(zero_writer.io.resp.bits.laddr.acc_row(),
+-        bio.write.bits.addr := MuxCase(zero_writer_pixel_repeater.io.resp.bits.laddr.acc_row(),
++        bio.write.bits.addr := MuxCase(zero_writer_rep_out.bits.laddr.acc_row(),
+           Seq(exwrite -> io.acc.write(i).bits.addr,
+             (from_mvin_scale || from_mvin_scale_acc) -> dmaread_row))
+ 
+@@ -844,21 +878,21 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+           bio.write.valid := true.B
+           bio.write.bits.data := Mux(from_mvin_scale,
+             // VecInit(mvin_scale_out.bits.out.map(e => e.withWidthOf(accType))).asTypeOf(acc_row_t),
+-            VecInit(mvin_scale_pixel_repeater.io.resp.bits.out.map(e => e.withWidthOf(accType))).asTypeOf(acc_row_t),
++            VecInit(mvin_rep_out.bits.out.map(e => e.withWidthOf(accType))).asTypeOf(acc_row_t),
+             mvin_scale_acc_out.bits.out.asTypeOf(acc_row_t))
+           bio.write.bits.mask :=
+             Mux(from_mvin_scale,
+               {
+                 val n = accType.getWidth / inputType.getWidth
+                 // val mask = mvin_scale_out.bits.tag.mask take ((spad_w / (aligned_to * 8)) max 1)
+-                val mask = mvin_scale_pixel_repeater.io.resp.bits.mask take ((spad_w / (aligned_to * 8)) max 1)
++                val mask = mvin_rep_out.bits.mask take ((spad_w / (aligned_to * 8)) max 1)
+                 val expanded = VecInit(mask.flatMap(e => Seq.fill(n)(e)))
+                 expanded
+               },
+               mvin_scale_acc_out.bits.tag.mask)
+ 
+           when(from_mvin_scale) {
+-            mvin_scale_pixel_repeater.io.resp.ready := bio.write.ready
++            mvin_rep_out.ready := bio.write.ready
+           }.otherwise {
+             mvin_scale_acc_out.ready := bio.write.ready
+           }
+@@ -867,12 +901,12 @@ class Scratchpad[T <: Data, U <: Data, V <: Data](config: GemminiArrayConfig[T,
+           bio.write.bits.data := 0.U.asTypeOf(acc_row_t)
+           bio.write.bits.mask := {
+             val n = accType.getWidth / inputType.getWidth
+-            val mask = zero_writer_pixel_repeater.io.resp.bits.mask
++            val mask = zero_writer_rep_out.bits.mask
+             val expanded = VecInit(mask.flatMap(e => Seq.fill(n)(e)))
+             expanded
+           }
+ 
+-          zero_writer_pixel_repeater.io.resp.ready := bio.write.ready
++          zero_writer_rep_out.ready := bio.write.ready
+         }.otherwise {
+           bio.write.bits.data := DontCare
+           bio.write.bits.mask := DontCare
+diff --git a/src/main/scala/gemmini/Tile.scala b/src/main/scala/gemmini/Tile.scala
+index 67aa2ec..442232f 100644
+--- a/src/main/scala/gemmini/Tile.scala
++++ b/src/main/scala/gemmini/Tile.scala
+@@ -5,6 +5,7 @@ package gemmini
+ import chisel3._
+ import chisel3.util._
+ import Util._
++import chisel3.experimental.hierarchy.{instantiable, public}
+ 
+ /**
+   * A Tile is a purely combinational 2D array of passThrough PEs.
+@@ -13,8 +14,8 @@ import Util._
+   * @param rows Number of PEs on each row
+   * @param columns Number of PEs on each column
+   */
+-class Tile[T <: Data](inputType: T, weightType: T, outputType: T, accType: T, df: Dataflow.Value, tree_reduction: Boolean, max_simultaneous_matmuls: Int, val rows: Int, val columns: Int)(implicit ev: Arithmetic[T]) extends Module {
+-  val io = IO(new Bundle {
++@instantiable class Tile[T <: Data](inputType: T, weightType: T, outputType: T, accType: T, df: Dataflow.Value, tree_reduction: Boolean, max_simultaneous_matmuls: Int, val rows: Int, val columns: Int)(implicit ev: Arithmetic[T]) extends Module {
++  @public val io = IO(new Bundle {
+     val in_a        = Input(Vec(rows, inputType))
+     val in_b        = Input(Vec(columns, outputType)) // This is the output of the tile next to it
+     val in_d        = Input(Vec(columns, outputType))
+diff --git a/src/main/scala/gemmini/Util.scala b/src/main/scala/gemmini/Util.scala
+index 07c3655..4714ea9 100644
+--- a/src/main/scala/gemmini/Util.scala
++++ b/src/main/scala/gemmini/Util.scala
+@@ -154,4 +154,52 @@ object Util {
+     (reg, wire)
+   }
+ 
++  // Systole (patches 0018 to 0020): two-entry queues built from registers in the calling module, with the
++  // behaviour of chisel3.util.Queue(_, 2): enq.ready is "not full", deq.valid is "not empty", no flow-through.
++  // chisel3.util.Queue keeps its entries in a memory, and the compiler narrows the memory only after it has
++  // decided which ports are live, so an unread field stays alive upstream (an unread 2048-bit tag carried the
++  // move-in data back through the accumulator macro's scaler, 2026-10-21). In registers each unread bit is
++  // removed.
++
++  // Entries in a two-slot register file, read through the read pointer (patch 0018).
++  def regQueue2[T <: Data](enq: DecoupledIO[T]): DecoupledIO[T] = {
++    val ram = Reg(Vec(2, chiselTypeOf(enq.bits)))
++    val enq_ptr = RegInit(false.B)
++    val deq_ptr = RegInit(false.B)
++    val maybe_full = RegInit(false.B)
++    val ptr_match = enq_ptr === deq_ptr
++    val deq = Wire(Decoupled(chiselTypeOf(enq.bits)))
++    enq.ready := !(ptr_match && maybe_full)
++    deq.valid := !(ptr_match && !maybe_full)
++    deq.bits := ram(deq_ptr)
++    when (enq.fire) { ram(enq_ptr) := enq.bits; enq_ptr := !enq_ptr }
++    when (deq.fire) { deq_ptr := !deq_ptr }
++    when (enq.fire =/= deq.fire) { maybe_full := enq.fire }
++    deq
++  }
++
++  // The head entry is a plain register and the second slot is a tail register (patch 0020): deq.bits leaves
++  // the queue straight from flops, with no read-pointer select fanning out over every bit of a wide payload;
++  // the select is on the head's input, next to the queue. Invariant: the tail is valid only if the head is.
++  def headRegQueue2[T <: Data](enq: DecoupledIO[T]): DecoupledIO[T] = {
++    val head = Reg(chiselTypeOf(enq.bits))
++    val tail = Reg(chiselTypeOf(enq.bits))
++    val head_valid = RegInit(false.B)
++    val tail_valid = RegInit(false.B)
++    val deq = Wire(Decoupled(chiselTypeOf(enq.bits)))
++    enq.ready := !tail_valid
++    deq.valid := head_valid
++    deq.bits := head
++    when (deq.fire) {
++      when (tail_valid) { head := tail; tail_valid := false.B }
++        .otherwise { head_valid := false.B }
++    }
++    when (enq.fire) {
++      val head_free = !head_valid || (deq.fire && !tail_valid)
++      when (head_free) { head := enq.bits; head_valid := true.B }
++        .otherwise { tail := enq.bits; tail_valid := true.B }
++    }
++    deq
++  }
++
+ }
+diff --git a/src/main/scala/gemmini/VectorScalarMultiplier.scala b/src/main/scala/gemmini/VectorScalarMultiplier.scala
+index 153fd23..fced33c 100644
+--- a/src/main/scala/gemmini/VectorScalarMultiplier.scala
++++ b/src/main/scala/gemmini/VectorScalarMultiplier.scala
+@@ -43,7 +43,8 @@ class ScalePipe[T <: Data, U <: Data](t: T, mvin_scale_args: ScaleArguments[T, U
+ }
+ 
+ class VectorScalarMultiplier[T <: Data, U <: Data, Tag <: Data](
+-  mvin_scale_args: Option[ScaleArguments[T, U]], block_cols: Int, t: T, tag_t: Tag
++  mvin_scale_args: Option[ScaleArguments[T, U]], block_cols: Int, t: T, tag_t: Tag,
++  staged_float_scale: Boolean = false
+ ) extends Module {
+ 
+   val (u, num_scale_units, always_identity) = mvin_scale_args match {
+@@ -79,7 +80,58 @@ class VectorScalarMultiplier[T <: Data, U <: Data, Tag <: Data](
+     in.valid := false.B
+   }
+ 
+-  if (num_scale_units == -1) {
++  if (num_scale_units == -1 && staged_float_scale && !always_identity && FloatScaleStages.supports(t, u) && latency >= 4) {
++    // Systole (patch 0012): the scale multiply of the branch below, cut into the pipeline's stages
++    // (FloatScaleStages): the scale operand is recoded and resized once in stage 0, the row's
++    // products are formed in stage 1, rounded in stage 2 and unrecoded in stage 3.
++    val tf = t.asInstanceOf[Float]
++    val uf = u.asInstanceOf[Float]
++    class ScalePayload extends Bundle {
++      val resp = new VectorScalarMultiplierResp(block_cols, t, tag_t)
++      val scale_rec = UInt(FloatScaleStages.scaleRecW(uf, tf).W)
++      val st = Vec(block_cols, UInt(FloatScaleStages.stageW(tf).W))
++    }
++    val resize_stage = latency >= 5
++    def stageResize(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      y.scale_rec := FloatScaleStages.scaleResize(x.scale_rec, uf, tf)
++      y
++    }
++    // stage 0 (recode the row, recode and resize the scale) is computed here, between the request
++    // register and the pipeline's first register: a stage function runs inside the Pipeline module
++    // and cannot read this module's registers
++    def stage1(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      for (k <- 0 until block_cols) y.st(k) := FloatScaleStages.multiply(x.st(k), x.scale_rec, tf)
++      y
++    }
++    def stage2(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      for (k <- 0 until block_cols) y.st(k) := FloatScaleStages.round(x.st(k), tf)
++      y
++    }
++    def stage3(x: ScalePayload): ScalePayload = {
++      val y = WireInit(x)
++      for (k <- 0 until block_cols) y.resp.out(k) := FloatScaleStages.output(x.st(k), tf, tf).asTypeOf(t)
++      y
++    }
++    val comb: Seq[ScalePayload => ScalePayload] =
++      if (resize_stage) Seq((x: ScalePayload) => x, stageResize _, stage1 _, stage2 _, stage3 _) ++ Seq.fill(latency - 4)((x: ScalePayload) => x)
++      else Seq((x: ScalePayload) => x, stage1 _, stage2 _, stage3 _) ++ Seq.fill(latency - 3)((x: ScalePayload) => x)
++    val pipe = Module(new Pipeline(new ScalePayload, latency)(comb))
++    io.resp.valid := pipe.io.out.valid
++    io.resp.bits := pipe.io.out.bits.resp
++    pipe.io.out.ready := io.resp.ready
++    in_fire := pipe.io.in.fire
++
++    pipe.io.in.valid := in.valid
++    pipe.io.in.bits.resp.tag := in.bits.tag
++    pipe.io.in.bits.resp.last := in.bits.repeats === 0.U && in.bits.last
++    pipe.io.in.bits.resp.row := in.bits.repeats
++    pipe.io.in.bits.resp.out := DontCare
++    pipe.io.in.bits.scale_rec := (if (resize_stage) FloatScaleStages.scaleRecOwn(in.bits.scale.asTypeOf(u).asUInt, uf) else FloatScaleStages.scaleRec(in.bits.scale.asTypeOf(u).asUInt, uf, tf))
++    for (k <- 0 until block_cols) pipe.io.in.bits.st(k) := FloatScaleStages.recode(in.bits.in(k).asUInt, tf)
++  } else if (num_scale_units == -1) {
+     val pipe = Module(new Pipeline[VectorScalarMultiplierResp[T, Tag]](
+       new VectorScalarMultiplierResp(block_cols, t, tag_t),
+       latency
+@@ -194,10 +246,11 @@ object VectorScalarMultiplier {
+     scale_args: Option[ScaleArguments[T, U]],
+     t: T, cols: Int, tag_t: Tag,
+     is_acc: Boolean,
+-    is_mvin: Boolean=true
++    is_mvin: Boolean=true,
++    staged_float_scale: Boolean = false
+   ) = {
+     assert(!is_acc || is_mvin)
+-    val vsm = Module(new VectorScalarMultiplier(scale_args, cols, t, tag_t))
++    val vsm = Module(new VectorScalarMultiplier(scale_args, cols, t, tag_t, staged_float_scale))
+     val vsm_in_q = Module(new Queue(chiselTypeOf(vsm.io.req.bits), 2))
+     vsm.io.req <> vsm_in_q.io.deq
+     (vsm_in_q.io.enq, vsm.io.resp) 

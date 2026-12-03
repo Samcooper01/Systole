@@ -1,0 +1,8 @@
+15:06:04 WP1 START: floorplan + io placement
+15:18:58 floorplan ok; global placement with the channel fence
+FENCE wr_chan box (330.0,745.0)-(630.0,860.0) um : 74530 insts
+UNFENCE removed 1 groups, 1 regions, released 67672 insts; left: 0 groups, 0 regions
+GRP write_dispatch_q n=3536 bbox 286.5 834.2 378.9 1681.6
+GRP write_norm_q n=1586 bbox 337.1 843.3 382.3 864.0
+GRP writer n=80143 bbox 121.3 74.5 630.1 1688.3
+16:01:31 STOP: write_dispatch_q not in the channel (y 834.2-1681.6)

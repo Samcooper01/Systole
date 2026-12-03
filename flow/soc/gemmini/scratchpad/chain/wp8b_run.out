@@ -1,0 +1,22 @@
+03:54:55 AM WP8B START: floorplan v4 already built; blockage over the sliver above the macro; global placement onward
+03:54:55 AM global placement with four fences
+FENCE mvin_rep box (300.0,870.0)-(450.0,1043.0) um : 19073 insts
+FENCE wr_chan box (455.0,745.0)-(740.0,900.0) um : 53912 insts
+FENCE wrq_box box (560.0,905.0)-(780.0,1043.0) um : 20651 insts
+FENCE tl_chan box (745.0,745.0)-(805.0,900.0) um : 9900 insts
+FENCE reader_r box (810.0,745.0)-(933.0,1043.0) um : 95109 insts
+UNFENCE removed 6 groups, 6 regions, released 181026 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  881/ 894/ 899  x p5/p50/p95 =  456/ 478/ 501
+writer_req_writer_req_q FLOPS      n=  4221  y p5/p50/p95 =  907/ 942/1038  x p5/p50/p95 =  566/ 687/ 764
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  827/ 876/ 898  x p5/p50/p95 =  528/ 684/ 735
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 =  995/1026/1041  x p5/p50/p95 =  327/ 372/ 437
+reader FLOPS                       n=  9849  y p5/p50/p95 =  756/ 919/1042  x p5/p50/p95 =  810/ 850/ 914
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 =  777/ 797/ 856  x p5/p50/p95 =  811/ 813/ 817
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  938/ 966/ 992  x p5/p50/p95 =  159/ 166/ 169
+xbar FLOPS                         n=    12  y p5/p50/p95 =  801/ 805/ 807  x p5/p50/p95 =  774/ 779/ 783
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  756/ 816/ 885  x p5/p50/p95 =  749/ 776/ 799
+04:22:22 AM write path, pixel repeater (channel) and reader (right strip, x p5 810) in place; detailed placement
+04:32:33 AM STOP: detailed placement failed
+[ERROR DPL-0033] detailed placement checks failed during check placement.
+make[1]: *** [Makefile:476: do-3_5_place_dp] Error 1
+make: *** [Makefile:476: /home/sam/Geetus2.0/Systole/flow/_probe/Scratchpad_fake/results/asap7/Scratchpad/base/3_5_place_dp.odb] Error 2

@@ -1,0 +1,8 @@
+check_pin_access: AccumulatorSubsystem: 1 instances x 11517 pins = 11517 checked; 7 NOT accessible
+  FAIL acc_subsystem/_acc_scale_unit_io_out_bits_full_data_0_19_bits[6] (M4): UP=child OBS M5 | DOWN=ok (3/14 windows) | APPR=ok
+  FAIL acc_subsystem/_acc_scale_unit_io_out_bits_full_data_0_28_bits[1] (M4): UP=child OBS M5 | DOWN=ok (3/14 windows) | APPR=ok
+  FAIL acc_subsystem/_acc_scale_unit_io_out_bits_full_data_3_11_bits[0] (M4): UP=child OBS M5 | DOWN=ok (9/14 windows) | APPR=ok
+  FAIL acc_subsystem/_acc_scale_unit_io_out_bits_full_data_3_11_bits[5] (M4): UP=child OBS M5 | DOWN=ok (3/14 windows) | APPR=ok
+  FAIL acc_subsystem/_acc_scale_unit_io_out_bits_full_data_3_8_bits[8] (M4): UP=child OBS M5 | DOWN=ok (6/14 windows) | APPR=ok
+  FAIL acc_subsystem/n130[4] (M4): UP=child OBS M5 | DOWN=ok (1/14 windows) | APPR=ok
+  FAIL acc_subsystem/n70[13] (M4): UP=child OBS M5 | DOWN=ok (4/14 windows) | APPR=ok

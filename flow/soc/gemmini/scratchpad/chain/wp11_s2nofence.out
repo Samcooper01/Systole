@@ -1,0 +1,50 @@
+10:47:33 AM wp11_s2nofence START: patch 0024 (half-rate DMA), global placement random seed 2, variant nofence (PRE_GLOBAL_PLACE_TCL= POST_GLOBAL_PLACE_TCL=)
+10:47:34 AM global placement with the fences
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  955/1018/1681  x p5/p50/p95 =   18/ 444/ 472
+writer_req_writer_req_q FLOPS n=0
+writer_req_q FLOPS                 n=  4221  y p5/p50/p95 =  816/1003/1044  x p5/p50/p95 =  582/ 623/ 756
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  854/ 989/1022  x p5/p50/p95 =  451/ 618/ 750
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 = 1002/1026/1043  x p5/p50/p95 =  287/ 328/ 422
+reader FLOPS                       n=  9914  y p5/p50/p95 =  917/1098/1270  x p5/p50/p95 =  501/ 818/ 872
+read_issue_q FLOPS                 n=   257  y p5/p50/p95 =  905/ 952/ 967  x p5/p50/p95 =    3/ 364/ 371
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  943/ 963/ 990  x p5/p50/p95 =  116/ 123/ 134
+xbar FLOPS                         n=    12  y p5/p50/p95 =  925/ 927/ 931  x p5/p50/p95 =  494/ 496/ 497
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  872/ 949/1004  x p5/p50/p95 =    6/ 514/ 861
+11:37:32 AM detailed placement
+EVICT moved 3767 standard cells off macros
+EVICT removed 0 placement blockages before detailed placement
+11:54:32 AM placed; slow-corner worst register-to-register paths (two-cycle paths inside the region)
+PLACE_R2R -2249.6 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[16]
+PLACE_R2R -2148.2 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[15]
+PLACE_R2R -1982.2 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[12]
+PLACE_R2R -1941.4 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[8]
+PLACE_R2R -1887.3 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[13]
+PLACE_R2R -1883.3 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[20]
+PLACE_R2R -1849.8 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[9]
+PLACE_R2R -1774.3 write_dispatch_q_q/wrap_1$_SDFFCE_PP0P_/QN -> acc_subsystem/n258[7]
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   964  worst   -541.2  spad_mems_0.q/ram[*]$_DFFE_PP_
+FAM   706  worst   -542.3  bank_ios_3_write_data_REG[*]$_DFF_P_
+FAM    82  worst   -525.9  bank_ios_2_write_data_REG[*]$_DFF_P_
+FAM    64  worst  -1654.8  write_dispatch_q_q/ram_ext/Memory[*][*]$_DFFE_PP_
+FAM    50  worst  -2249.6  acc_subsystem
+FAM    45  worst   -476.2  spad_mems_1.q/ram[*]$_DFFE_PP_
+FAM    32  worst   -549.2  writer_req_q/ram_0_data[*]$_DFFE_PP_
+FAM    32  worst   -549.2  writer_req_q/ram_1_data[*]$_DFFE_PP_
+FAM     2  worst   -722.9  spad_mems_1.mem.mem_ext/phys
+11:55:50 AM 1 GHz census after a timing-repair pass (in memory)
+GHZ after repair: endpoints beyond -470 ps (short of 1 GHz typical): 793; beyond -700: 117
+GHZ    567 worst   -518  spad_mems_0.q/ram[*]$_DFFE_PP_
+GHZ     64 worst  -1598  write_dispatch_q_q/ram_ext/Memory[*][*]$_DFFE_PP_
+GHZ     49 worst  -2250  acc_subsystem
+GHZ     48 worst   -549  writer_req_q/ram_N_data[*]$_DFFE_PP_
+GHZ     46 worst   -542  bank_ios_N_write_data_REG[*]$_DFF_P_
+GHZ      2 worst   -703  spad_mems_1.mem.mem_ext/phys
+GHZ      2 worst  -1327  write_norm_q/enq_ptr_value[*]$_SDFFCE_PP0P_
+GHZ      2 worst   -807  spad_mems_3.mem.mem_ext/phys
+GHZ      2 worst   -666  spad_mems_0.mem.mem_ext/phys
+GHZ      2 worst   -994  spad_mems_2.mem.mem_ext/phys
+GHZ      1 worst   -655  dma_read_pipe_1/full$_SDFFCE_PP0P_
+GHZ      1 worst  -1339  write_norm_q/maybe_full$_SDFFCE_PP0P_
+GHZ      1 worst   -844  spad_mems_3.q_io_enq_valid_REG$_DFF_P_
+12:01:39 PM wp11_s2nofence DONE

@@ -1,0 +1,37 @@
+03:57 PM WP18 START: shell from the 0025 partition on the budgeted fake macro (accsub_fake_abs_v4)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+03:57 PM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+04:25 PM placement, seed 2
+HRSTA wp18_placed SS (clock 900 ps): worst -823 ps, endpoints with negative slack 3619; hold worst -15 ps
+HRSTA_PATH -823 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[11]$_DFFE_PP_/D
+HRSTA_PATH -817 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[8]$_DFFE_PP_/D
+HRSTA_PATH -810 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[46]$_DFFE_PP_/D
+HRSTA_ALL wp18_placed SS hold worst -15 ps over 1950 endpoints
+HRSTA_ALL wp18_placed SS setup worst -823 ps over 3619 endpoints (worst at dma_read_pipe_1/ram[11]$_DFFE_PP_/D)
+HRSTA wp18_placed TT (clock 1000 ps): worst -285 ps, endpoints with negative slack 496; hold worst -32 ps
+HRSTA_PATH -285 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[11]$_DFFE_PP_/D
+HRSTA_PATH -281 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[8]$_DFFE_PP_/D
+HRSTA_PATH -279 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe_1/ram[46]$_DFFE_PP_/D
+HRSTA_ALL wp18_placed TT hold worst -32 ps over 2731 endpoints
+HRSTA_ALL wp18_placed TT setup worst -285 ps over 496 endpoints (worst at dma_read_pipe_1/ram[11]$_DFFE_PP_/D)
+05:21 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1672 sram_gap23 1662 left_strip 1675 sram_gap01 1662 sram_bottom 1669 sram_gap12 1671 acc 1693
+[INFO RSZ-0032] Inserted 15838 hold buffers.
+HRSTA wp18_cts SS (clock 900 ps): worst -514 ps, endpoints with negative slack 2214; hold worst -81 ps
+HRSTA_PATH -514 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -486 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -458 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp18_cts SS hold worst -81 ps over 3529 endpoints
+HRSTA_ALL wp18_cts SS setup worst -514 ps over 2214 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+HRSTA wp18_cts TT (clock 1000 ps): worst -136 ps, endpoints with negative slack 9; hold worst -96 ps
+HRSTA_PATH -136 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -116 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_PATH -78 mvin_scale_acc_out_deq_ptr_18$_SDFF_PP0_/QN -> spad_mems_2.mem.mem_ext/phys/we_in
+HRSTA_ALL wp18_cts TT hold worst -96 ps over 4074 endpoints
+HRSTA_ALL wp18_cts TT setup worst -136 ps over 9 endpoints (worst at spad_mems_3.mem.mem_ext/phys/we_in)
+06:04 PM typical-corner hold repair
+/home/sam/Geetus2.0/Systole/flow/soc/gemmini/scratchpad/chain/hold_tt.sh: line 41: 737391 Segmentation fault      env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=$HOME bash -c "source $ORFS/env.sh >/dev/null 2>&1 && timeout 7200 openroad -exit -no_init -no_splash $T" > $(dirname $OUT)/hold_tt.log 2>&1
+HOLD_TT: no output database
+06:05 PM STOP: typical hold repair failed

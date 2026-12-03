@@ -1,0 +1,18 @@
+05:25:43 PM WP2 START: floorplan + io placement
+05:38:47 PM floorplan ok; global placement with two channel fences
+FENCE mvin_rep box (330.0,745.0)-(470.0,860.0) um : 19073 insts
+FENCE wr_chan box (480.0,745.0)-(790.0,860.0) um : 74530 insts
+UNFENCE removed 2 groups, 2 regions, released 84511 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  844/ 853/ 859  x p5/p50/p95 =  481/ 492/ 547
+writer_req_writer_req_q FLOPS      n=  4221  y p5/p50/p95 =  747/ 835/ 858  x p5/p50/p95 =  528/ 663/ 773
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  763/ 813/ 842  x p5/p50/p95 =  520/ 616/ 768
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 =  832/ 847/ 859  x p5/p50/p95 =  347/ 391/ 433
+06:20:05 PM both groups' flops in the channel; detailed placement
+06:32:11 PM placed; slow-corner gate
+06:32:41 PM GATE DONE; congestion estimate
+RUDY wp2 supply 128.5 um/um2 (M2-M7), 520115 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp2  channel   bins  329  mean 0.17  p50 0.07  p90 0.48  p99 1.08  max 1.19  bins>0.7: 23
+RUDY wp2  left_side bins  204  mean 0.12  p50 0.05  p90 0.38  p99 0.52  max 0.60  bins>0.7: 0
+RUDY wp2  top_band  bins  376  mean 0.15  p50 0.06  p90 0.52  p99 1.36  max 1.48  bins>0.7: 23
+RUDY wp2  die       bins 2042  mean 0.12  p50 0.05  p90 0.37  p99 0.96  max 1.48  bins>0.7: 55
+06:32:54 PM WP2 DONE

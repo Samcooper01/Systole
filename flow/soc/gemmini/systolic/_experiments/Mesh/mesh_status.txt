@@ -1,0 +1,4 @@
+[2026-08-29 11:30:06] === Mesh harden START ===
+[2026-08-29 11:30:06] >> make synth (timeout 5400s)
+[2026-08-29 11:30:13]    make synth -> exit 2
+[2026-08-29 11:30:13] synth failed

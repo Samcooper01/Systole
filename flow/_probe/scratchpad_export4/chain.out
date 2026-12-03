@@ -1,0 +1,21 @@
+02:41 PM 1. corner models
+Scratchpad ss min period reg2reg: 1252.7292536645973 ps
+Scratchpad ss MODEL WRITTEN
+Scratchpad tt min period reg2reg: 977.8009513183861 ps
+Scratchpad tt MODEL WRITTEN
+Scratchpad ff min period reg2reg: 823.9709470281298 ps
+Scratchpad ff MODEL WRITTEN
+EXPORT EXIT 0
+03:05 PM 2. typical minimum library
+MINMODEL NOTE: child mem_ext has no minimum library; arrivals through it stay optimistic
+MINMODEL sdc: dropped 28464 commands
+MINMODEL pass A: 5497 outputs with a clocked arrival, 6523 outputs, 0 not found
+MINMODEL pass B: 13 inputs, 26 input-to-output edges
+MINMODEL DONE
+MINMODEL clock lowered    10994
+MINMODEL input lowered    26
+MINMODEL clock arcs, latest - earliest (ps): min 28.3 median 33.2 max 686.2
+MINMODEL input arcs, latest - earliest (ps): min 9.9 median 48.2 max 122.5
+MINMODEL library at the pin capacitance - measured latest (ps): min 0.2 median 0.6 max 2.1; beyond 10 ps: 0
+MINMODEL WRITTEN /home/sam/Geetus2.0/Systole/flow/_probe/scratchpad_export4/min/Scratchpad_tt_min.lib
+03:09 PM CHAIN DONE

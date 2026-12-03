@@ -1,0 +1,72 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+02:47 PM WP35E RESUME at detailed placement (v7e: reader response side spread, the response queue's control beside the ready pins)
+MACRO MASTER LIB AccumulatorSubsystem_v11
+02:47 PM detailed placement (v7e)
+EVICT moved 4160 standard cells off macros
+DATA CONE moved 4010 of 10548 reader_resp_bits_data cone cells from below the macro's corner (x 780..898) to x 905..1023
+READER SPREAD moved 113768 cells: x 897..1077 -> even over 905..1077, y 1000..1500, per 20 um band
+READY CONE moved 77 cells (18 read-pointer flops) next to 2 ready pins at (897,1455)
+QUEUE CONTROL moved 64 cells (60 control flops and next-state gates, of them 57 next-state gates; 4 pin-side gates) into the cluster; 761 macro input pins within 60 um
+QUEUE CONTROL member _219718_ 1
+QUEUE CONTROL member _223933_ 1
+QUEUE CONTROL member _223942_ 1
+QUEUE CONTROL member _224980_ 1
+QUEUE CONTROL member _224984_ 1
+QUEUE CONTROL member place580726 0
+QUEUE CONTROL member place580721 0
+QUEUE CONTROL member place487690 0
+QUEUE CONTROL member place487685 0
+QUEUE CONTROL member _223945_ 1
+QUEUE CONTROL member _223946_ 1
+QUEUE CONTROL member place484854 0
+READER STRIP columns (%, 10 um from x 897): 4 22 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 20
+READER STRIP MAX 22
+HRSTA wp35e_placed SS (clock 900 ps): worst -525 ps, endpoints with negative slack 7428; hold worst -14 ps
+HRSTA_PATH -525 reader/beatPacker/bytesRead[4]$_DFFE_PP_/QN -> reader_resp_maybe_full$_SDFFE_PP0N_/D
+HRSTA_PATH -515 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1465]$_DFFE_PP_/D
+HRSTA_PATH -514 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1721]$_DFFE_PP_/D
+HRSTA_ALL wp35e_placed SS hold worst -14 ps over 43 endpoints
+HRSTA_ALL wp35e_placed SS setup worst -525 ps over 7428 endpoints (worst at reader_resp_maybe_full$_SDFFE_PP0N_/D)
+HRSTA wp35e_placed TT (clock 1000 ps): worst 27 ps, endpoints with negative slack 0; hold worst -31 ps
+HRSTA_PATH 27 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[234]
+HRSTA_PATH 31 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[216]
+HRSTA_PATH 40 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[172]
+HRSTA_ALL wp35e_placed TT hold worst -31 ps over 825 endpoints
+HRSTA_ALL wp35e_placed TT setup worst 27 ps over 0 endpoints (worst at acc_subsystem/reader_resp_bits_data[234])
+PINSLACK n83 494
+PINSLACK n77 537
+03:00 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, no slow-corner repair (wp34b)
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1693 left_strip 1684 sram_gap01 1687 sram_bottom 1690 sram_gap23 1689 sram_gap12 1677 acc 1709
+HRSTA wp35e_cts SS (clock 900 ps): worst -743 ps, endpoints with negative slack 13987; hold worst -129 ps
+HRSTA_PATH -743 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[234]
+HRSTA_PATH -729 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[216]
+HRSTA_PATH -729 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[172]
+HRSTA_ALL wp35e_cts SS hold worst -129 ps over 3450 endpoints
+HRSTA_ALL wp35e_cts SS setup worst -743 ps over 13987 endpoints (worst at acc_subsystem/reader_resp_bits_data[234])
+HRSTA wp35e_cts TT (clock 1000 ps): worst -176 ps, endpoints with negative slack 44; hold worst -144 ps
+HRSTA_PATH -176 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[234]
+HRSTA_PATH -172 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[216]
+HRSTA_PATH -164 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[172]
+HRSTA_ALL wp35e_cts TT hold worst -144 ps over 4127 endpoints
+HRSTA_ALL wp35e_cts TT setup worst -176 ps over 44 endpoints (worst at acc_subsystem/reader_resp_bits_data[234])
+03:19 PM typical-corner setup then hold repair
+SETUP_HOLD_TT before: hold worst -144 ps over 4127 endpoints; setup worst -176 ps
+SETUP_HOLD_TT after setup repair: hold worst -144 ps over 4127 endpoints; setup worst 20 ps
+[INFO RSZ-0046] Found 4127 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 35215 hold buffers.
+SETUP_HOLD_TT after: hold worst 0 ps over 26 endpoints; setup worst 19 ps
+03:24 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp35e_final SS (clock 900 ps): worst -545 ps, endpoints with negative slack 13987; hold worst 13 ps
+HRSTA_PATH -545 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1465]$_DFFE_PP_/D
+HRSTA_PATH -543 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1593]$_DFFE_PP_/D
+HRSTA_PATH -541 reader/beatPacker/bytesSent[7]$_SDFFCE_PP0P_/QN -> reader/beatPacker/buffer[1337]$_DFFE_PP_/D
+HRSTA_ALL wp35e_final SS hold worst 13 ps over 0 endpoints
+HRSTA_ALL wp35e_final SS setup worst -545 ps over 13987 endpoints (worst at reader/beatPacker/buffer[1465]$_DFFE_PP_/D)
+HRSTA wp35e_final TT (clock 1000 ps): worst 19 ps, endpoints with negative slack 0; hold worst -0 ps
+HRSTA_PATH 19 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[234]
+HRSTA_PATH 24 reader_resp_deq_ptr_3$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[216]
+HRSTA_PATH 25 reader_resp_deq_ptr_4$_SDFF_PP0_/QN -> acc_subsystem/reader_resp_bits_data[330]
+HRSTA_ALL wp35e_final TT hold worst -0 ps over 26 endpoints
+HRSTA_ALL wp35e_final TT setup worst 19 ps over 0 endpoints (worst at acc_subsystem/reader_resp_bits_data[234])
+03:30 PM WP35E CLOCK-TREE STAGE DONE

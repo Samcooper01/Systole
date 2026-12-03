@@ -1,0 +1,38 @@
+01:19:21 AM WP7 START: reuse synthesis, floorplan and io placement (RTL and macro unchanged); global placement onward
+01:19:21 AM global placement with four fences
+FENCE wr_chan box (480.0,745.0)-(790.0,800.0) um : 53912 insts
+FENCE wrq_box box (560.0,803.0)-(790.0,860.0) um : 20651 insts
+FENCE tl_chan box (795.0,745.0)-(928.0,860.0) um : 9900 insts
+FENCE reader_r box (822.0,885.0)-(928.0,1350.0) um : 95109 insts
+FENCE zero_chan box (190.0,745.0)-(325.0,860.0) um : 2751 insts
+UNFENCE removed 6 groups, 6 regions, released 181026 insts; left: 0 groups, 0 regions
+write_dispatch_q FLOPS             n=   393  y p5/p50/p95 =  783/ 795/ 799  x p5/p50/p95 =  481/ 494/ 531
+writer_req_writer_req_q FLOPS      n=  4221  y p5/p50/p95 =  804/ 817/ 835  x p5/p50/p95 =  566/ 677/ 768
+writer/ FLOPS                      n=  2985  y p5/p50/p95 =  760/ 787/ 798  x p5/p50/p95 =  556/ 697/ 784
+mvin_scale_pixel_repeater FLOPS    n=  1193  y p5/p50/p95 =  824/ 845/ 859  x p5/p50/p95 =  348/ 392/ 442
+reader FLOPS                       n=  9849  y p5/p50/p95 =  886/ 997/1164  x p5/p50/p95 =  822/ 833/ 913
+read_issue_q FLOPS                 n=   255  y p5/p50/p95 =  886/ 886/1166  x p5/p50/p95 =  822/ 854/ 867
+zero_writer_pixel_repeater FLOPS   n=   176  y p5/p50/p95 =  852/ 858/ 859  x p5/p50/p95 =  233/ 264/ 316
+xbar FLOPS                         n=    12  y p5/p50/p95 =  826/ 838/ 841  x p5/p50/p95 =  805/ 807/ 807
+buffer FLOPS                       n=  1738  y p5/p50/p95 =  776/ 830/ 858  x p5/p50/p95 =  796/ 810/ 856
+01:41:24 AM write path, pixel repeater (channel) and reader (right strip, x p5 822) in place; detailed placement
+01:56:03 AM placed; slow-corner gate
+01:56:35 AM GATE DONE; congestion estimate
+RUDY wp7 supply 128.5 um/um2 (M2-M7), 609986 nets, 20 um bins; ratio = demand / supply on bins less than half under a macro
+RUDY wp7  channel   bins  329  mean 0.20  p50 0.13  p90 0.51  p99 1.31  max 1.44  bins>0.7: 16
+RUDY wp7  left_side bins  204  mean 0.12  p50 0.00  p90 0.40  p99 0.57  max 0.59  bins>0.7: 0
+RUDY wp7  top_band  bins  376  mean 0.01  p50 0.00  p90 0.06  p99 0.10  max 0.11  bins>0.7: 0
+RUDY wp7  die       bins 2042  mean 0.11  p50 0.02  p90 0.37  p99 0.83  max 1.44  bins>0.7: 34
+FAILING endpoints beyond -900 ps (capped at 2000): 2000
+FAM   624  worst   -783.9  reader_resp_ram_0_data[*]$_DFFE_PP_
+FAM   453  worst   -760.5  reader.beatPacker/buffer[*]$_DFFE_PP_
+FAM   353  worst   -781.0  reader_resp_ram_1_data[*]$_DFFE_PP_
+FAM   288  worst   -991.8  write_norm_q.ram_ext/Memory[*][*]$_DFFE_PP_
+FAM   178  worst   -866.3  writer_req_writer_req_q.ram_ext/Memory[*][*]$_DFFE_PP_
+FAM    19  worst   -988.0  acc_subsystem
+FAM     6  worst   -704.5  writer/data_single_block[*]$_DFFE_PP_
+FAM     6  worst   -710.3  reader_resp_ram_1_repeats[*]$_DFFE_PP_
+FAM     4  worst   -752.9  reader_resp_ram_1_pixel_repeats[*]$_DFFE_PP_
+FAILING beyond -900 ps (gate): 236 endpoints
+CAUSE 4 OTHER                                                           236 endpoints  worst   -992 ps
+01:58:06 AM WP7 DONE

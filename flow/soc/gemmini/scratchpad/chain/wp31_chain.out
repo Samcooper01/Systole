@@ -1,0 +1,49 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+09:36 PM WP31 RESUME at detailed placement (v7c: the reader response side spread across its box before legalizing)
+09:36 PM detailed placement (v7c)
+EVICT moved 3475 standard cells off macros
+READER SPREAD moved 109684 cells: x 897..1077 -> even over 905..1077, y 1000..1500, per 20 um band
+READER STRIP columns (%, 10 um from x 897): 5 20 21 21 21 21 21 21 21 21 21 21 20 21 21 20 21 20
+READER STRIP MAX 21
+HRSTA wp31_placed SS (clock 900 ps): worst -373 ps, endpoints with negative slack 5679; hold worst -14 ps
+HRSTA_PATH -373 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_PATH -373 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_15$_SDFF_PP0_/D
+HRSTA_PATH -368 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_ALL wp31_placed SS hold worst -14 ps over 17 endpoints
+HRSTA_ALL wp31_placed SS setup worst -373 ps over 5679 endpoints (worst at reader_resp_deq_ptr_17$_SDFF_PP0_/D)
+HRSTA wp31_placed TT (clock 1000 ps): worst -22 ps, endpoints with negative slack 5; hold worst -30 ps
+HRSTA_PATH -22 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_PATH -18 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH -12 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_15$_SDFF_PP0_/D
+HRSTA_ALL wp31_placed TT hold worst -30 ps over 1286 endpoints
+HRSTA_ALL wp31_placed TT setup worst -22 ps over 5 endpoints (worst at reader_resp_deq_ptr_17$_SDFF_PP0_/D)
+09:47 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1672 left_strip 1674 sram_gap01 1669 sram_bottom 1667 sram_gap23 1664 sram_gap12 1675 acc 1690
+[INFO RSZ-0032] Inserted 2170 hold buffers.
+HRSTA wp31_cts SS (clock 900 ps): worst -390 ps, endpoints with negative slack 5804; hold worst -114 ps
+HRSTA_PATH -390 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH -386 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -382 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_ALL wp31_cts SS hold worst -114 ps over 3898 endpoints
+HRSTA_ALL wp31_cts SS setup worst -390 ps over 5804 endpoints (worst at reader_resp_deq_ptr_16$_SDFF_PP0_/D)
+HRSTA wp31_cts TT (clock 1000 ps): worst -78 ps, endpoints with negative slack 7; hold worst -132 ps
+HRSTA_PATH -78 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH -68 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_PATH -51 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_ALL wp31_cts TT hold worst -132 ps over 4080 endpoints
+HRSTA_ALL wp31_cts TT setup worst -78 ps over 7 endpoints (worst at reader_resp_deq_ptr_16$_SDFF_PP0_/D)
+11:11 PM typical-corner setup then hold repair
+SETUP_HOLD_TT before: hold worst -132 ps over 4080 endpoints; setup worst -78 ps
+[WARNING RSZ-0062] Unable to repair all setup violations.
+SETUP_HOLD_TT after setup repair: hold worst -132 ps over 4080 endpoints; setup worst -78 ps
+[INFO RSZ-0046] Found 4080 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 35262 hold buffers.
+SETUP_HOLD_TT after: hold worst 0 ps over 14 endpoints; setup worst -78 ps
+11:16 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp31_final SS (clock 900 ps): worst -390 ps, endpoints with negative slack 5804; hold worst 17 ps
+HRSTA_PATH -390 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_16$_SDFF_PP0_/D
+HRSTA_PATH -384 reader_resp_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n83
+HRSTA_PATH -382 acc_subsystem/_vsm_in_q_1_io_enq_ready -> reader_resp_deq_ptr_17$_SDFF_PP0_/D
+HRSTA_ALL wp31_final SS hold worst 17 ps over 0 endpoints
+HRSTA_ALL wp31_final SS setup worst -390 ps over 5804 endpoints (worst at reader_resp_deq_ptr_16$_SDFF_PP0_/D)

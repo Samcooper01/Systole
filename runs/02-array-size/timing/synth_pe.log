@@ -1,0 +1,2080 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060, gcc 12.3.0-0 -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/yosys_1693941697146/work=/usr/local/src/conda/yosys-0.33 -fdebug-prefix-map=/home/sam/miniforge3/envs/eda=/usr/local/src/conda-prefix -fPIC -Os)
+
+
+-- Executing script file `synth_pe.ys' --
+
+1. Executing Liberty frontend: /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib
+Imported 202 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /home/sam/eda/build/SystoleConfig.v
+Parsing Verilog input from `/home/sam/eda/build/SystoleConfig.v' to AST representation.
+Generating RTLIL representation for module `\AccPipeShared'.
+Generating RTLIL representation for module `\AccPipe'.
+Generating RTLIL representation for module `\AccumulatorMem'.
+Generating RTLIL representation for module `\AccumulatorScale'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\AlwaysOutTransposer'.
+Generating RTLIL representation for module `\AMOALU'.
+Generating RTLIL representation for module `\Arbiter_10'.
+Generating RTLIL representation for module `\Arbiter_1'.
+Generating RTLIL representation for module `\Arbiter_2'.
+Generating RTLIL representation for module `\Arbiter_3'.
+Generating RTLIL representation for module `\Arbiter_4'.
+Generating RTLIL representation for module `\Arbiter_8'.
+Generating RTLIL representation for module `\Arbiter_9'.
+Generating RTLIL representation for module `\Arbiter'.
+Generating RTLIL representation for module `\AsyncQueueSink_1'.
+Generating RTLIL representation for module `\AsyncQueueSink_2'.
+Generating RTLIL representation for module `\AsyncQueueSink_3'.
+Generating RTLIL representation for module `\AsyncQueueSink'.
+Generating RTLIL representation for module `\AsyncQueueSource_1'.
+Generating RTLIL representation for module `\AsyncQueueSource_2'.
+Generating RTLIL representation for module `\AsyncQueueSource_3'.
+Generating RTLIL representation for module `\AsyncQueueSource'.
+Generating RTLIL representation for module `\AsyncQueue'.
+Generating RTLIL representation for module `\AsyncResetRegVec_w1_i0'.
+Generating RTLIL representation for module `\AsyncResetRegVec_w1_i1'.
+Generating RTLIL representation for module `\AsyncResetRegVec_w2_i0'.
+Generating RTLIL representation for module `\AsyncResetSynchronizerPrimitiveShiftReg_d3_i0'.
+Generating RTLIL representation for module `\AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\AsyncResetSynchronizerShiftReg_w1_d3_i0_1'.
+Generating RTLIL representation for module `\AsyncResetSynchronizerShiftReg_w1_d3_i0'.
+Generating RTLIL representation for module `\AsyncResetSynchronizerShiftReg_w1_d3_i0_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\AsyncResetSynchronizerShiftReg_w4_d3_i0'.
+Generating RTLIL representation for module `\AsyncValidSync'.
+Generating RTLIL representation for module `\Atomics'.
+Generating RTLIL representation for module `\AXI4IdIndexer'.
+Generating RTLIL representation for module `\AXI4UserYanker'.
+Generating RTLIL representation for module `\BankBinder'.
+Generating RTLIL representation for module `\BankedStore'.
+Generating RTLIL representation for module `\BeatMerger'.
+Generating RTLIL representation for module `\BreakpointUnit'.
+Generating RTLIL representation for module `\BTB'.
+Generating RTLIL representation for module `\BundleBridgeNexus_11'.
+Generating RTLIL representation for module `\CaptureChain'.
+Generating RTLIL representation for module `\CaptureUpdateChain_1'.
+Generating RTLIL representation for module `\CaptureUpdateChain_2'.
+Generating RTLIL representation for module `\CaptureUpdateChain'.
+Generating RTLIL representation for module `\cc_banks_0'.
+Generating RTLIL representation for module `\cc_banks_1'.
+Generating RTLIL representation for module `\cc_banks_2'.
+Generating RTLIL representation for module `\cc_banks_3'.
+Generating RTLIL representation for module `\cc_banks_4'.
+Generating RTLIL representation for module `\cc_banks_5'.
+Generating RTLIL representation for module `\cc_banks_6'.
+Generating RTLIL representation for module `\cc_banks_7'.
+Generating RTLIL representation for module `\cc_dir'.
+Generating RTLIL representation for module `\ChipTop'.
+Generating RTLIL representation for module `\CLINT'.
+Generating RTLIL representation for module `\ClockCrossingReg_w15'.
+Generating RTLIL representation for module `\ClockCrossingReg_w32'.
+Generating RTLIL representation for module `\ClockCrossingReg_w43'.
+Generating RTLIL representation for module `\ClockCrossingReg_w55'.
+Generating RTLIL representation for module `\ClockGroupAggregator_6'.
+Generating RTLIL representation for module `\ClockGroupCombiner'.
+Generating RTLIL representation for module `\ClockGroupParameterModifier_1'.
+Generating RTLIL representation for module `\ClockGroupParameterModifier'.
+Generating RTLIL representation for module `\ClockGroupResetSynchronizer'.
+Generating RTLIL representation for module `\ClockSinkDomain_1'.
+Generating RTLIL representation for module `\ClockSinkDomain_2'.
+Generating RTLIL representation for module `\ClockSinkDomain_3'.
+Generating RTLIL representation for module `\ClockSinkDomain_4'.
+Generating RTLIL representation for module `\ClockSinkDomain_5'.
+Generating RTLIL representation for module `\ClockSinkDomain'.
+Generating RTLIL representation for module `\CoherenceManagerWrapper'.
+Generating RTLIL representation for module `\CompareRecFN'.
+Generating RTLIL representation for module `\CounterController'.
+Generating RTLIL representation for module `\CounterFile'.
+Generating RTLIL representation for module `\CSRFile'.
+Generating RTLIL representation for module `\data_28x47'.
+Generating RTLIL representation for module `\data_40x145'.
+Generating RTLIL representation for module `\data_8x129'.
+Generating RTLIL representation for module `\data_arrays_0_0'.
+Generating RTLIL representation for module `\data_arrays_0'.
+Generating RTLIL representation for module `\data_arrays_1_0'.
+Generating RTLIL representation for module `\data_arrays_1'.
+Generating RTLIL representation for module `\data_arrays_2'.
+Generating RTLIL representation for module `\data_arrays_3'.
+Generating RTLIL representation for module `\DCacheDataArray'.
+Generating RTLIL representation for module `\DCache'.
+Generating RTLIL representation for module `\DebugTransportModuleJTAG'.
+Generating RTLIL representation for module `\DecoupledTLB'.
+Generating RTLIL representation for module `\DigitalTop'.
+Generating RTLIL representation for module `\Directory'.
+Generating RTLIL representation for module `\DivSqrtRawFN_small_1'.
+Generating RTLIL representation for module `\DivSqrtRawFN_small'.
+Generating RTLIL representation for module `\DivSqrtRecFN_small_1'.
+Generating RTLIL representation for module `\DivSqrtRecFN_small'.
+Generating RTLIL representation for module `\DivSqrtRecFNToRaw_small_1'.
+Generating RTLIL representation for module `\DivSqrtRecFNToRaw_small'.
+Generating RTLIL representation for module `\DMACommandTracker_1'.
+Generating RTLIL representation for module `\DMACommandTracker'.
+Generating RTLIL representation for module `\DMIToTL'.
+Generating RTLIL representation for module `\ErrorDeviceWrapper'.
+Generating RTLIL representation for module `\ExecuteController'.
+Generating RTLIL representation for module `\FixedClockBroadcast_1'.
+Generating RTLIL representation for module `\FixedClockBroadcast_3'.
+Generating RTLIL representation for module `\FixedClockBroadcast_4'.
+Generating RTLIL representation for module `\FixedClockBroadcast'.
+Generating RTLIL representation for module `\FPToFP'.
+Generating RTLIL representation for module `\FPToInt'.
+Generating RTLIL representation for module `\FPUDecoder'.
+Generating RTLIL representation for module `\FPUFMAPipe_1'.
+Generating RTLIL representation for module `\FPUFMAPipe'.
+Generating RTLIL representation for module `\FPU'.
+Generating RTLIL representation for module `\Frontend'.
+Generating RTLIL representation for module `\FrontendTLB'.
+Generating RTLIL representation for module `\Gemmini'.
+Generating RTLIL representation for module `\GenericDeserializer'.
+Generating RTLIL representation for module `\GenericDeserializer_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\GenericSerializer'.
+Generating RTLIL representation for module `\GenericSerializer_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\head_2x3'.
+Generating RTLIL representation for module `\head_36x5'.
+Generating RTLIL representation for module `\head_40x6'.
+Generating RTLIL representation for module `\HellaCacheArbiter'.
+Generating RTLIL representation for module `\HellaPeekingArbiter'.
+Generating RTLIL representation for module `\HellaPeekingArbiter_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\IBuf'.
+Generating RTLIL representation for module `\ICache'.
+Generating RTLIL representation for module `\IDPool'.
+Generating RTLIL representation for module `\Im2Col'.
+Generating RTLIL representation for module `\InclusiveCacheBankScheduler'.
+Generating RTLIL representation for module `\InclusiveCacheControl'.
+Generating RTLIL representation for module `\InclusiveCache'.
+Generating RTLIL representation for module `\INToRecFN_20'.
+Generating RTLIL representation for module `\INToRecFN_21'.
+Generating RTLIL representation for module `\INToRecFN_4'.
+Generating RTLIL representation for module `\INToRecFN'.
+Generating RTLIL representation for module `\IntSyncAsyncCrossingSink'.
+Generating RTLIL representation for module `\IntSyncCrossingSource_3'.
+Generating RTLIL representation for module `\IntSyncCrossingSource_6'.
+Generating RTLIL representation for module `\IntSyncCrossingSource'.
+Generating RTLIL representation for module `\IntSyncSyncCrossingSink_1'.
+Generating RTLIL representation for module `\IntSyncSyncCrossingSink'.
+Generating RTLIL representation for module `\IntToFP'.
+Generating RTLIL representation for module `\IntXbar_1'.
+Generating RTLIL representation for module `\IntXbar'.
+Generating RTLIL representation for module `\JtagBypassChain'.
+Generating RTLIL representation for module `\JtagStateMachine'.
+Generating RTLIL representation for module `\JtagTapController'.
+Generating RTLIL representation for module `\LevelGateway'.
+Generating RTLIL representation for module `\ListBuffer_1'.
+Generating RTLIL representation for module `\ListBuffer_2'.
+Generating RTLIL representation for module `\ListBuffer'.
+Generating RTLIL representation for module `\LoadController'.
+Generating RTLIL representation for module `\LoopConvExecute'.
+Generating RTLIL representation for module `\LoopConvLdBias'.
+Generating RTLIL representation for module `\LoopConvLdInput'.
+Generating RTLIL representation for module `\LoopConvLdWeight'.
+Generating RTLIL representation for module `\LoopConvSt'.
+Generating RTLIL representation for module `\LoopConv'.
+Generating RTLIL representation for module `\LoopMatmulExecute'.
+Generating RTLIL representation for module `\LoopMatmulLdA'.
+Generating RTLIL representation for module `\LoopMatmulLdB'.
+Generating RTLIL representation for module `\LoopMatmulLdD'.
+Generating RTLIL representation for module `\LoopMatmulStC'.
+Generating RTLIL representation for module `\LoopMatmul'.
+Generating RTLIL representation for module `\MacUnit'.
+Generating RTLIL representation for module `\MaxPeriodFibonacciLFSR'.
+Generating RTLIL representation for module `\mem_0'.
+Generating RTLIL representation for module `\mem_1'.
+Generating RTLIL representation for module `\MemoryBus'.
+Generating RTLIL representation for module `\mem'.
+Generating RTLIL representation for module `\Mesh'.
+Generating RTLIL representation for module `\MeshWithDelays'.
+Generating RTLIL representation for module `\MSHR'.
+Generating RTLIL representation for module `\MulAddRecFNPipe_1'.
+Generating RTLIL representation for module `\MulAddRecFNPipe'.
+Generating RTLIL representation for module `\MulAddRecFN'.
+Generating RTLIL representation for module `\MulAddRecFNToRaw_postMul_21'.
+Generating RTLIL representation for module `\MulAddRecFNToRaw_postMul'.
+Generating RTLIL representation for module `\MulAddRecFNToRaw_preMul_21'.
+Generating RTLIL representation for module `\MulAddRecFNToRaw_preMul'.
+Generating RTLIL representation for module `\MulDiv'.
+Generating RTLIL representation for module `\MultiHeadedQueue_1'.
+Generating RTLIL representation for module `\MultiHeadedQueue'.
+Generating RTLIL representation for module `\next_28x5'.
+Generating RTLIL representation for module `\next_40x6'.
+Generating RTLIL representation for module `\next_8x3'.
+Generating RTLIL representation for module `\NonSyncResetSynchronizerPrimitiveShiftReg_d3'.
+Generating RTLIL representation for module `\OptimizationBarrier_49'.
+Generating RTLIL representation for module `\OptimizationBarrier_50'.
+Generating RTLIL representation for module `\OptimizationBarrier'.
+Generating RTLIL representation for module `\PE_256'.
+Generating RTLIL representation for module `\PeripheryBus_1'.
+Generating RTLIL representation for module `\PeripheryBus'.
+Generating RTLIL representation for module `\PE'.
+Generating RTLIL representation for module `\Pipeline_10'.
+Generating RTLIL representation for module `\Pipeline_11'.
+Generating RTLIL representation for module `\Pipeline_12'.
+Generating RTLIL representation for module `\Pipeline_13'.
+Generating RTLIL representation for module `\Pipeline_14'.
+Generating RTLIL representation for module `\Pipeline_1'.
+Generating RTLIL representation for module `\Pipeline_9'.
+Generating RTLIL representation for module `\Pipeline'.
+Generating RTLIL representation for module `\PixelRepeater_1'.
+Generating RTLIL representation for module `\PixelRepeater'.
+Generating RTLIL representation for module `\PLICFanIn'.
+Generating RTLIL representation for module `\PlusArgTimeout'.
+Generating RTLIL representation for module `\PMPChecker_2'.
+Generating RTLIL representation for module `\PMPChecker_3'.
+Generating RTLIL representation for module `\PMPChecker'.
+Generating RTLIL representation for module `\ProbePicker'.
+Generating RTLIL representation for module `\PTW'.
+Generating RTLIL representation for module `\Queue_100'.
+Generating RTLIL representation for module `\Queue_103'.
+Generating RTLIL representation for module `\Queue_104'.
+Generating RTLIL representation for module `\Queue_105'.
+Generating RTLIL representation for module `\Queue_106'.
+Generating RTLIL representation for module `\Queue_107'.
+Generating RTLIL representation for module `\Queue_108'.
+Generating RTLIL representation for module `\Queue_109'.
+Generating RTLIL representation for module `\Queue_10'.
+Generating RTLIL representation for module `\Queue_111'.
+Generating RTLIL representation for module `\Queue_113'.
+Generating RTLIL representation for module `\Queue_114'.
+Generating RTLIL representation for module `\Queue_11'.
+Generating RTLIL representation for module `\Queue_13'.
+Generating RTLIL representation for module `\Queue_14'.
+Generating RTLIL representation for module `\Queue_15'.
+Generating RTLIL representation for module `\Queue_17'.
+Generating RTLIL representation for module `\Queue_1'.
+Generating RTLIL representation for module `\Queue_21'.
+Generating RTLIL representation for module `\Queue_49'.
+Generating RTLIL representation for module `\Queue_4'.
+Generating RTLIL representation for module `\Queue_50'.
+Generating RTLIL representation for module `\Queue_51'.
+Generating RTLIL representation for module `\Queue_52'.
+Generating RTLIL representation for module `\Queue_53'.
+Generating RTLIL representation for module `\Queue_54'.
+Generating RTLIL representation for module `\Queue_55'.
+Generating RTLIL representation for module `\Queue_56'.
+Generating RTLIL representation for module `\Queue_57'.
+Generating RTLIL representation for module `\Queue_58'.
+Generating RTLIL representation for module `\Queue_59'.
+Generating RTLIL representation for module `\Queue_5'.
+Generating RTLIL representation for module `\Queue_60'.
+Generating RTLIL representation for module `\Queue_61'.
+Generating RTLIL representation for module `\Queue_62'.
+Generating RTLIL representation for module `\Queue_63'.
+Generating RTLIL representation for module `\Queue_66'.
+Generating RTLIL representation for module `\Queue_68'.
+Generating RTLIL representation for module `\Queue_71'.
+Generating RTLIL representation for module `\Queue_72'.
+Generating RTLIL representation for module `\Queue_75'.
+Generating RTLIL representation for module `\Queue_76'.
+Generating RTLIL representation for module `\Queue_77'.
+Generating RTLIL representation for module `\Queue_78'.
+Generating RTLIL representation for module `\Queue_80'.
+Generating RTLIL representation for module `\Queue_81'.
+Generating RTLIL representation for module `\Queue_82'.
+Generating RTLIL representation for module `\Queue_86'.
+Generating RTLIL representation for module `\Queue_87'.
+Generating RTLIL representation for module `\Queue_89'.
+Generating RTLIL representation for module `\Queue_8'.
+Generating RTLIL representation for module `\Queue_93'.
+Generating RTLIL representation for module `\Queue_95'.
+Generating RTLIL representation for module `\Queue_96'.
+Generating RTLIL representation for module `\Queue_97'.
+Generating RTLIL representation for module `\Queue_98'.
+Generating RTLIL representation for module `\Queue_99'.
+Generating RTLIL representation for module `\Queue_9'.
+Generating RTLIL representation for module `\Queue'.
+Generating RTLIL representation for module `\ram_12x110'.
+Generating RTLIL representation for module `\ram_256x8'.
+Generating RTLIL representation for module `\ram_2x107'.
+Generating RTLIL representation for module `\ram_2x10'.
+Generating RTLIL representation for module `\ram_2x113'.
+Generating RTLIL representation for module `\ram_2x116'.
+Generating RTLIL representation for module `\ram_2x118'.
+Generating RTLIL representation for module `\ram_2x121'.
+Generating RTLIL representation for module `\ram_2x122'.
+Generating RTLIL representation for module `\ram_2x123'.
+Generating RTLIL representation for module `\ram_2x145'.
+Generating RTLIL representation for module `\ram_2x147'.
+Generating RTLIL representation for module `\ram_2x148'.
+Generating RTLIL representation for module `\ram_2x173'.
+Generating RTLIL representation for module `\ram_2x179'.
+Generating RTLIL representation for module `\ram_2x189'.
+Generating RTLIL representation for module `\ram_2x191'.
+Generating RTLIL representation for module `\ram_2x192'.
+Generating RTLIL representation for module `\ram_2x265'.
+Generating RTLIL representation for module `\ram_2x274'.
+Generating RTLIL representation for module `\ram_2x382'.
+Generating RTLIL representation for module `\ram_2x550'.
+Generating RTLIL representation for module `\ram_2x60'.
+Generating RTLIL representation for module `\ram_2x69'.
+Generating RTLIL representation for module `\ram_2x80'.
+Generating RTLIL representation for module `\ram_2x81'.
+Generating RTLIL representation for module `\ram_2x85'.
+Generating RTLIL representation for module `\ram_2x86'.
+Generating RTLIL representation for module `\ram_2x87'.
+Generating RTLIL representation for module `\ram_5x189'.
+Generating RTLIL representation for module `\ram_5x258'.
+Generating RTLIL representation for module `\ram_5x88'.
+Generating RTLIL representation for module `\ram_6x382'.
+Generating RTLIL representation for module `\ram_6x8'.
+Generating RTLIL representation for module `\ram_8x246'.
+Generating RTLIL representation for module `\ram_8x8'.
+Generating RTLIL representation for module `\ram_data_3x128'.
+Generating RTLIL representation for module `\ram_sink_2x3'.
+Generating RTLIL representation for module `\ram_sink_2x4'.
+Generating RTLIL representation for module `\RecFNToIN_20'.
+Generating RTLIL representation for module `\RecFNToIN_21'.
+Generating RTLIL representation for module `\RecFNToIN_4'.
+Generating RTLIL representation for module `\RecFNToIN'.
+Generating RTLIL representation for module `\RecFNToRecFN'.
+Generating RTLIL representation for module `\regfile_32x65'.
+Generating RTLIL representation for module `\Repeater_10'.
+Generating RTLIL representation for module `\Repeater_1'.
+Generating RTLIL representation for module `\Repeater_2'.
+Generating RTLIL representation for module `\Repeater_3'.
+Generating RTLIL representation for module `\Repeater_4'.
+Generating RTLIL representation for module `\Repeater_6'.
+Generating RTLIL representation for module `\Repeater_7'.
+Generating RTLIL representation for module `\Repeater_8'.
+Generating RTLIL representation for module `\Repeater_9'.
+Generating RTLIL representation for module `\Repeater'.
+Generating RTLIL representation for module `\ReservationStation'.
+Generating RTLIL representation for module `\ResetCatchAndSync_d3'.
+Generating RTLIL representation for module `\ResetCatchAndSync_d3_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\ResetSynchronizerShiftReg_w1_d3_i0'.
+Generating RTLIL representation for module `\rf_31x64'.
+Generating RTLIL representation for module `\RoccCommandRouter'.
+Generating RTLIL representation for module `\Rocket'.
+Generating RTLIL representation for module `\RocketTile'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN_1'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN_41'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN_42'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN_43'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN_44'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN_8'.
+Generating RTLIL representation for module `\RoundAnyRawFNToRecFN'.
+Generating RTLIL representation for module `\RoundRawFNToRecFN_21'.
+Generating RTLIL representation for module `\RoundRawFNToRecFN'.
+Generating RTLIL representation for module `\RRArbiter_4'.
+Generating RTLIL representation for module `\RRArbiter_5'.
+Generating RTLIL representation for module `\RRArbiter'.
+Generating RTLIL representation for module `\RVCExpander'.
+Generating RTLIL representation for module `\ScalePipe'.
+Generating RTLIL representation for module `\ScratchpadBank_4'.
+Generating RTLIL representation for module `\ScratchpadBank'.
+Generating RTLIL representation for module `\Scratchpad'.
+Generating RTLIL representation for module `\SerialRAM'.
+Generating RTLIL representation for module `\ShiftQueue'.
+Generating RTLIL representation for module `\SimpleHellaCacheIFReplayQueue'.
+Generating RTLIL representation for module `\SimpleHellaCacheIF'.
+Generating RTLIL representation for module `\SinkA'.
+Generating RTLIL representation for module `\SinkC'.
+Generating RTLIL representation for module `\SinkD'.
+Generating RTLIL representation for module `\SinkE'.
+Generating RTLIL representation for module `\SinkX'.
+Generating RTLIL representation for module `\SourceA'.
+Generating RTLIL representation for module `\SourceB'.
+Generating RTLIL representation for module `\SourceC'.
+Generating RTLIL representation for module `\SourceD'.
+Generating RTLIL representation for module `\SourceE'.
+Generating RTLIL representation for module `\SourceX'.
+Generating RTLIL representation for module `\StoreController'.
+Generating RTLIL representation for module `\StreamReaderCore'.
+Generating RTLIL representation for module `\StreamReader'.
+Generating RTLIL representation for module `\StreamWriter'.
+Generating RTLIL representation for module `\SynchronizerShiftReg_w1_d3'.
+Generating RTLIL representation for module `\SystemBus'.
+Generating RTLIL representation for module `\table_512x1'.
+Generating RTLIL representation for module `\tag_array_0'.
+Generating RTLIL representation for module `\tag_array'.
+Generating RTLIL representation for module `\TagQueue'.
+Generating RTLIL representation for module `\tail_2x3'.
+Generating RTLIL representation for module `\tail_36x5'.
+Generating RTLIL representation for module `\tail_40x6'.
+Generating RTLIL representation for module `\TestHarness'.
+/home/sam/eda/build/SystoleConfig.v:95415: Warning: Replacing floating point parameter source.PERIOD = 2.000000 with string.
+/home/sam/eda/build/SystoleConfig.v:95420: Warning: Replacing floating point parameter source_1.PERIOD = 10.000000 with string.
+Generating RTLIL representation for module `\TileClockGater'.
+Generating RTLIL representation for module `\TilePRCIDomain'.
+Generating RTLIL representation for module `\TileResetSetter'.
+Generating RTLIL representation for module `\Tile'.
+Generating RTLIL representation for module `\TLAsyncCrossingSink'.
+Generating RTLIL representation for module `\TLAsyncCrossingSource'.
+Generating RTLIL representation for module `\TLAtomicAutomata_1'.
+Generating RTLIL representation for module `\TLAtomicAutomata'.
+Generating RTLIL representation for module `\TLB_1'.
+Generating RTLIL representation for module `\TLB_2'.
+Generating RTLIL representation for module `\TLBuffer_12'.
+Generating RTLIL representation for module `\TLBuffer_14'.
+Generating RTLIL representation for module `\TLBuffer_15'.
+Generating RTLIL representation for module `\TLBuffer_16'.
+Generating RTLIL representation for module `\TLBuffer_19'.
+Generating RTLIL representation for module `\TLBuffer_1'.
+Generating RTLIL representation for module `\TLBuffer_23'.
+Generating RTLIL representation for module `\TLBuffer_2'.
+Generating RTLIL representation for module `\TLBuffer_3'.
+Generating RTLIL representation for module `\TLBuffer_4'.
+Generating RTLIL representation for module `\TLBuffer_5'.
+Generating RTLIL representation for module `\TLBuffer_6'.
+Generating RTLIL representation for module `\TLBuffer_8'.
+Generating RTLIL representation for module `\TLBuffer'.
+Generating RTLIL representation for module `\TLBusBypassBar'.
+Generating RTLIL representation for module `\TLBusBypass'.
+Generating RTLIL representation for module `\TLCacheCork'.
+Generating RTLIL representation for module `\TLDebugModuleInnerAsync'.
+Generating RTLIL representation for module `\TLDebugModuleInner'.
+Generating RTLIL representation for module `\TLDebugModuleOuterAsync'.
+Generating RTLIL representation for module `\TLDebugModuleOuter'.
+Generating RTLIL representation for module `\TLDebugModule'.
+Generating RTLIL representation for module `\TLError_1'.
+Generating RTLIL representation for module `\TLError'.
+Generating RTLIL representation for module `\TLFIFOFixer_1'.
+Generating RTLIL representation for module `\TLFIFOFixer_2'.
+Generating RTLIL representation for module `\TLFIFOFixer_3'.
+Generating RTLIL representation for module `\TLFIFOFixer_4'.
+Generating RTLIL representation for module `\TLFIFOFixer'.
+Generating RTLIL representation for module `\TLFragmenter_10'.
+Generating RTLIL representation for module `\TLFragmenter_1'.
+Generating RTLIL representation for module `\TLFragmenter_2'.
+Generating RTLIL representation for module `\TLFragmenter_3'.
+Generating RTLIL representation for module `\TLFragmenter_4'.
+Generating RTLIL representation for module `\TLFragmenter_5'.
+Generating RTLIL representation for module `\TLFragmenter_6'.
+Generating RTLIL representation for module `\TLFragmenter_8'.
+Generating RTLIL representation for module `\TLFragmenter_9'.
+Generating RTLIL representation for module `\TLFragmenter'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_10'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_11'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_13'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_15'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_17'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_1'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_4'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_5'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_6'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_7'.
+Generating RTLIL representation for module `\TLInterconnectCoupler_9'.
+Generating RTLIL representation for module `\TLInterconnectCoupler'.
+Generating RTLIL representation for module `\TLMonitor_10'.
+Generating RTLIL representation for module `\TLMonitor_11'.
+Generating RTLIL representation for module `\TLMonitor_12'.
+Generating RTLIL representation for module `\TLMonitor_13'.
+Generating RTLIL representation for module `\TLMonitor_14'.
+Generating RTLIL representation for module `\TLMonitor_15'.
+Generating RTLIL representation for module `\TLMonitor_16'.
+Generating RTLIL representation for module `\TLMonitor_17'.
+Generating RTLIL representation for module `\TLMonitor_18'.
+Generating RTLIL representation for module `\TLMonitor_19'.
+Generating RTLIL representation for module `\TLMonitor_1'.
+Generating RTLIL representation for module `\TLMonitor_20'.
+Generating RTLIL representation for module `\TLMonitor_21'.
+Generating RTLIL representation for module `\TLMonitor_22'.
+Generating RTLIL representation for module `\TLMonitor_23'.
+Generating RTLIL representation for module `\TLMonitor_24'.
+Generating RTLIL representation for module `\TLMonitor_25'.
+Generating RTLIL representation for module `\TLMonitor_26'.
+Generating RTLIL representation for module `\TLMonitor_27'.
+Generating RTLIL representation for module `\TLMonitor_28'.
+Generating RTLIL representation for module `\TLMonitor_29'.
+Generating RTLIL representation for module `\TLMonitor_2'.
+Generating RTLIL representation for module `\TLMonitor_30'.
+Generating RTLIL representation for module `\TLMonitor_31'.
+Generating RTLIL representation for module `\TLMonitor_32'.
+Generating RTLIL representation for module `\TLMonitor_33'.
+Generating RTLIL representation for module `\TLMonitor_34'.
+Generating RTLIL representation for module `\TLMonitor_35'.
+Generating RTLIL representation for module `\TLMonitor_36'.
+Generating RTLIL representation for module `\TLMonitor_37'.
+Generating RTLIL representation for module `\TLMonitor_38'.
+Generating RTLIL representation for module `\TLMonitor_39'.
+Generating RTLIL representation for module `\TLMonitor_3'.
+Generating RTLIL representation for module `\TLMonitor_40'.
+Generating RTLIL representation for module `\TLMonitor_41'.
+Generating RTLIL representation for module `\TLMonitor_42'.
+Generating RTLIL representation for module `\TLMonitor_43'.
+Generating RTLIL representation for module `\TLMonitor_44'.
+Generating RTLIL representation for module `\TLMonitor_45'.
+Generating RTLIL representation for module `\TLMonitor_46'.
+Generating RTLIL representation for module `\TLMonitor_47'.
+Generating RTLIL representation for module `\TLMonitor_48'.
+Generating RTLIL representation for module `\TLMonitor_49'.
+Generating RTLIL representation for module `\TLMonitor_4'.
+Generating RTLIL representation for module `\TLMonitor_50'.
+Generating RTLIL representation for module `\TLMonitor_51'.
+Generating RTLIL representation for module `\TLMonitor_52'.
+Generating RTLIL representation for module `\TLMonitor_53'.
+Generating RTLIL representation for module `\TLMonitor_54'.
+Generating RTLIL representation for module `\TLMonitor_55'.
+Generating RTLIL representation for module `\TLMonitor_56'.
+Generating RTLIL representation for module `\TLMonitor_57'.
+Generating RTLIL representation for module `\TLMonitor_58'.
+Generating RTLIL representation for module `\TLMonitor_59'.
+Generating RTLIL representation for module `\TLMonitor_5'.
+Generating RTLIL representation for module `\TLMonitor_60'.
+Generating RTLIL representation for module `\TLMonitor_61'.
+Generating RTLIL representation for module `\TLMonitor_62'.
+Generating RTLIL representation for module `\TLMonitor_63'.
+Generating RTLIL representation for module `\TLMonitor_64'.
+Generating RTLIL representation for module `\TLMonitor_65'.
+Generating RTLIL representation for module `\TLMonitor_66'.
+Generating RTLIL representation for module `\TLMonitor_67'.
+Generating RTLIL representation for module `\TLMonitor_68'.
+Generating RTLIL representation for module `\TLMonitor_69'.
+Generating RTLIL representation for module `\TLMonitor_6'.
+Generating RTLIL representation for module `\TLMonitor_70'.
+Generating RTLIL representation for module `\TLMonitor_71'.
+Generating RTLIL representation for module `\TLMonitor_72'.
+Generating RTLIL representation for module `\TLMonitor_7'.
+Generating RTLIL representation for module `\TLMonitor_8'.
+Generating RTLIL representation for module `\TLMonitor_9'.
+Generating RTLIL representation for module `\TLMonitor'.
+Generating RTLIL representation for module `\TLPLIC'.
+Generating RTLIL representation for module `\TLRAM'.
+Generating RTLIL representation for module `\TLROM'.
+Generating RTLIL representation for module `\TLSerdesser_1'.
+Generating RTLIL representation for module `\TLSerdesser'.
+Generating RTLIL representation for module `\TLToAXI4'.
+Generating RTLIL representation for module `\TLUART'.
+Generating RTLIL representation for module `\TLWidthWidget_1'.
+Generating RTLIL representation for module `\TLWidthWidget'.
+Generating RTLIL representation for module `\TLXbar_10'.
+Generating RTLIL representation for module `\TLXbar_11'.
+Generating RTLIL representation for module `\TLXbar_13'.
+Generating RTLIL representation for module `\TLXbar_2'.
+Generating RTLIL representation for module `\TLXbar_4'.
+Generating RTLIL representation for module `\TLXbar_5'.
+Generating RTLIL representation for module `\TLXbar_6'.
+Generating RTLIL representation for module `\TLXbar_8'.
+Generating RTLIL representation for module `\TLXbar'.
+Generating RTLIL representation for module `\TransposePreloadUnroller'.
+Generating RTLIL representation for module `\TSIToTileLink'.
+Generating RTLIL representation for module `\TwoPortSyncMem'.
+Generating RTLIL representation for module `\UARTAdapter'.
+Generating RTLIL representation for module `\UARTRx'.
+Generating RTLIL representation for module `\UARTRx_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\UARTTx'.
+Generating RTLIL representation for module `\UARTTx_TestHarness_UNIQUIFIED'.
+Generating RTLIL representation for module `\VectorScalarMultiplier_1'.
+Generating RTLIL representation for module `\VectorScalarMultiplier'.
+Generating RTLIL representation for module `\WeightedArbiter'.
+Generating RTLIL representation for module `\XactTracker'.
+Generating RTLIL representation for module `\ZeroWriter'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \PE_256
+Used module:     \MacUnit
+
+3.2. Analyzing design hierarchy..
+Top module:  \PE_256
+Used module:     \MacUnit
+Removing unused module `\ZeroWriter'.
+Removing unused module `\XactTracker'.
+Removing unused module `\WeightedArbiter'.
+Removing unused module `\VectorScalarMultiplier'.
+Removing unused module `\VectorScalarMultiplier_1'.
+Removing unused module `\UARTTx_TestHarness_UNIQUIFIED'.
+Removing unused module `\UARTTx'.
+Removing unused module `\UARTRx_TestHarness_UNIQUIFIED'.
+Removing unused module `\UARTRx'.
+Removing unused module `\UARTAdapter'.
+Removing unused module `\TwoPortSyncMem'.
+Removing unused module `\TSIToTileLink'.
+Removing unused module `\TransposePreloadUnroller'.
+Removing unused module `\TLXbar'.
+Removing unused module `\TLXbar_8'.
+Removing unused module `\TLXbar_6'.
+Removing unused module `\TLXbar_5'.
+Removing unused module `\TLXbar_4'.
+Removing unused module `\TLXbar_2'.
+Removing unused module `\TLXbar_13'.
+Removing unused module `\TLXbar_11'.
+Removing unused module `\TLXbar_10'.
+Removing unused module `\TLWidthWidget'.
+Removing unused module `\TLWidthWidget_1'.
+Removing unused module `\TLUART'.
+Removing unused module `\TLToAXI4'.
+Removing unused module `\TLSerdesser'.
+Removing unused module `\TLSerdesser_1'.
+Removing unused module `\TLROM'.
+Removing unused module `\TLRAM'.
+Removing unused module `\TLPLIC'.
+Removing unused module `\TLMonitor'.
+Removing unused module `\TLMonitor_9'.
+Removing unused module `\TLMonitor_8'.
+Removing unused module `\TLMonitor_7'.
+Removing unused module `\TLMonitor_72'.
+Removing unused module `\TLMonitor_71'.
+Removing unused module `\TLMonitor_70'.
+Removing unused module `\TLMonitor_6'.
+Removing unused module `\TLMonitor_69'.
+Removing unused module `\TLMonitor_68'.
+Removing unused module `\TLMonitor_67'.
+Removing unused module `\TLMonitor_66'.
+Removing unused module `\TLMonitor_65'.
+Removing unused module `\TLMonitor_64'.
+Removing unused module `\TLMonitor_63'.
+Removing unused module `\TLMonitor_62'.
+Removing unused module `\TLMonitor_61'.
+Removing unused module `\TLMonitor_60'.
+Removing unused module `\TLMonitor_5'.
+Removing unused module `\TLMonitor_59'.
+Removing unused module `\TLMonitor_58'.
+Removing unused module `\TLMonitor_57'.
+Removing unused module `\TLMonitor_56'.
+Removing unused module `\TLMonitor_55'.
+Removing unused module `\TLMonitor_54'.
+Removing unused module `\TLMonitor_53'.
+Removing unused module `\TLMonitor_52'.
+Removing unused module `\TLMonitor_51'.
+Removing unused module `\TLMonitor_50'.
+Removing unused module `\TLMonitor_4'.
+Removing unused module `\TLMonitor_49'.
+Removing unused module `\TLMonitor_48'.
+Removing unused module `\TLMonitor_47'.
+Removing unused module `\TLMonitor_46'.
+Removing unused module `\TLMonitor_45'.
+Removing unused module `\TLMonitor_44'.
+Removing unused module `\TLMonitor_43'.
+Removing unused module `\TLMonitor_42'.
+Removing unused module `\TLMonitor_41'.
+Removing unused module `\TLMonitor_40'.
+Removing unused module `\TLMonitor_3'.
+Removing unused module `\TLMonitor_39'.
+Removing unused module `\TLMonitor_38'.
+Removing unused module `\TLMonitor_37'.
+Removing unused module `\TLMonitor_36'.
+Removing unused module `\TLMonitor_35'.
+Removing unused module `\TLMonitor_34'.
+Removing unused module `\TLMonitor_33'.
+Removing unused module `\TLMonitor_32'.
+Removing unused module `\TLMonitor_31'.
+Removing unused module `\TLMonitor_30'.
+Removing unused module `\TLMonitor_2'.
+Removing unused module `\TLMonitor_29'.
+Removing unused module `\TLMonitor_28'.
+Removing unused module `\TLMonitor_27'.
+Removing unused module `\TLMonitor_26'.
+Removing unused module `\TLMonitor_25'.
+Removing unused module `\TLMonitor_24'.
+Removing unused module `\TLMonitor_23'.
+Removing unused module `\TLMonitor_22'.
+Removing unused module `\TLMonitor_21'.
+Removing unused module `\TLMonitor_20'.
+Removing unused module `\TLMonitor_1'.
+Removing unused module `\TLMonitor_19'.
+Removing unused module `\TLMonitor_18'.
+Removing unused module `\TLMonitor_17'.
+Removing unused module `\TLMonitor_16'.
+Removing unused module `\TLMonitor_15'.
+Removing unused module `\TLMonitor_14'.
+Removing unused module `\TLMonitor_13'.
+Removing unused module `\TLMonitor_12'.
+Removing unused module `\TLMonitor_11'.
+Removing unused module `\TLMonitor_10'.
+Removing unused module `\TLInterconnectCoupler'.
+Removing unused module `\TLInterconnectCoupler_9'.
+Removing unused module `\TLInterconnectCoupler_7'.
+Removing unused module `\TLInterconnectCoupler_6'.
+Removing unused module `\TLInterconnectCoupler_5'.
+Removing unused module `\TLInterconnectCoupler_4'.
+Removing unused module `\TLInterconnectCoupler_1'.
+Removing unused module `\TLInterconnectCoupler_17'.
+Removing unused module `\TLInterconnectCoupler_15'.
+Removing unused module `\TLInterconnectCoupler_13'.
+Removing unused module `\TLInterconnectCoupler_11'.
+Removing unused module `\TLInterconnectCoupler_10'.
+Removing unused module `\TLFragmenter'.
+Removing unused module `\TLFragmenter_9'.
+Removing unused module `\TLFragmenter_8'.
+Removing unused module `\TLFragmenter_6'.
+Removing unused module `\TLFragmenter_5'.
+Removing unused module `\TLFragmenter_4'.
+Removing unused module `\TLFragmenter_3'.
+Removing unused module `\TLFragmenter_2'.
+Removing unused module `\TLFragmenter_1'.
+Removing unused module `\TLFragmenter_10'.
+Removing unused module `\TLFIFOFixer'.
+Removing unused module `\TLFIFOFixer_4'.
+Removing unused module `\TLFIFOFixer_3'.
+Removing unused module `\TLFIFOFixer_2'.
+Removing unused module `\TLFIFOFixer_1'.
+Removing unused module `\TLError'.
+Removing unused module `\TLError_1'.
+Removing unused module `\TLDebugModule'.
+Removing unused module `\TLDebugModuleOuter'.
+Removing unused module `\TLDebugModuleOuterAsync'.
+Removing unused module `\TLDebugModuleInner'.
+Removing unused module `\TLDebugModuleInnerAsync'.
+Removing unused module `\TLCacheCork'.
+Removing unused module `\TLBusBypass'.
+Removing unused module `\TLBusBypassBar'.
+Removing unused module `\TLBuffer'.
+Removing unused module `\TLBuffer_8'.
+Removing unused module `\TLBuffer_6'.
+Removing unused module `\TLBuffer_5'.
+Removing unused module `\TLBuffer_4'.
+Removing unused module `\TLBuffer_3'.
+Removing unused module `\TLBuffer_2'.
+Removing unused module `\TLBuffer_23'.
+Removing unused module `\TLBuffer_1'.
+Removing unused module `\TLBuffer_19'.
+Removing unused module `\TLBuffer_16'.
+Removing unused module `\TLBuffer_15'.
+Removing unused module `\TLBuffer_14'.
+Removing unused module `\TLBuffer_12'.
+Removing unused module `\TLB_2'.
+Removing unused module `\TLB_1'.
+Removing unused module `\TLAtomicAutomata'.
+Removing unused module `\TLAtomicAutomata_1'.
+Removing unused module `\TLAsyncCrossingSource'.
+Removing unused module `\TLAsyncCrossingSink'.
+Removing unused module `\Tile'.
+Removing unused module `\TileResetSetter'.
+Removing unused module `\TilePRCIDomain'.
+Removing unused module `\TileClockGater'.
+Removing unused module `\TestHarness'.
+Removing unused module `\tail_40x6'.
+Removing unused module `\tail_36x5'.
+Removing unused module `\tail_2x3'.
+Removing unused module `\TagQueue'.
+Removing unused module `\tag_array'.
+Removing unused module `\tag_array_0'.
+Removing unused module `\table_512x1'.
+Removing unused module `\SystemBus'.
+Removing unused module `\SynchronizerShiftReg_w1_d3'.
+Removing unused module `\StreamWriter'.
+Removing unused module `\StreamReader'.
+Removing unused module `\StreamReaderCore'.
+Removing unused module `\StoreController'.
+Removing unused module `\SourceX'.
+Removing unused module `\SourceE'.
+Removing unused module `\SourceD'.
+Removing unused module `\SourceC'.
+Removing unused module `\SourceB'.
+Removing unused module `\SourceA'.
+Removing unused module `\SinkX'.
+Removing unused module `\SinkE'.
+Removing unused module `\SinkD'.
+Removing unused module `\SinkC'.
+Removing unused module `\SinkA'.
+Removing unused module `\SimpleHellaCacheIF'.
+Removing unused module `\SimpleHellaCacheIFReplayQueue'.
+Removing unused module `\ShiftQueue'.
+Removing unused module `\SerialRAM'.
+Removing unused module `\Scratchpad'.
+Removing unused module `\ScratchpadBank'.
+Removing unused module `\ScratchpadBank_4'.
+Removing unused module `\ScalePipe'.
+Removing unused module `\RVCExpander'.
+Removing unused module `\RRArbiter'.
+Removing unused module `\RRArbiter_5'.
+Removing unused module `\RRArbiter_4'.
+Removing unused module `\RoundRawFNToRecFN'.
+Removing unused module `\RoundRawFNToRecFN_21'.
+Removing unused module `\RoundAnyRawFNToRecFN'.
+Removing unused module `\RoundAnyRawFNToRecFN_8'.
+Removing unused module `\RoundAnyRawFNToRecFN_44'.
+Removing unused module `\RoundAnyRawFNToRecFN_43'.
+Removing unused module `\RoundAnyRawFNToRecFN_42'.
+Removing unused module `\RoundAnyRawFNToRecFN_41'.
+Removing unused module `\RoundAnyRawFNToRecFN_1'.
+Removing unused module `\RocketTile'.
+Removing unused module `\Rocket'.
+Removing unused module `\RoccCommandRouter'.
+Removing unused module `\rf_31x64'.
+Removing unused module `\ResetSynchronizerShiftReg_w1_d3_i0'.
+Removing unused module `\ResetCatchAndSync_d3_TestHarness_UNIQUIFIED'.
+Removing unused module `\ResetCatchAndSync_d3'.
+Removing unused module `\ReservationStation'.
+Removing unused module `\Repeater'.
+Removing unused module `\Repeater_9'.
+Removing unused module `\Repeater_8'.
+Removing unused module `\Repeater_7'.
+Removing unused module `\Repeater_6'.
+Removing unused module `\Repeater_4'.
+Removing unused module `\Repeater_3'.
+Removing unused module `\Repeater_2'.
+Removing unused module `\Repeater_1'.
+Removing unused module `\Repeater_10'.
+Removing unused module `\regfile_32x65'.
+Removing unused module `\RecFNToRecFN'.
+Removing unused module `\RecFNToIN'.
+Removing unused module `\RecFNToIN_4'.
+Removing unused module `\RecFNToIN_21'.
+Removing unused module `\RecFNToIN_20'.
+Removing unused module `\ram_sink_2x4'.
+Removing unused module `\ram_sink_2x3'.
+Removing unused module `\ram_data_3x128'.
+Removing unused module `\ram_8x8'.
+Removing unused module `\ram_8x246'.
+Removing unused module `\ram_6x8'.
+Removing unused module `\ram_6x382'.
+Removing unused module `\ram_5x88'.
+Removing unused module `\ram_5x258'.
+Removing unused module `\ram_5x189'.
+Removing unused module `\ram_2x87'.
+Removing unused module `\ram_2x86'.
+Removing unused module `\ram_2x85'.
+Removing unused module `\ram_2x81'.
+Removing unused module `\ram_2x80'.
+Removing unused module `\ram_2x69'.
+Removing unused module `\ram_2x60'.
+Removing unused module `\ram_2x550'.
+Removing unused module `\ram_2x382'.
+Removing unused module `\ram_2x274'.
+Removing unused module `\ram_2x265'.
+Removing unused module `\ram_2x192'.
+Removing unused module `\ram_2x191'.
+Removing unused module `\ram_2x189'.
+Removing unused module `\ram_2x179'.
+Removing unused module `\ram_2x173'.
+Removing unused module `\ram_2x148'.
+Removing unused module `\ram_2x147'.
+Removing unused module `\ram_2x145'.
+Removing unused module `\ram_2x123'.
+Removing unused module `\ram_2x122'.
+Removing unused module `\ram_2x121'.
+Removing unused module `\ram_2x118'.
+Removing unused module `\ram_2x116'.
+Removing unused module `\ram_2x113'.
+Removing unused module `\ram_2x10'.
+Removing unused module `\ram_2x107'.
+Removing unused module `\ram_256x8'.
+Removing unused module `\ram_12x110'.
+Removing unused module `\Queue'.
+Removing unused module `\Queue_9'.
+Removing unused module `\Queue_99'.
+Removing unused module `\Queue_98'.
+Removing unused module `\Queue_97'.
+Removing unused module `\Queue_96'.
+Removing unused module `\Queue_95'.
+Removing unused module `\Queue_93'.
+Removing unused module `\Queue_8'.
+Removing unused module `\Queue_89'.
+Removing unused module `\Queue_87'.
+Removing unused module `\Queue_86'.
+Removing unused module `\Queue_82'.
+Removing unused module `\Queue_81'.
+Removing unused module `\Queue_80'.
+Removing unused module `\Queue_78'.
+Removing unused module `\Queue_77'.
+Removing unused module `\Queue_76'.
+Removing unused module `\Queue_75'.
+Removing unused module `\Queue_72'.
+Removing unused module `\Queue_71'.
+Removing unused module `\Queue_68'.
+Removing unused module `\Queue_66'.
+Removing unused module `\Queue_63'.
+Removing unused module `\Queue_62'.
+Removing unused module `\Queue_61'.
+Removing unused module `\Queue_60'.
+Removing unused module `\Queue_5'.
+Removing unused module `\Queue_59'.
+Removing unused module `\Queue_58'.
+Removing unused module `\Queue_57'.
+Removing unused module `\Queue_56'.
+Removing unused module `\Queue_55'.
+Removing unused module `\Queue_54'.
+Removing unused module `\Queue_53'.
+Removing unused module `\Queue_52'.
+Removing unused module `\Queue_51'.
+Removing unused module `\Queue_50'.
+Removing unused module `\Queue_4'.
+Removing unused module `\Queue_49'.
+Removing unused module `\Queue_21'.
+Removing unused module `\Queue_1'.
+Removing unused module `\Queue_17'.
+Removing unused module `\Queue_15'.
+Removing unused module `\Queue_14'.
+Removing unused module `\Queue_13'.
+Removing unused module `\Queue_11'.
+Removing unused module `\Queue_114'.
+Removing unused module `\Queue_113'.
+Removing unused module `\Queue_111'.
+Removing unused module `\Queue_10'.
+Removing unused module `\Queue_109'.
+Removing unused module `\Queue_108'.
+Removing unused module `\Queue_107'.
+Removing unused module `\Queue_106'.
+Removing unused module `\Queue_105'.
+Removing unused module `\Queue_104'.
+Removing unused module `\Queue_103'.
+Removing unused module `\Queue_100'.
+Removing unused module `\PTW'.
+Removing unused module `\ProbePicker'.
+Removing unused module `\PMPChecker'.
+Removing unused module `\PMPChecker_3'.
+Removing unused module `\PMPChecker_2'.
+Removing unused module `\PlusArgTimeout'.
+Removing unused module `\PLICFanIn'.
+Removing unused module `\PixelRepeater'.
+Removing unused module `\PixelRepeater_1'.
+Removing unused module `\Pipeline'.
+Removing unused module `\Pipeline_9'.
+Removing unused module `\Pipeline_1'.
+Removing unused module `\Pipeline_14'.
+Removing unused module `\Pipeline_13'.
+Removing unused module `\Pipeline_12'.
+Removing unused module `\Pipeline_11'.
+Removing unused module `\Pipeline_10'.
+Removing unused module `\PE'.
+Removing unused module `\PeripheryBus'.
+Removing unused module `\PeripheryBus_1'.
+Removing unused module `\OptimizationBarrier'.
+Removing unused module `\OptimizationBarrier_50'.
+Removing unused module `\OptimizationBarrier_49'.
+Removing unused module `\NonSyncResetSynchronizerPrimitiveShiftReg_d3'.
+Removing unused module `\next_8x3'.
+Removing unused module `\next_40x6'.
+Removing unused module `\next_28x5'.
+Removing unused module `\MultiHeadedQueue'.
+Removing unused module `\MultiHeadedQueue_1'.
+Removing unused module `\MulDiv'.
+Removing unused module `\MulAddRecFNToRaw_preMul'.
+Removing unused module `\MulAddRecFNToRaw_preMul_21'.
+Removing unused module `\MulAddRecFNToRaw_postMul'.
+Removing unused module `\MulAddRecFNToRaw_postMul_21'.
+Removing unused module `\MulAddRecFN'.
+Removing unused module `\MulAddRecFNPipe'.
+Removing unused module `\MulAddRecFNPipe_1'.
+Removing unused module `\MSHR'.
+Removing unused module `\MeshWithDelays'.
+Removing unused module `\Mesh'.
+Removing unused module `\mem'.
+Removing unused module `\MemoryBus'.
+Removing unused module `\mem_1'.
+Removing unused module `\mem_0'.
+Removing unused module `\MaxPeriodFibonacciLFSR'.
+Removing unused module `\LoopMatmul'.
+Removing unused module `\LoopMatmulStC'.
+Removing unused module `\LoopMatmulLdD'.
+Removing unused module `\LoopMatmulLdB'.
+Removing unused module `\LoopMatmulLdA'.
+Removing unused module `\LoopMatmulExecute'.
+Removing unused module `\LoopConv'.
+Removing unused module `\LoopConvSt'.
+Removing unused module `\LoopConvLdWeight'.
+Removing unused module `\LoopConvLdInput'.
+Removing unused module `\LoopConvLdBias'.
+Removing unused module `\LoopConvExecute'.
+Removing unused module `\LoadController'.
+Removing unused module `\ListBuffer'.
+Removing unused module `\ListBuffer_2'.
+Removing unused module `\ListBuffer_1'.
+Removing unused module `\LevelGateway'.
+Removing unused module `\JtagTapController'.
+Removing unused module `\JtagStateMachine'.
+Removing unused module `\JtagBypassChain'.
+Removing unused module `\IntXbar'.
+Removing unused module `\IntXbar_1'.
+Removing unused module `\IntToFP'.
+Removing unused module `\IntSyncSyncCrossingSink'.
+Removing unused module `\IntSyncSyncCrossingSink_1'.
+Removing unused module `\IntSyncCrossingSource'.
+Removing unused module `\IntSyncCrossingSource_6'.
+Removing unused module `\IntSyncCrossingSource_3'.
+Removing unused module `\IntSyncAsyncCrossingSink'.
+Removing unused module `\INToRecFN'.
+Removing unused module `\INToRecFN_4'.
+Removing unused module `\INToRecFN_21'.
+Removing unused module `\INToRecFN_20'.
+Removing unused module `\InclusiveCache'.
+Removing unused module `\InclusiveCacheControl'.
+Removing unused module `\InclusiveCacheBankScheduler'.
+Removing unused module `\Im2Col'.
+Removing unused module `\IDPool'.
+Removing unused module `\ICache'.
+Removing unused module `\IBuf'.
+Removing unused module `\HellaPeekingArbiter_TestHarness_UNIQUIFIED'.
+Removing unused module `\HellaPeekingArbiter'.
+Removing unused module `\HellaCacheArbiter'.
+Removing unused module `\head_40x6'.
+Removing unused module `\head_36x5'.
+Removing unused module `\head_2x3'.
+Removing unused module `\GenericSerializer_TestHarness_UNIQUIFIED'.
+Removing unused module `\GenericSerializer'.
+Removing unused module `\GenericDeserializer_TestHarness_UNIQUIFIED'.
+Removing unused module `\GenericDeserializer'.
+Removing unused module `\Gemmini'.
+Removing unused module `\FrontendTLB'.
+Removing unused module `\Frontend'.
+Removing unused module `\FPU'.
+Removing unused module `\FPUFMAPipe'.
+Removing unused module `\FPUFMAPipe_1'.
+Removing unused module `\FPUDecoder'.
+Removing unused module `\FPToInt'.
+Removing unused module `\FPToFP'.
+Removing unused module `\FixedClockBroadcast'.
+Removing unused module `\FixedClockBroadcast_4'.
+Removing unused module `\FixedClockBroadcast_3'.
+Removing unused module `\FixedClockBroadcast_1'.
+Removing unused module `\ExecuteController'.
+Removing unused module `\ErrorDeviceWrapper'.
+Removing unused module `\DMIToTL'.
+Removing unused module `\DMACommandTracker'.
+Removing unused module `\DMACommandTracker_1'.
+Removing unused module `\DivSqrtRecFNToRaw_small'.
+Removing unused module `\DivSqrtRecFNToRaw_small_1'.
+Removing unused module `\DivSqrtRecFN_small'.
+Removing unused module `\DivSqrtRecFN_small_1'.
+Removing unused module `\DivSqrtRawFN_small'.
+Removing unused module `\DivSqrtRawFN_small_1'.
+Removing unused module `\Directory'.
+Removing unused module `\DigitalTop'.
+Removing unused module `\DecoupledTLB'.
+Removing unused module `\DebugTransportModuleJTAG'.
+Removing unused module `\DCache'.
+Removing unused module `\DCacheDataArray'.
+Removing unused module `\data_arrays_3'.
+Removing unused module `\data_arrays_2'.
+Removing unused module `\data_arrays_1'.
+Removing unused module `\data_arrays_1_0'.
+Removing unused module `\data_arrays_0'.
+Removing unused module `\data_arrays_0_0'.
+Removing unused module `\data_8x129'.
+Removing unused module `\data_40x145'.
+Removing unused module `\data_28x47'.
+Removing unused module `\CSRFile'.
+Removing unused module `\CounterFile'.
+Removing unused module `\CounterController'.
+Removing unused module `\CompareRecFN'.
+Removing unused module `\CoherenceManagerWrapper'.
+Removing unused module `\ClockSinkDomain'.
+Removing unused module `\ClockSinkDomain_5'.
+Removing unused module `\ClockSinkDomain_4'.
+Removing unused module `\ClockSinkDomain_3'.
+Removing unused module `\ClockSinkDomain_2'.
+Removing unused module `\ClockSinkDomain_1'.
+Removing unused module `\ClockGroupResetSynchronizer'.
+Removing unused module `\ClockGroupParameterModifier'.
+Removing unused module `\ClockGroupParameterModifier_1'.
+Removing unused module `\ClockGroupCombiner'.
+Removing unused module `\ClockGroupAggregator_6'.
+Removing unused module `\ClockCrossingReg_w55'.
+Removing unused module `\ClockCrossingReg_w43'.
+Removing unused module `\ClockCrossingReg_w32'.
+Removing unused module `\ClockCrossingReg_w15'.
+Removing unused module `\CLINT'.
+Removing unused module `\ChipTop'.
+Removing unused module `\cc_dir'.
+Removing unused module `\cc_banks_7'.
+Removing unused module `\cc_banks_6'.
+Removing unused module `\cc_banks_5'.
+Removing unused module `\cc_banks_4'.
+Removing unused module `\cc_banks_3'.
+Removing unused module `\cc_banks_2'.
+Removing unused module `\cc_banks_1'.
+Removing unused module `\cc_banks_0'.
+Removing unused module `\CaptureUpdateChain'.
+Removing unused module `\CaptureUpdateChain_2'.
+Removing unused module `\CaptureUpdateChain_1'.
+Removing unused module `\CaptureChain'.
+Removing unused module `\BundleBridgeNexus_11'.
+Removing unused module `\BTB'.
+Removing unused module `\BreakpointUnit'.
+Removing unused module `\BeatMerger'.
+Removing unused module `\BankedStore'.
+Removing unused module `\BankBinder'.
+Removing unused module `\AXI4UserYanker'.
+Removing unused module `\AXI4IdIndexer'.
+Removing unused module `\Atomics'.
+Removing unused module `\AsyncValidSync'.
+Removing unused module `\AsyncResetSynchronizerShiftReg_w4_d3_i0'.
+Removing unused module `\AsyncResetSynchronizerShiftReg_w1_d3_i0_TestHarness_UNIQUIFIED'.
+Removing unused module `\AsyncResetSynchronizerShiftReg_w1_d3_i0'.
+Removing unused module `\AsyncResetSynchronizerShiftReg_w1_d3_i0_1'.
+Removing unused module `\AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_TestHarness_UNIQUIFIED'.
+Removing unused module `\AsyncResetSynchronizerPrimitiveShiftReg_d3_i0'.
+Removing unused module `\AsyncResetRegVec_w2_i0'.
+Removing unused module `\AsyncResetRegVec_w1_i1'.
+Removing unused module `\AsyncResetRegVec_w1_i0'.
+Removing unused module `\AsyncQueue'.
+Removing unused module `\AsyncQueueSource'.
+Removing unused module `\AsyncQueueSource_3'.
+Removing unused module `\AsyncQueueSource_2'.
+Removing unused module `\AsyncQueueSource_1'.
+Removing unused module `\AsyncQueueSink'.
+Removing unused module `\AsyncQueueSink_3'.
+Removing unused module `\AsyncQueueSink_2'.
+Removing unused module `\AsyncQueueSink_1'.
+Removing unused module `\Arbiter'.
+Removing unused module `\Arbiter_9'.
+Removing unused module `\Arbiter_8'.
+Removing unused module `\Arbiter_4'.
+Removing unused module `\Arbiter_3'.
+Removing unused module `\Arbiter_2'.
+Removing unused module `\Arbiter_1'.
+Removing unused module `\Arbiter_10'.
+Removing unused module `\AMOALU'.
+Removing unused module `\AlwaysOutTransposer'.
+Removing unused module `\ALU'.
+Removing unused module `\AccumulatorScale'.
+Removing unused module `\AccumulatorMem'.
+Removing unused module `\AccPipe'.
+Removing unused module `\AccPipeShared'.
+Removed 545 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \PE_256
+Used module:     \MacUnit
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \PE_256
+Used module:     \MacUnit
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/home/sam/eda/build/SystoleConfig.v:58025$20258 in module PE_256.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\PE_256.$proc$/home/sam/eda/build/SystoleConfig.v:58025$20258'.
+     1/3: $0\last_s[0:0]
+     2/3: $0\c2[31:0]
+     3/3: $0\c1[31:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\PE_256.\c1' using process `\PE_256.$proc$/home/sam/eda/build/SystoleConfig.v:58025$20258'.
+  created $dff cell `$procdff$53810' with positive edge clock.
+Creating register for signal `\PE_256.\c2' using process `\PE_256.$proc$/home/sam/eda/build/SystoleConfig.v:58025$20258'.
+  created $dff cell `$procdff$53811' with positive edge clock.
+Creating register for signal `\PE_256.\last_s' using process `\PE_256.$proc$/home/sam/eda/build/SystoleConfig.v:58025$20258'.
+  created $dff cell `$procdff$53812' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\PE_256.$proc$/home/sam/eda/build/SystoleConfig.v:58025$20258'.
+Removing empty process `PE_256.$proc$/home/sam/eda/build/SystoleConfig.v:58025$20258'.
+Cleaned up 4 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module MacUnit.
+Optimizing module PE_256.
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module MacUnit.
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 0 unused cells and 25 unused wires.
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module PE_256...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 5 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 0 unused cells and 4 unused wires.
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$53812 ($dff) from module PE_256 (D = \io_in_control_propagate, Q = \last_s).
+Adding EN signal on $procdff$53811 ($dff) from module PE_256 (D = $procmux$53799_Y, Q = \c2).
+Adding EN signal on $procdff$53810 ($dff) from module PE_256 (D = $procmux$53806_Y, Q = \c1).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 3 unused cells and 3 unused wires.
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.9.16. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 5) from port B of cell PE_256.$sub$/home/sam/eda/build/SystoleConfig.v:58014$20230 ($sub).
+Removed top 27 bits (of 32) from port B of cell PE_256.$sshr$/home/sam/eda/build/SystoleConfig.v:58015$20231 ($sshr).
+Removed top 31 bits (of 32) from port Y of cell PE_256.$sshr$/home/sam/eda/build/SystoleConfig.v:58015$20231 ($sshr).
+Removed top 27 bits (of 32) from port B of cell PE_256.$sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232 ($sshr).
+Removed top 3 bits (of 5) from port B of cell PE_256.$lt$/home/sam/eda/build/SystoleConfig.v:58018$20235 ($lt).
+Removed top 31 bits (of 32) from port A of cell PE_256.$shl$/home/sam/eda/build/SystoleConfig.v:58018$20236 ($shl).
+Removed top 27 bits (of 32) from port B of cell PE_256.$shl$/home/sam/eda/build/SystoleConfig.v:58018$20236 ($shl).
+Removed top 31 bits (of 32) from port B of cell PE_256.$sub$/home/sam/eda/build/SystoleConfig.v:58018$20237 ($sub).
+Removed top 31 bits (of 32) from port B of cell PE_256.$add$/home/sam/eda/build/SystoleConfig.v:58018$20243 ($add).
+Removed top 1 bits (of 2) from port B of cell PE_256.$auto$opt_dff.cc:195:make_patterns_logic$53821 ($ne).
+Removed top 27 bits (of 32) from port B of cell PE_256.$sshr$/home/sam/eda/build/SystoleConfig.v:58020$20245 ($sshr).
+Removed top 31 bits (of 32) from port Y of cell PE_256.$sshr$/home/sam/eda/build/SystoleConfig.v:58020$20245 ($sshr).
+Removed top 27 bits (of 32) from port B of cell PE_256.$sshr$/home/sam/eda/build/SystoleConfig.v:58021$20246 ($sshr).
+Removed top 31 bits (of 32) from port B of cell PE_256.$add$/home/sam/eda/build/SystoleConfig.v:58022$20257 ($add).
+Removed top 12 bits (of 32) from mux cell PE_256.$ternary$/home/sam/eda/build/SystoleConfig.v:58044$20267 ($mux).
+Removed top 12 bits (of 32) from port B of cell PE_256.$gt$/home/sam/eda/build/SystoleConfig.v:58049$20270 ($gt).
+Removed top 12 bits (of 32) from port B of cell PE_256.$lt$/home/sam/eda/build/SystoleConfig.v:58049$20271 ($lt).
+Removed top 12 bits (of 32) from port B of cell PE_256.$gt$/home/sam/eda/build/SystoleConfig.v:58049$20274 ($gt).
+Removed top 12 bits (of 32) from port B of cell PE_256.$lt$/home/sam/eda/build/SystoleConfig.v:58049$20275 ($lt).
+Removed top 12 bits (of 32) from mux cell PE_256.$ternary$/home/sam/eda/build/SystoleConfig.v:58044$20266 ($mux).
+Removed top 12 bits (of 32) from wire PE_256.$ternary$/home/sam/eda/build/SystoleConfig.v:58044$20266_Y.
+Removed top 27 bits (of 32) from wire PE_256._GEN.
+Removed top 31 bits (of 32) from wire PE_256._io_out_c_point_five_T_3.
+Removed top 31 bits (of 32) from wire PE_256._io_out_c_point_five_T_8.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 0 unused cells and 4 unused wires.
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module PE_256:
+  creating $macc model for $add$/home/sam/eda/build/SystoleConfig.v:58018$20243 ($add).
+  creating $macc model for $add$/home/sam/eda/build/SystoleConfig.v:58022$20257 ($add).
+  creating $macc model for $flatten\mac_unit.$add$/home/sam/eda/build/SystoleConfig.v:38319$18730 ($add).
+  creating $macc model for $flatten\mac_unit.$mul$/home/sam/eda/build/SystoleConfig.v:38318$18729 ($mul).
+  creating $macc model for $sub$/home/sam/eda/build/SystoleConfig.v:58014$20230 ($sub).
+  creating $macc model for $sub$/home/sam/eda/build/SystoleConfig.v:58018$20237 ($sub).
+  creating $alu model for $macc $sub$/home/sam/eda/build/SystoleConfig.v:58018$20237.
+  creating $alu model for $macc $sub$/home/sam/eda/build/SystoleConfig.v:58014$20230.
+  creating $alu model for $macc $flatten\mac_unit.$add$/home/sam/eda/build/SystoleConfig.v:38319$18730.
+  creating $alu model for $macc $add$/home/sam/eda/build/SystoleConfig.v:58022$20257.
+  creating $alu model for $macc $add$/home/sam/eda/build/SystoleConfig.v:58018$20243.
+  creating $macc cell for $flatten\mac_unit.$mul$/home/sam/eda/build/SystoleConfig.v:38318$18729: $auto$alumacc.cc:365:replace_macc$53828
+  creating $alu model for $gt$/home/sam/eda/build/SystoleConfig.v:58049$20270 ($gt): new $alu
+  creating $alu model for $gt$/home/sam/eda/build/SystoleConfig.v:58049$20274 ($gt): new $alu
+  creating $alu model for $lt$/home/sam/eda/build/SystoleConfig.v:58018$20235 ($lt): new $alu
+  creating $alu model for $lt$/home/sam/eda/build/SystoleConfig.v:58049$20271 ($lt): new $alu
+  creating $alu model for $lt$/home/sam/eda/build/SystoleConfig.v:58049$20275 ($lt): new $alu
+  creating $alu cell for $lt$/home/sam/eda/build/SystoleConfig.v:58049$20275: $auto$alumacc.cc:485:replace_alu$53834
+  creating $alu cell for $lt$/home/sam/eda/build/SystoleConfig.v:58049$20271: $auto$alumacc.cc:485:replace_alu$53847
+  creating $alu cell for $lt$/home/sam/eda/build/SystoleConfig.v:58018$20235: $auto$alumacc.cc:485:replace_alu$53860
+  creating $alu cell for $gt$/home/sam/eda/build/SystoleConfig.v:58049$20274: $auto$alumacc.cc:485:replace_alu$53871
+  creating $alu cell for $gt$/home/sam/eda/build/SystoleConfig.v:58049$20270: $auto$alumacc.cc:485:replace_alu$53878
+  creating $alu cell for $add$/home/sam/eda/build/SystoleConfig.v:58018$20243: $auto$alumacc.cc:485:replace_alu$53885
+  creating $alu cell for $add$/home/sam/eda/build/SystoleConfig.v:58022$20257: $auto$alumacc.cc:485:replace_alu$53888
+  creating $alu cell for $flatten\mac_unit.$add$/home/sam/eda/build/SystoleConfig.v:38319$18730: $auto$alumacc.cc:485:replace_alu$53891
+  creating $alu cell for $sub$/home/sam/eda/build/SystoleConfig.v:58014$20230: $auto$alumacc.cc:485:replace_alu$53894
+  creating $alu cell for $sub$/home/sam/eda/build/SystoleConfig.v:58018$20237: $auto$alumacc.cc:485:replace_alu$53897
+  created 10 $alu and 1 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+Found 3 cells in module PE_256 that may be considered for resource sharing.
+  Analyzing resource sharing options for $sshr$/home/sam/eda/build/SystoleConfig.v:58021$20246 ($sshr):
+    Found 3 activation_patterns using ctrl signal { \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2412:Not$53846 $auto$rtlil.cc:2444:Xor$53877 }.
+    Found 1 candidates: $sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232
+    Analyzing resource sharing with $sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232 ($sshr):
+      Found 3 activation_patterns using ctrl signal { $auto$rtlil.cc:2412:Not$53859 \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2444:Xor$53884 }.
+      Forbidden control signals for this pair of cells: { $lt$/home/sam/eda/build/SystoleConfig.v:58049$20275_Y $gt$/home/sam/eda/build/SystoleConfig.v:58049$20274_Y $lt$/home/sam/eda/build/SystoleConfig.v:58049$20271_Y $gt$/home/sam/eda/build/SystoleConfig.v:58049$20270_Y }
+      Activation pattern for cell $sshr$/home/sam/eda/build/SystoleConfig.v:58021$20246: { \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2444:Xor$53877 } = 3'000
+      Activation pattern for cell $sshr$/home/sam/eda/build/SystoleConfig.v:58021$20246: { \io_in_control_propagate \io_in_control_dataflow } = 2'00
+      Activation pattern for cell $sshr$/home/sam/eda/build/SystoleConfig.v:58021$20246: { \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2412:Not$53846 $auto$rtlil.cc:2444:Xor$53877 } = 4'0000
+      Activation pattern for cell $sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232: { \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2444:Xor$53884 } = 3'100
+      Activation pattern for cell $sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232: { \io_in_control_propagate \io_in_control_dataflow } = 2'10
+      Activation pattern for cell $sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232: { $auto$rtlil.cc:2412:Not$53859 \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2444:Xor$53884 } = 4'0100
+      Size of SAT problem: 0 cells, 5224 variables, 13825 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $sshr$/home/sam/eda/build/SystoleConfig.v:58021$20246: $auto$share.cc:987:make_cell_activation_logic$53904
+      New cell: $auto$share.cc:667:make_supercell$53911 ($sshr)
+      New topology contains loops! Rolling back..
+  Analyzing resource sharing options for $sshr$/home/sam/eda/build/SystoleConfig.v:58017$20232 ($sshr):
+    Found 3 activation_patterns using ctrl signal { $auto$rtlil.cc:2412:Not$53859 \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2444:Xor$53884 }.
+    No candidates found.
+  Analyzing resource sharing options for $shl$/home/sam/eda/build/SystoleConfig.v:58018$20236 ($shl):
+    Found 5 activation_patterns using ctrl signal { $auto$rtlil.cc:2412:Not$53859 \io_in_control_propagate \io_in_control_dataflow $auto$rtlil.cc:2412:Not$53846 $auto$rtlil.cc:2412:Not$53870 $auto$rtlil.cc:2444:Xor$53877 $auto$rtlil.cc:2444:Xor$53884 }.
+    No candidates found.
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 3 unused cells and 13 unused wires.
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 38 unused cells and 40 unused wires.
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+    Consolidated identical input bits for $mux cell $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262:
+      Old ports: A={ \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d }, B={ \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d }, Y=$ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y
+      New ports: A=\_mac_unit_io_out_d, B=\io_in_d, Y=$ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19:0]
+      New connections: $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [31:20] = { $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19] }
+    Consolidated identical input bits for $mux cell $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263:
+      Old ports: A={ \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d }, B={ \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d [19] \_mac_unit_io_out_d }, Y=$ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y
+      New ports: A=\io_in_d, B=\_mac_unit_io_out_d, Y=$ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19:0]
+      New connections: $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [31:20] = { $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] $ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19] }
+  Optimizing cells in module \PE_256.
+    Consolidated identical input bits for $mux cell $procmux$53799:
+      Old ports: A=$ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y, B={ \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d }, Y=$procmux$53799_Y
+      New ports: A=$ternary$/home/sam/eda/build/SystoleConfig.v:58037$20263_Y [19:0], B=\io_in_d, Y=$procmux$53799_Y [19:0]
+      New connections: $procmux$53799_Y [31:20] = { $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] $procmux$53799_Y [19] }
+    Consolidated identical input bits for $mux cell $procmux$53806:
+      Old ports: A=$ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y, B={ \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d [19] \io_in_d }, Y=$procmux$53806_Y
+      New ports: A=$ternary$/home/sam/eda/build/SystoleConfig.v:58036$20262_Y [19:0], B=\io_in_d, Y=$procmux$53806_Y [19:0]
+      New connections: $procmux$53806_Y [31:20] = { $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] $procmux$53806_Y [19] }
+  Optimizing cells in module \PE_256.
+Performed a total of 4 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \PE_256..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \PE_256.
+Performed a total of 0 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.20.18. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /home/sam/miniforge3/envs/eda/bin/../share/techmap.v
+Parsing Verilog input from `/home/sam/miniforge3/envs/eda/bin/../share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$e765c459d3029c22a22a27989e94858fd9ebfa9c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshr.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$9e063c849228667263119758c3ef2ce4bde04054\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper maccmap for cells of type $macc.
+  add { \io_in_a [7] \io_in_a [7] \io_in_a [7] \io_in_a [7] \io_in_a [7] \io_in_a [7] \io_in_a [7] \io_in_a [7] \io_in_a } * { \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b [7] \mac_unit.io_in_b } (16x16 bits, unsigned)
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$constmap:dbcddb7b4524c1c5fa25e15435f3b9049e3d7d7a$paramod$3bf4391c2edcd7fdc564361d03ba2cf3a33c67d4\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$c04af8dbf0e5d1d69bbccb2c7bd8a93fc9ef54dc\_90_alu for cells of type $alu.
+Using template $paramod$constmap:e2101c44e3f83a0dc2da774cd1fdd19ff2da5f4f$paramod$6dd8818cfb070018f989171d4c88e5fa39338621\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshr.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$bbdca6511838b4dd7a0f812c948877d0129b9ffa\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$6fc37af1c109ae54e8aed83fcd995c12d378ce93\_90_alu for cells of type $alu.
+Using template $paramod$3ac6e4268d0279df14823f25676acf685165517e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 389 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 317 unused cells and 980 unused wires.
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\PE_256' to `<abc-temp-dir>/input.blif'..
+Extracted 2165 gates and 2264 wires to a netlist network with 97 inputs and 82 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:             ORNOT cells:       70
+ABC RESULTS:               NOT cells:      115
+ABC RESULTS:              NAND cells:       46
+ABC RESULTS:              XNOR cells:       96
+ABC RESULTS:               XOR cells:      263
+ABC RESULTS:                OR cells:      421
+ABC RESULTS:            ANDNOT cells:      515
+ABC RESULTS:               NOR cells:      133
+ABC RESULTS:               MUX cells:      454
+ABC RESULTS:        internal signals:     2085
+ABC RESULTS:           input signals:       97
+ABC RESULTS:          output signals:       82
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module PE_256.
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\PE_256'.
+Removed a total of 46 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \PE_256..
+Removed 2 unused cells and 691 unused wires.
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \PE_256
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \PE_256
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== PE_256 ===
+
+   Number of wires:               2072
+   Number of wire bits:           2502
+   Number of public wires:          34
+   Number of public wire bits:     464
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2119
+     $_ANDNOT_                     498
+     $_AND_                         13
+     $_DFFE_PP_                     41
+     $_MUX_                        448
+     $_NAND_                        46
+     $_NOR_                        124
+     $_NOT_                        113
+     $_ORNOT_                       69
+     $_OR_                         408
+     $_XNOR_                        96
+     $_XOR_                        263
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module PE_256...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+  cell DFFLQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_N_.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+  cell DFFHQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFLx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+  cell DFFASRHQNx1_ASAP7_75t_R (inv, pins=5, area=0.38) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx1_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx2_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx3_ASAP7_75t_R' - skipping.
+Warning: Found unsupported expression 'D*!SE+!D*!SI+SE*!SI' in pin attribute of cell 'SDFHx4_ASAP7_75t_R' - skipping.
+  final dff cell mappings:
+    \DFFLQNx1_ASAP7_75t_R _DFF_N_ (.CLK( C), .D( D), .QN(~Q));
+    \DFFHQNx1_ASAP7_75t_R _DFF_P_ (.CLK( C), .D( D), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    unmapped dff cell: $_DFF_PN0_
+    unmapped dff cell: $_DFF_PN1_
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFASRHQNx1_ASAP7_75t_R _DFFSR_PNN_ (.CLK( C), .D( D), .QN(~Q), .RESETN( S), .SETN( R));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\PE_256':
+  mapped 41 $_DFF_P_ cells to \DFFHQNx1_ASAP7_75t_R cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Extracting gate netlist of module `\PE_256' to `<abc-temp-dir>/input.blif'..
+Extracted 2160 gates and 2257 wires to a netlist network with 97 inputs and 81 outputs.
+
+6.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.17 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFASRHQNx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFHQNx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFHQNx2_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFHQNx3_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFHQx4_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFLQNx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFLQNx2_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFLQNx3_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFLQx4_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DHLx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DHLx2_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DHLx3_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLLx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLLx2_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLLx3_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx1_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx2_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx2p67DC_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx3_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx4DC_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx4_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx5_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx5p33DC_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx6p67DC_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "ICGx8DC_ASAP7_75t_R" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFHx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFHx2_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFHx3_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFHx4_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFLx1_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFLx2_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFLx3_ASAP7_75t_R".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFLx4_ASAP7_75t_R".
+ABC: Library "asap7sc7p5t_AO_RVT_TT_nldm_211120" from "/home/sam/eda/asap7-libs/asap7sc7p5t_RVT_TT.lib" has 169 cells (33 skipped: 23 seq; 0 tri-state; 10 no func; 0 dont_use).  Time =     0.25 sec
+ABC: Memory =   82.31 MB. Time =     0.25 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FAx1_ASAP7_75t_R").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.1.2. Re-integrating ABC results.
+ABC RESULTS:   AO22x1_ASAP7_75t_R cells:        3
+ABC RESULTS:   MAJx2_ASAP7_75t_R cells:        3
+ABC RESULTS:   MAJIxp5_ASAP7_75t_R cells:       52
+ABC RESULTS:   INVx1_ASAP7_75t_R cells:       60
+ABC RESULTS:   NOR5xp2_ASAP7_75t_R cells:        1
+ABC RESULTS:   NAND5xp2_ASAP7_75t_R cells:        3
+ABC RESULTS:   OAI311xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   OAI32xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   AOI221xp5_ASAP7_75t_R cells:        7
+ABC RESULTS:   OR4x1_ASAP7_75t_R cells:        1
+ABC RESULTS:   AND4x1_ASAP7_75t_R cells:        3
+ABC RESULTS:   OA211x2_ASAP7_75t_R cells:       10
+ABC RESULTS:   AND3x1_ASAP7_75t_R cells:        8
+ABC RESULTS:   AOI211xp5_ASAP7_75t_R cells:       21
+ABC RESULTS:   OAI31xp33_ASAP7_75t_R cells:        3
+ABC RESULTS:   AO221x1_ASAP7_75t_R cells:        2
+ABC RESULTS:   AOI311xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   AOI31xp33_ASAP7_75t_R cells:        9
+ABC RESULTS:   A2O1A1O1Ixp25_ASAP7_75t_R cells:       12
+ABC RESULTS:   NAND4xp25_ASAP7_75t_R cells:        8
+ABC RESULTS:   OAI222xp33_ASAP7_75t_R cells:        1
+ABC RESULTS:   NOR3xp33_ASAP7_75t_R cells:       11
+ABC RESULTS:   NOR4xp25_ASAP7_75t_R cells:       10
+ABC RESULTS:   XNOR2xp5_ASAP7_75t_R cells:      177
+ABC RESULTS:   NAND3xp33_ASAP7_75t_R cells:       16
+ABC RESULTS:   OA21x2_ASAP7_75t_R cells:       21
+ABC RESULTS:   OR2x2_ASAP7_75t_R cells:       15
+ABC RESULTS:   OR3x1_ASAP7_75t_R cells:        9
+ABC RESULTS:   O2A1O1Ixp33_ASAP7_75t_R cells:       38
+ABC RESULTS:   AOI22xp33_ASAP7_75t_R cells:       11
+ABC RESULTS:   OAI221xp5_ASAP7_75t_R cells:       11
+ABC RESULTS:   OAI22xp33_ASAP7_75t_R cells:       16
+ABC RESULTS:   XOR2xp5_ASAP7_75t_R cells:       80
+ABC RESULTS:   AOI21xp33_ASAP7_75t_R cells:      104
+ABC RESULTS:   OAI211xp5_ASAP7_75t_R cells:       29
+ABC RESULTS:   AND2x2_ASAP7_75t_R cells:       41
+ABC RESULTS:   NOR2xp33_ASAP7_75t_R cells:      114
+ABC RESULTS:   A2O1A1Ixp33_ASAP7_75t_R cells:       85
+ABC RESULTS:   AO21x1_ASAP7_75t_R cells:       47
+ABC RESULTS:   NAND2xp33_ASAP7_75t_R cells:      174
+ABC RESULTS:   OAI21xp33_ASAP7_75t_R cells:      134
+ABC RESULTS:        internal signals:     2079
+ABC RESULTS:           input signals:       97
+ABC RESULTS:          output signals:       81
+Removing temp directory.
+
+7. Executing SETUNDEF pass (replace undef values with defined constants).
+Removed 0 unused cells and 2230 unused wires.
+
+8. Printing statistics.
+
+=== PE_256 ===
+
+   Number of wires:               1377
+   Number of wire bits:           1479
+   Number of public wires:          20
+   Number of public wire bits:     122
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1397
+     A2O1A1Ixp33_ASAP7_75t_R        85
+     A2O1A1O1Ixp25_ASAP7_75t_R      12
+     AND2x2_ASAP7_75t_R             41
+     AND3x1_ASAP7_75t_R              8
+     AND4x1_ASAP7_75t_R              3
+     AO21x1_ASAP7_75t_R             47
+     AO221x1_ASAP7_75t_R             2
+     AO22x1_ASAP7_75t_R              3
+     AOI211xp5_ASAP7_75t_R          21
+     AOI21xp33_ASAP7_75t_R         104
+     AOI221xp5_ASAP7_75t_R           7
+     AOI22xp33_ASAP7_75t_R          11
+     AOI311xp33_ASAP7_75t_R          2
+     AOI31xp33_ASAP7_75t_R           9
+     DFFHQNx1_ASAP7_75t_R           41
+     INVx1_ASAP7_75t_R              60
+     MAJIxp5_ASAP7_75t_R            52
+     MAJx2_ASAP7_75t_R               3
+     NAND2xp33_ASAP7_75t_R         174
+     NAND3xp33_ASAP7_75t_R          16
+     NAND4xp25_ASAP7_75t_R           8
+     NAND5xp2_ASAP7_75t_R            3
+     NOR2xp33_ASAP7_75t_R          114
+     NOR3xp33_ASAP7_75t_R           11
+     NOR4xp25_ASAP7_75t_R           10
+     NOR5xp2_ASAP7_75t_R             1
+     O2A1O1Ixp33_ASAP7_75t_R        38
+     OA211x2_ASAP7_75t_R            10
+     OA21x2_ASAP7_75t_R             21
+     OAI211xp5_ASAP7_75t_R          29
+     OAI21xp33_ASAP7_75t_R         134
+     OAI221xp5_ASAP7_75t_R          11
+     OAI222xp33_ASAP7_75t_R          1
+     OAI22xp33_ASAP7_75t_R          16
+     OAI311xp33_ASAP7_75t_R          2
+     OAI31xp33_ASAP7_75t_R           3
+     OAI32xp33_ASAP7_75t_R           2
+     OR2x2_ASAP7_75t_R              15
+     OR3x1_ASAP7_75t_R               9
+     OR4x1_ASAP7_75t_R               1
+     XNOR2xp5_ASAP7_75t_R          177
+     XOR2xp5_ASAP7_75t_R            80
+
+   Chip area for module '\PE_256': 129.718260
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\PE_256'.
+
+Warnings: 10 unique messages, 74 total
+End of script. Logfile hash: dc87203a26, CPU: user 4.37s system 0.18s, MEM: 822.55 MB peak
+Yosys 0.33 (git sha1 2584903a060, gcc 12.3.0-0 -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/yosys_1693941697146/work=/usr/local/src/conda/yosys-0.33 -fdebug-prefix-map=/home/sam/miniforge3/envs/eda=/usr/local/src/conda-prefix -fPIC -Os)
+Time spent: 57% 3x read_verilog (3 sec), 16% 2x abc (0 sec), ...

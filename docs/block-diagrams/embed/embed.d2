@@ -1,0 +1,12 @@
+# Systole: the embed stage. Token numbers become vectors.
+# Stage 2 of the inference loop.
+# render:  d2 embed.d2 embed.svg
+direction: down
+
+ids: "token numbers\n3923, 885, 262, 5347, 286, 8085" {shape: text}
+lookup: "embedding lookup\nuse each number as a row index\ninto the embedding table"
+vecs: "one vector per token\n(sequence length by model width)"
+pos: "position\nadded here in older models, or applied later\nin attention via rotary embedding (modern)"
+out: "token vectors, ready for the blocks" {shape: text}
+
+ids -> lookup -> vecs -> pos -> out

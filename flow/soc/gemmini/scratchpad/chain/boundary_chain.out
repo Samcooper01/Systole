@@ -1,0 +1,35 @@
+10-07_08:12 BOUNDARY CHAIN START
+10-07_08:12 elab start
+10-07_08:13 elab end rc=0
+10-07_08:13 collateral: read_req queue in AccumulatorMem: 32; writer_req_q in Scratchpad: 144
+10-07_08:13 build start
+10-07_08:15 build end rc=0
+10-07_08:15 checks start in the background (two programs in parallel, ~85 min)
+10-07_08:15 regenerate + repartition
+FLAGSHIP ELAB START Wed 07 Oct 2026 08:16:00 AM CDT
+FLAGSHIP ELAB END rc=0 Wed 07 Oct 2026 08:17:32 AM CDT
+collateral closure: 89 files
+1601 ports (678 inputs, 923 outputs)
+macro closure: 36 files; staged pieces: 4
+shell closure: 53 files; queues left in shell: 0
+10-07_08:17 boundary port names moved (23 lines); renaming the timing models' pins
+  missing n149[12]
+  missing n149[13]
+  missing n149[14]
+  missing n149[12]
+  missing n149[13]
+  missing n149[14]
+  missing n149[12]
+  missing n149[13]
+  missing n149[14]
+10-07_08:18 WARNING: some new pins have no timing arcs
+pins from /home/sam/Geetus2.0/Systole/rtl/patches/0010-scratchpad-partition/AccumulatorSubsystem_bb.v: 11518 signal pins
+edge L: 5 pins, step 137.376 um
+edge R: 4774 pins, step 0.096 um
+edge T: 3110 pins, step 0.192 um
+edge B: 3629 pins, step 0.096 um
+fake abstract written: 11518 signal pins, blanket obstruction 1.0 um inside the edges
+plan v3: srams 132.8x663.6 row top 724; DMA band 150 um; acc 689.2x689.2 at (120, 880); top band 150, right band 100; die 936 x 1744; macro area 0.83 mm^2 of 1.63 (51%)
+10-07_08:18 probe start (fake abstract v3, floorplan v3, patched shell)
+10-07_08:18 PROBE STOP: beyond the limit; walls in shell_probe_fake_v3.log
+10-07_08:18 BOUNDARY CHAIN END (verification result lands in /home/sam/Geetus2.0/Systole/rtl/patches/0016-acc-read-req-registered/proofs/verify.log and this log)

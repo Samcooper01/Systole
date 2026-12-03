@@ -1,0 +1,14 @@
+07:43 PM resumed from the 7:02 PM placement (stage outputs touched into order); clock tree with repair
+HRSTA acc0025_cts SS (clock 900 ps): worst -529 ps, endpoints with negative slack 22285; hold worst -5 ps
+HRSTA_PATH -529 acc_mems_0/pipelined_writes_0_valid$_SDFF_PP0_/QN -> acc_mems_0/mem.mem.mem_0_ext/bank_7/ce_in
+HRSTA_PATH -527 acc_mems_0/pipelined_writes_0_valid$_SDFF_PP0_/QN -> acc_mems_0/mem.mem.mem_0_ext/bank_4/ce_in
+HRSTA_PATH -489 acc_mems_0/REG_1_1_27_bits[14]$_DFF_P_/QN -> acc_adders/m_59.io_sum_muladder/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_bit0AlignedSigC$_DFFE_PP_/D
+HRSTA_ALL acc0025_cts SS hold worst -5 ps over 13 endpoints
+HRSTA_ALL acc0025_cts SS setup worst -774 ps over 30586 endpoints (worst at _vsm_1_io_resp_bits_out_126_bits[11])
+HRSTA acc0025_cts TT (clock 1000 ps): worst -182 ps, endpoints with negative slack 197; hold worst -60 ps
+HRSTA_PATH -182 acc_mems_0/pipelined_writes_0_valid$_SDFF_PP0_/QN -> acc_mems_0/mem.mem.mem_0_ext/bank_7/ce_in
+HRSTA_PATH -179 acc_mems_0/pipelined_writes_0_valid$_SDFF_PP0_/QN -> acc_mems_0/mem.mem.mem_0_ext/bank_4/ce_in
+HRSTA_PATH -112 acc_mems_0/pipelined_writes_0_valid$_SDFF_PP0_/QN -> acc_mems_0/mem.mem.mem_0_ext/bank_7/addr_in[1]
+HRSTA_ALL acc0025_cts TT hold worst -60 ps over 7500 endpoints
+HRSTA_ALL acc0025_cts TT setup worst -444 ps over 6676 endpoints (worst at _vsm_1_io_resp_bits_out_121_bits[12])
+08:08 PM STOP: typical worst -182 ps at 1000 ps after the clock tree

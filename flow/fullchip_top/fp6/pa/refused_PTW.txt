@@ -1,0 +1,2 @@
+system.tile_prci_domain.element_reset_domain_rockettile.ptw io_requestor_2_pmp_2_addr[23]
+system.tile_prci_domain.element_reset_domain_rockettile.ptw io_requestor_2_pmp_3_mask[30]

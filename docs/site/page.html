@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systole: Open-Source LLM Inference Accelerator, Architecture to GDSII</title>
+<meta name="description" content="A 128x128 systolic-array accelerator for large language model inference, taken from architecture to a routed 7 nm layout with open-source tools, one block at a time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Systole: Open-Source LLM Inference Accelerator, Architecture to GDSII">
+<meta property="og:description" content="A 128x128 multiply-add array, a vector unit and a control core, built block by block on open-source tools. 26 blocks at 1 GHz typical; the full chip assembled and routed.">
+<meta property="og:url" content="https://samcooper01.github.io/Systole/">
+<meta property="og:image" content="https://samcooper01.github.io/Systole/preview.png">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="941">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b91c1c'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='5' height='5'/%3E%3Crect x='13.5' y='6' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='21' y='6' width='5' height='5' fill-opacity='.5'/%3E%3Crect x='6' y='13.5' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='13.5' y='13.5' width='5' height='5'/%3E%3Crect x='21' y='13.5' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='6' y='21' width='5' height='5' fill-opacity='.5'/%3E%3Crect x='13.5' y='21' width='5' height='5' fill-opacity='.75'/%3E%3Crect x='21' y='21' width='5' height='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Systole</a>
+    <nav>
+      <a class="btn" href="https://www.linkedin.com/in/sam-cooper12/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.636 3.37-1.636 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="lbl">LinkedIn</span></a>
+      <a class="btn" href="https://github.com/Samcooper01/Systole" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle colour theme" title="Toggle colour theme">&#9680;</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Systole</h1>
+      <p class="subtitle">Open-Source LLM Inference Accelerator, Architecture to GDSII</p>
+      <p class="tag">A 128&times;128 systolic array of 8-bit multiply-add cells with 32-bit sums, fed by a 1&nbsp;MB scratchpad and a 128&nbsp;KB accumulator. Beside it sit a Saturn vector unit with 256-bit vector registers, a 64-bit Rocket control core and a 512&nbsp;KB level-2 cache. Each block was laid out on its own, frozen, then placed and routed into one chip.</p>
+      <div class="stats">
+        <div class="stat"><b>19.9&nbsp;mm&sup2;</b><span>die, 5.1 &times; 3.9&nbsp;mm</span></div>
+        <div class="stat"><b>7&nbsp;nm</b><span>predictive process from Arizona State University</span></div>
+        <div class="stat"><b>24</b><span>hardened blocks and memories placed as fixed macros</span></div>
+        <div class="stat"><b>34.7 M</b><span>standard cells of logic across every block, plus 73 M filler cells</span></div>
+        <div class="stat"><b>1.28 M</b><span>nets routed at the top level, between the blocks</span></div>
+        <div class="stat"><b>2 clocks</b><span>1&nbsp;GHz array side, 500&nbsp;MHz processor side (targets)</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#summary">Start reading</a>
+        <a class="btn" href="llm.html">How large language models run</a>
+        <a class="btn" href="#chip">Explore the chip</a>
+        <a class="btn" href="https://github.com/Samcooper01/Systole" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+    <figure class="demo" id="hero-zoom">
+      <div class="frame">
+        <div class="hz">
+          <img class="hz-img on" src="img/lvl_chip.jpg" data-short="Whole chip" data-cap="<b>The whole chip</b>, 5128 &times; 3888&nbsp;&micro;m. The array fills the right side; the Scratchpad and the processor are on the left." alt="The routed Systole chip.">
+          <img class="hz-img" src="img/lvl_array.jpg" data-short="128x128 array" data-cap="<b>The 128&times;128 array</b>, 3488&nbsp;&micro;m: four frozen 64&times;64 clusters, their 16&times;16 clusters outlined in yellow." alt="The 128x128 array.">
+          <img class="hz-img" src="img/lvl_c16.jpg" data-short="16x16 cluster" data-cap="<b>One 16&times;16 cluster</b>, 416&nbsp;&micro;m: sixteen copies of the same frozen 4&times;4 block." alt="One 16x16 cluster.">
+          <img class="hz-img" src="img/lvl_c4.jpg" data-short="4x4 cluster" data-cap="<b>One 4&times;4 cluster</b>, 99&nbsp;&micro;m: sixteen multiply-add cells." alt="One 4x4 cluster.">
+          <img class="hz-img" src="img/lvl_pe.jpg" data-short="One cell" data-cap="<b>One multiply-add cell</b>, 19.6&nbsp;&micro;m, from standard cells. The chip has 16,384 of them." alt="One multiply-add cell.">
+        </div>
+      </div>
+      <div class="hz-bar"><span class="ga-dots" id="hz-dots"></span></div>
+      <p class="hz-cap" id="hz-cap" aria-live="polite"></p>
+    </figure>
+  </div>
+</div>
+
+<div class="doc">
+  <nav class="toc" aria-label="On this page">
+    <span class="tt">On this page</span>
+    <a href="#summary">Overview</a>
+    <a href="#workload">Choosing the design</a>
+    <a href="#array">The systolic array</a>
+    <a href="#chip">The chip</a>
+    <a href="#build">Built block by block</a>
+    <a href="#hierarchy">The hierarchy</a>
+    <a href="#results">Results</a>
+    <a href="#clock">The clock tree</a>
+    <a href="#rocket">The control core</a>
+    <a href="#fpu">The floating-point unit</a>
+    <a href="#assembly">Assembling the chip</a>
+    <a href="#route">Routing the chip</a>
+    <a href="#status">Where it stands</a>
+    <a href="#repo">The repository</a>
+  </nav>
+  <main>
+
+  <section id="summary" class="prose">
+    <h2>Overview</h2>
+    <p>Systole is an accelerator for large language model inference: the part of running a model where it answers, one token at a time. It was taken from the first architecture questions all the way to a routed 7&nbsp;nm chip layout on open-source tools: hardware generated with <a href="https://github.com/ucb-bar/chipyard" target="_blank" rel="noopener">Chipyard</a>, laid out with <a href="https://github.com/The-OpenROAD-Project/OpenROAD" target="_blank" rel="noopener">OpenROAD</a> through <a href="https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts" target="_blank" rel="noopener">OpenROAD-flow-scripts</a>, on the <a href="https://github.com/The-OpenROAD-Project/asap7" target="_blank" rel="noopener">ASAP7</a> predictive 7&nbsp;nm kit from Arizona State University. ASAP7 is a research kit, so nothing here has been to silicon.</p>
+    <figure class="diagram"><div class="scroll">{{ARCH}}</div>
+      <figcaption>The blocks and what each one does. The array does the matrix multiplies, the vector unit the math that is not a matrix multiply, and the control core runs the generation loop.</figcaption></figure>
+    <p>The chip is too large to lay out in one piece on a single 62&nbsp;GB machine, so it was built from the bottom up: each block taken through the whole flow on its own, frozen, and used as a fixed piece one level higher. Most of this page is about the places where that broke, and what fixed them.</p>
+    <a class="card accent linkcard" href="llm.html">
+      <span class="tag-mini">Background, on its own page</span>
+      <h3>How a large language model runs &#8594;</h3>
+      <p>New to language models, or want the workload in detail? A separate walkthrough covers tokens, the transformer blocks and the key/value cache, where Llama&nbsp;3&nbsp;8B's 8 billion weights sit, and an interactive calculator showing why generating text spends most of its time waiting on memory. Skip it if you are here for the physical design.</p>
+    </a>
+  </section>
+
+  <section id="workload" class="prose">
+    <h2>Choosing the design</h2>
+    <p>Before any layout, three questions were settled with models of Llama&nbsp;3&nbsp;8B's real matrix shapes and a synthesized multiply-add cell: how many conversations to serve at once, how big to make the array, and which number format to compute in. The numbers in this section come from that stage, so they are estimates rather than layout results.</p>
+    <h3>How many conversations at once</h3>
+    <p>Generating each token means reading every weight of the model, 7.1&nbsp;GB at 8 bits, and using each one only once. With one conversation the chip spends its time waiting on memory: at 1&nbsp;TB/s that is 144 tokens per second however big the array is. Serving several conversations together shares each read between them.</p>
+    <figure class="diagram"><div class="scroll">{{BATCH}}</div>
+      <figcaption>Modelled for a 128&times;128 array at 1&nbsp;GHz. Throughput climbs until batch 32, where the array instead of memory becomes the limit. That is the operating point Systole was designed for.</figcaption></figure>
+    <h3>How big an array</h3>
+    <p>Reading a prompt, before the first token comes out, is the phase that needs raw compute, so the array was sized for it. Larger arrays lose a little efficiency at the edges of each matrix, but much less than they gain in speed.</p>
+    <figure class="diagram"><div class="scroll">{{ASWEEP}}</div>
+      <figcaption>128&times;128 is where the curve bends. Llama&nbsp;3's attention works on 128-wide blocks, which fill a 128-wide array exactly; a wider array would leave columns idle during attention.</figcaption></figure>
+    <h3>Which number format</h3>
+    <p>8-bit floating point keeps a model's accuracy better than 8-bit integers, but the first floating-point cell was 3.5 times larger and ran at a fifth of the speed. The cost was not in the 8-bit inputs at all.</p>
+    <figure class="diagram"><div class="scroll">{{DPATH}}</div>
+      <figcaption>The expensive part was the 32-bit floating-point sum. With a 16-bit sum the floating-point cell is 1.5 times the integer cell and still well over 1&nbsp;GHz. The trade-off accepted: a 16-bit sum can overflow on the longest reductions, which input scaling has to prevent.</figcaption></figure>
+  </section>
+
+  <section id="array" class="prose">
+    <h2>The systolic array</h2>
+    <p>A <b>systolic array</b> is a grid of small identical cells, each wired only to its neighbours. Numbers enter at the edges and move one cell per clock, like a pulse, which is where the name comes from. A number fetched once is used by every cell it passes through. In Systole's version each cell keeps its own running sum and only the inputs move, which is called <b>output-stationary</b>.</p>
+    <figure class="diagram"><div class="scroll">{{CELL}}</div>
+      <figcaption>What one cell does each clock. The real array has 16,384 of them, each laid out from about 1,660 standard cells in a 19.6&nbsp;&micro;m square.</figcaption></figure>
+    <p>Step through a 3&times;3 version multiplying two small matrices. Rows of one matrix enter from the left, columns of the other from the top, each one a step later than the last so that matching numbers meet in the right cell.</p>
+    <figure class="diagram" id="sa-fig">
+      <div class="scroll sa-scroll"><svg id="sa-svg" viewBox="0 0 860 486" role="img" aria-label="Animated 3x3 systolic array: rows of A enter from the left, columns of B from the top, each cell multiplies the pair it holds and adds to its sum, and after seven steps every cell holds one entry of the product."></svg></div>
+      <p class="ga-cap" id="sa-cap" aria-live="polite"></p>
+      <div class="ga-bar">
+        <button class="ga-btn" id="sa-prev" type="button">&#9664; Back</button>
+        <button class="ga-btn" id="sa-play" type="button">&#9654; Play</button>
+        <button class="ga-btn" id="sa-next" type="button">Next &#9654;</button>
+        <span class="ga-dots" id="sa-dots"></span>
+        <span class="ga-count" id="sa-count"></span>
+      </div>
+    </figure>
+    <p>Seven steps for a 3&times;3. The same schedule on 128&times;128 cells keeps all 16,384 busy once the pipeline fills, and every number read from the Scratchpad is used 128 times.</p>
+  </section>
+
+  <section id="chip" class="prose">
+    <h2>The chip</h2>
+    <p>Around the array sit the parts that keep it fed and tell it what to do. Almost all of it is generated by Chipyard from UC Berkeley's open designs: the <a href="https://github.com/ucb-bar/gemmini" target="_blank" rel="noopener">Gemmini</a> accelerator (given an 8-bit floating-point datapath for Systole), the <a href="https://github.com/ucb-bar/saturn-vectors" target="_blank" rel="noopener">Saturn</a> vector unit for the math that is not a matrix multiply, and a Rocket core that runs the generation loop. On top of the generated design sit 33 patches, mostly to make slow blocks fast enough, kept as separate, documented changes in the repository.</p>
+    <p>Here is the chip from the block diagram above, as it was actually laid out. Click any block, or pick it from the list, to see what it does and how fast it runs on its own.</p>
+    <figure class="diagram" id="fp-fig">
+      <div class="fp"><img src="img/01_chip.jpg" width="2000" height="1516" alt="The routed chip, with every block outlined and named."><svg id="fp-svg" viewBox="0 0 5128 3888" preserveAspectRatio="none" aria-label="Clickable blocks of the chip"></svg></div>
+      <div class="fp-panel" id="fp-panel" aria-live="polite"></div>
+      <div class="fp-list" id="fp-list"></div>
+      <figcaption>Block outlines come from the routed layout's own placement data. Speeds are each block measured alone, register to register, on its routed layout. Metal 9, which inside the blocks is almost all power straps, is hidden so the blocks show through.</figcaption>
+    </figure>
+  </section>
+
+  <section id="build" class="prose">
+    <h2>Built block by block</h2>
+    <p>Laying out a chip means turning the design into placed and wired transistors that still meet timing once real wire delays are known. Each block went through the same flow, and a finished block was then <b>frozen</b>: reduced to a box with pins, a timing model and its layout, and used as a single cell in the design one level up.</p>
+    <figure class="diagram"><div class="scroll">{{FLOW}}</div>
+      <figcaption>Every stage runs on free tools. Why the chip is split the way it is comes in <a href="#hierarchy">the next section</a>.</figcaption></figure>
+    <p>These are all 28 blocks that were hardened. Speeds are register to register on each block's routed layout, at the <b>typical</b> corner (0.70&nbsp;V, 25&nbsp;&deg;C) and the <b>slow</b> corner (0.63&nbsp;V, 100&nbsp;&deg;C). Cells are standard cells of logic, not counting filler; for the array levels they count everything inside, down to the single cells. Click a name to jump to its card, and click any picture to see it full screen.</p>
+    {{BLOCKTABLE}}
+    <p class="muted" style="font-size:.86rem">* See the block's note. Blocks marked as built on their own were hardened to measure them; in the chip their logic sits inside a larger block. Pictures are renders of each block's own routed layout with the top power metal hidden; stand-in memories show as empty boxes.</p>
+    {{BLOCKCARDS}}
+  </section>
+
+  <section id="hierarchy" class="prose">
+    <h2>The hierarchy, and why this one</h2>
+    <p>The chip is a tree. Its top level places 24 frozen blocks and wires them together. Most of those blocks are one flat piece of standard cells. Two were too big for that and have levels of their own: the 128&times;128 array and the scratchpad.</p>
+    <h3>Why not lay it all out at once</h3>
+    <ul>
+      <li><b>It does not fit on the machine.</b> A flat 32&times;32 piece of the array needed 52&nbsp;GB to route and was killed on the 62&nbsp;GB machine. The full 128&times;128 array could not even be generated as one flat design: the hardware generator ran out of memory at a 40&nbsp;GB limit. Built instead from frozen cells, a 4&times;4 cluster routed in 275&nbsp;MB.</li>
+      <li><b>Build once, copy many times.</b> The multiply-add cell was laid out once and placed 16,384 times. Every level above it is also one build, copied.</li>
+    </ul>
+    <h3>The array: five levels, sixteen at a time</h3>
+    <div class="levels">
+      <div class="lvl"><img src="img/lvl_pe.jpg" data-full="img/05_pe.jpg" alt="One multiply-add cell, rendered from its layout."><div><b>Multiply-add cell</b><span>19.6 &micro;m</span><span>1 cell</span><span class="f">2673 / 1956 MHz</span></div></div>
+      <div class="lvl"><img src="img/lvl_c4.jpg" data-full="img/04_mesh_cluster4.jpg" alt="A 4x4 cluster."><div><b>4&times;4 cluster</b><span>99 &micro;m</span><span>16 cells</span><span class="f">1597 / 1179 MHz</span></div></div>
+      <div class="lvl"><img src="img/lvl_c16.jpg" data-full="img/03_mesh_cluster16.jpg" alt="A 16x16 cluster."><div><b>16&times;16 cluster</b><span>416 &micro;m</span><span>256 cells</span><span class="f">1430 / 1065 MHz</span></div></div>
+      <div class="lvl"><img src="img/lvl_c64.jpg" data-full="img/blocks/full/c64.jpg" alt="One 64x64 cluster."><div><b>64&times;64 cluster</b><span>1700 &micro;m</span><span>4,096 cells</span><span class="f">1185 / 901 MHz</span></div></div>
+      <div class="lvl top"><img src="img/lvl_array.jpg" data-full="img/02_mesh_hierarchy.jpg" alt="The 128x128 array."><div><b>128&times;128 array</b><span>3488 &micro;m</span><span>16,384 cells</span><span class="f">1344 / 1017 MHz *</span></div></div>
+    </div>
+    <p class="muted" style="font-size:.86rem">Frequencies are typical / slow, register to register. * Setup only: hold is not met between the four 64&times;64 clusters.</p>
+    <ul>
+      <li><b>The registers go in the 4&times;4 cluster.</b> Gemmini's cell passes its control signals straight through with no register, so four cells side by side made one long path: 474&nbsp;MHz at the slow corner instead of the single cell's 704. A register on every cell boundary inside the 4&times;4 cluster brought it to 692&nbsp;MHz, within 24&nbsp;ps of one cell. Because each cluster's outputs are registered, no level above needs new logic: no path is ever longer than one cell to its neighbour.</li>
+      <li><b>Sixteen per level.</b> Each level is a 4&times;4 grid of the one below, made by one tiling script whose output has the same pin names as its input, so it can be tiled again. 128 is 4&times;4&times;4&times;2, so the top level is a 2&times;2 of 64&times;64 clusters.</li>
+      <li><b>Placed by hand, on a grid.</b> A systolic array only talks to its neighbours, so neighbours have to sit next to each other. In an earlier version of the array the automatic placer put the tiles in a neat lattice but in scrambled order, millimetres from their neighbours. Placement then tried to buffer those long wires, grew from 470 thousand cells to 4.7 million and never finished. Every level now places child (row, column) in slot (row, column).</li>
+    </ul>
+    <h3>The scratchpad: split when flat failed</h3>
+    <p>The scratchpad started as one flat block of 1.2 million cells. Its global route reached 53&nbsp;GB and then failed on congestion around the accumulator's read path. It was split into a shell, an accumulator block and its memories, each of which routes on its own.</p>
+    <h3>Everything else: the generator's own boundaries</h3>
+    <p>The control core, floating-point unit, data cache, vector unit and the rest follow the module boundaries Chipyard already generates. Each one could be patched and rebuilt without touching the others, and the top level was assembled with every block frozen.</p>
+    <h3>What the hierarchy costs</h3>
+    <ul>
+      <li><b>Every boundary is a pin the level above has to reach.</b> Pins had to sit on the routing tracks, be wide enough to land a via on, and be kept clear of the block's own metal.</li>
+      <li><b>The clock is harder.</b> The 16&times;16 level and everything above it contain no registers of their own, so the tool would not balance the clock to the cells inside. The 64&times;64 and 128&times;128 needed a hand-built clock tree (<a href="#clock">the clock tree</a>), and hold is still not met between the four 64&times;64 clusters.</li>
+      <li><b>The power grid runs out of metal.</b> Each level puts its power one metal layer above the level below. The 64&times;64 already uses the top layer, so the 128&times;128 had to join its power straps directly onto the clusters' own.</li>
+    </ul>
+  </section>
+
+  <section id="results" class="prose">
+    <h2>Results</h2>
+    <p>Speed depends on the conditions a chip runs in, so every number here names its <b>corner</b>. <b>Typical</b> is 0.70&nbsp;V at 25&nbsp;&deg;C; <b>slow</b> is 0.63&nbsp;V at 100&nbsp;&deg;C, the worst case a chip is normally signed off at. The target was 1&nbsp;GHz at typical, and the slow corner is reported beside it. Every figure is register to register on the block's routed layout, with wire delays extracted from the real wires.</p>
+    <figure class="diagram" id="rc-fig">
+      <div class="rc-tip" id="rc-tip"></div><div class="rc-head"><span id="rc-note"></span><span class="seg-sw" role="group" aria-label="Corner"><button id="rc-typ" type="button">Typical</button><button id="rc-slow" type="button">Slow</button></span></div>
+      <div class="scroll"><svg id="rc-svg" viewBox="0 0 860 700" role="img" aria-label="Every block's maximum frequency at the selected corner, with a dashed line at the 1 GHz target."></svg></div>
+      <figcaption>The 128&times;128 array's numbers are setup only: hold is not met between its four clusters. The Scratchpad meets 1&nbsp;GHz at typical (setup +22&nbsp;ps, hold +2&nbsp;ps) and not at slow; the serial link has no register-to-register path. Some rows are standalone builds of logic that sits inside a larger block in the chip.</figcaption>
+    </figure>
+    <p>Most blocks did not start there. The rest of this page is the five fixes that moved the most, and then what it took to put everything on one die.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Block</th><th class="num">Before</th><th class="num">After</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr><td>64&times;64 cluster</td><td class="num">852 MHz</td><td class="num">1185 MHz</td><td>A hand-built clock tree. <a href="#clock">The clock tree</a></td></tr>
+        <tr><td>Rocket control core</td><td class="num">974 MHz</td><td class="num">1334 MHz</td><td>Two instructions removed, proven safe. <a href="#rocket">The control core</a></td></tr>
+        <tr><td>Floating-point unit</td><td class="num">636 MHz</td><td class="num">1168 MHz</td><td>Pipelined inside the multiplier. <a href="#fpu">The floating-point unit</a></td></tr>
+        <tr><td>Vector backend</td><td class="num">613 MHz</td><td class="num">1012 MHz</td><td>Re-pipelined in 19 verified steps.</td></tr>
+        <tr><td>Data cache</td><td class="num">744 MHz</td><td class="num">1177 MHz</td><td>Faster cell library plus a density fix.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="clock" class="prose">
+    <h2>The clock tree the tool could not build</h2>
+    <p>The 64&times;64 cluster is sixteen frozen 16&times;16 blocks and nothing else. It routed at 852&nbsp;MHz typical while the blocks inside it ran at 1430, and reading its worst path term by term showed why.</p>
+    <figure class="diagram"><div class="scroll">{{PERIOD}}</div>
+      <figcaption>Over a third of the clock period was <b>skew</b>: the clock reaching the sending cluster later than the receiving one. The wire between clusters cost 0.28&nbsp;ps, so placement and routing were not the problem.</figcaption></figure>
+    <p>No tool setting changed the tree, and four different settings gave bit-identical results. The reason was in the OpenROAD source, and the fix was to build the tree by hand. Here are both, exactly as they were routed, traced from the two builds' final layouts:</p>
+    <figure class="diagram"><div class="scroll">{{REALCLOCK}}</div>
+      <figcaption>Both clock networks, traced from the clock port through every buffer to the sixteen cluster clock pins in each build's final layout, and drawn to scale (red dots are buffers). The hand-built tree uses more wire, 11.7&nbsp;mm against 9.7, but every cluster sits the same distance from the root, and that is what removes the skew.</figcaption></figure>
+    <details class="more"><summary>How the tool's tree ends up like this</summary>
+      <p>OpenROAD's clock tree builder sorts the clock pins it finds into two groups, blocks and registers, and only builds a separate tree for the blocks when both groups are non-empty. A level made only of frozen blocks has no registers, so that path is never taken and every block-tree option is accepted and ignored.</p>
+      <p>The register-side builder splits its pins in half until a group has fewer than 15, a limit with no command-line option. Sixteen pins become two groups of eight, so it stops after a single level and leaves two long nets, each spanning the die. The repair step then chops those into repeater chains, which is the pattern on the left: clusters tap the chain at different points, and that difference is the skew.</p>
+    </details>
+    <p>Building the tree by hand had two traps of its own. A buffer at the natural branch point lands inside a block, where it cannot legally be placed, so buffers are placed in the channels between blocks from the start. And splitting at the centre of the sinks left the two legs of a branch unequal; splitting at the midpoint and choosing the placement site that best balances the two legs fixed that.</p>
+    <figure class="diagram"><div class="scroll">{{SKEW}}</div>
+      <figcaption>Same floorplan, placement, constraint and library in all three rows. The detailed route also dropped from 2 hours to 19 minutes, because a balanced clock leaves the router less to fight.</figcaption></figure>
+  </section>
+
+  <section id="rocket" class="prose">
+    <h2>The control core: dropping instructions it did not need</h2>
+    <p>The Rocket core's slowest path ran through the circuit for six bit-counting instructions: counting the set bits, the leading zeros and the trailing zeros of a number. The core only runs the accelerator's control code, which never uses them, so they were dropped. That took the core from 974 to <b>1334&nbsp;MHz typical</b>.</p>
+    <figure class="diagram"><div class="scroll">{{ROCKET}}</div>
+      <figcaption>The core's slowest path as built, and once the bit-counting circuit is taken out, at both corners.</figcaption></figure>
+    <p>A program that does use one of the six now stops with an illegal-instruction error instead of getting a wrong answer. Formal checks in <a href="https://github.com/YosysHQ/yosys" target="_blank" rel="noopener">Yosys</a> confirmed that nothing else changed:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>The edited arithmetic unit gives the same answer as the original for every other operation</td><td>proven</td></tr>
+        <tr><td>The new error fires for exactly those six instructions</td><td>proven</td></tr>
+        <tr><td>No other instruction, out of all 2<sup>32</sup>, can reach the removed circuit</td><td>proven</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="fpu" class="prose">
+    <h2>The floating-point unit: one line of Chisel</h2>
+    <p>At 636&nbsp;MHz typical, the floating-point unit had been written off as needing a different design. Grouping its failing paths by where they end pointed at one register three times:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Where the failing paths end</th><th class="num">Endpoints</th><th class="num">Worst slack, slow</th></tr></thead>
+      <tbody>
+        <tr><td>64-bit fused multiply-add result register</td><td class="num">104</td><td class="num">&minus;1265 ps</td></tr>
+        <tr><td>32-bit, same register</td><td class="num">43</td><td class="num">&minus;836 ps</td></tr>
+        <tr><td>16-bit, same register</td><td class="num">10</td><td class="num">&minus;501 ps</td></tr>
+        <tr><td>Register file write (rounding and write-back)</td><td class="num">about 1200</td><td class="num">&minus;399 ps</td></tr>
+      </tbody></table></div>
+    <p>In the generator, the whole multiply and add is computed in one pipeline stage, and the class begins with <code>require(latency &lt;= 2)</code>. The obvious latency setting only appends registers after the result, which had been tried and changed nothing. No tool closes a 57&nbsp;percent gap; the register had to move inside the multiplier.</p>
+    <figure class="diagram"><div class="scroll">{{FPU}}</div>
+      <figcaption>The textbook fused multiply-add pipeline, written in the Chisel generator rather than in the emitted Verilog, so the vector unit that shares this multiplier regenerated around it from a single configuration number.</figcaption></figure>
+    <p>Before any layout, the old and new pipelines were simulated side by side on the same inputs every cycle at all three widths, across zero, infinity, not-a-number, subnormal and normal values and every rounding mode: zero mismatches. The standard floating-point test suites passed 23 of 23, and a vector test through the shared multiplier passed 4640 of 4640. The unit went from 636 to <b>1168&nbsp;MHz typical</b> for 9.7&nbsp;percent more area.</p>
+  </section>
+
+  <section id="assembly" class="prose">
+    <h2>Assembling the chip</h2>
+    <p>With every block frozen, the top level puts them on one die and connects them: about 1.06 million cells of logic between 24 blocks and memories, on a 5128&nbsp;&times;&nbsp;3888&nbsp;&micro;m die. No block could be rebuilt at this stage, so every fix had to happen in the top level itself.</p>
+    <p>The processor side cannot run at 1&nbsp;GHz as a whole, so the chip has two clocks: the accelerator and the rest at 1&nbsp;GHz, and the processor at half rate through synchronous crossings. Every register-transfer-level change for this was simulated before layout, including a full matrix multiply on the full-chip simulator and a 10,000-cycle side-by-side check of the array against its wrapper.</p>
+    <figure class="diagram"><div class="scroll">{{CLOCKS}}</div>
+      <figcaption>Every consumer gets its own buffer branch from the clock input, so each branch can be delayed by a different amount.</figcaption></figure>
+    <p>That freedom is needed because a frozen block brings its own clock delay with it. The array's internal clock tree, built for 16,384 cells across 3.5&nbsp;mm, takes 5.7&nbsp;ns to deliver the clock; most other blocks take well under half a nanosecond. If every branch started at the same time, data leaving a small block would reach the array long before the array's registers were clocked. So every branch was padded until it arrives together with the array's.</p>
+    <figure class="diagram"><div class="scroll">{{LATENCY}}</div>
+      <figcaption>Read from each block's exported timing model. Of the top level's 26,673 hold failures, 7,414 are on paths into the array.</figcaption></figure>
+    <div class="choices">
+      <div class="choice"><span class="n">POWER GRID</span><h4>4,270 of 4,270 connections</h4><p>Each frozen block exposes its power on different metal layers. The top grid bridges into every one, checked connection by connection.</p></div>
+      <div class="choice"><span class="n">FILLER CELLS</span><h4>About 16.2 million</h4><p>The legalizer needs 48 bytes per placement site of the whole core, 65&nbsp;GB for this die, more than the machine has. Filling ran in four windows, one process each.</p></div>
+    </div>
+  </section>
+
+  <section id="route" class="prose">
+    <h2>Routing the chip</h2>
+    <p>The detailed router draws every wire: 1.28 million nets across the whole chip. It works by cutting the chip into thousands of small square tiles and wiring them a batch at a time, with many tiles in progress at once, one per processor thread. Each tile in progress keeps its own copy of the wires, pins and design rules in its area, including a design-rule checker of its own.</p>
+    <p>On a 62&nbsp;GB machine the stock router ran out of memory three times. Two habits of the router caused it:</p>
+    <ul>
+      <li>A finished tile kept its design-rule checker in memory until the whole batch was done, so late in each batch most of the memory belonged to tiles that were already finished.</li>
+      <li>Memory freed in the middle of a batch stayed reserved by the router instead of going back to the system.</li>
+    </ul>
+    <figure class="diagram"><div class="scroll">{{ATTEMPTS}}</div></figure>
+    <p>The fix was a patch to the router's C++ source that changes how it manages memory, not what it routes:</p>
+    <ul>
+      <li><b>Drop the checker as soon as a tile is finished</b>, instead of at the end of the batch. This was most of the saving.</li>
+      <li><b>Give freed memory back to the system once a minute.</b></li>
+      <li><b>Wait when memory is high.</b> A new tile does not start while the router is above 48&nbsp;GB, and before each batch the number of threads is set from how much memory is left.</li>
+      <li><b>Smaller batches</b>, so less finished work is held at any one time.</li>
+    </ul>
+    <p>The wiring it produces is unchanged; it just never holds more than it needs. With the patch the route ran at a steady level instead of climbing until it was killed:</p>
+    <figure class="diagram"><div class="scroll">{{MEMORY}}</div>
+      <figcaption>With the patch, memory swung between about 38 and 46&nbsp;GB, peaked at 50, and never reached the 56&nbsp;GB the run was allowed.</figcaption></figure>
+    <figure class="diagram"><div class="scroll">{{CONVERGE}}</div>
+      <figcaption>The first pass took 7 hours 23 minutes; the repair passes stopped improving after the third.</figcaption></figure>
+  </section>
+
+  <section id="status" class="prose">
+    <h2>Where it stands</h2>
+    <p>The chip is placed, routed, has its power grid and filler cells, and is not closed. The router stopped improving at about 1.36 million violations, most of them from congestion over the Scratchpad, and at the typical corner 44,247 paths miss setup and 26,673 miss hold.</p>
+    <figure class="diagram"><div class="scroll">{{CLASSES}}</div></figure>
+    <p>So there is no frequency claim for the chip as a whole, only for the blocks. Closing the top would take weeks of congestion and timing work, and the project stops at this assembled checkpoint. The limits, stated plainly:</p>
+    <div class="limits">
+      <div class="choice"><span class="n">MEMORIES</span><h4>Stand-in models</h4><p>The on-chip memories have the right size, pins and timing, but nothing inside them.</p></div>
+      <div class="choice"><span class="n">THE ARRAY</span><h4>8-bit integer in the layout</h4><p>The hardened array is the integer version; a wrapper adapts it to the 8-bit floating-point chip. It also misses hold between its four clusters.</p></div>
+      <div class="choice"><span class="n">DESIGN RULES</span><h4>The router's own count</h4><p>ASAP7 has no open, calibrated design-rule deck, so violation counts are the router's.</p></div>
+      <div class="choice"><span class="n">PROCESS</span><h4>Predictive, not silicon</h4><p>ASAP7 models a 7&nbsp;nm process for research. The numbers compare designs; they are not a product's.</p></div>
+    </div>
+  </section>
+
+  <section id="repo" class="prose">
+    <h2>The repository</h2>
+    <p>Layout databases, netlists and timing models are build outputs, tens of gigabytes in all, and are not checked in. Everything is rebuilt from the configurations and scripts. The largest steps take most of a 62&nbsp;GB, 32-core machine.</p>
+    <ul class="repo-list">
+      <li><a href="https://github.com/Samcooper01/Systole/blob/main/docs/pd-sticking-points.md"><code>docs/pd-sticking-points.md</code></a><span>All 45 problems, each with the symptom, the root cause and the fix.</span></li>
+      <li><a href="https://github.com/Samcooper01/Systole/blob/main/docs/fullchip-summary.md"><code>docs/fullchip-summary.md</code></a><span>The results on two pages.</span></li>
+      <li><a href="https://github.com/Samcooper01/Systole/blob/main/docs/HANDOFF.md"><code>docs/HANDOFF.md</code></a><span>Every block's status, the build order and the tool versions.</span></li>
+      <li><a href="https://github.com/Samcooper01/Systole/tree/main/flow/soc"><code>flow/soc/</code></a><span>One folder per block: its flow configuration, file list and pin scripts.</span></li>
+      <li><a href="https://github.com/Samcooper01/Systole/tree/main/flow/fullchip_top/fp6"><code>flow/fullchip_top/fp6/</code></a><span>The assembled chip, including the router patch.</span></li>
+      <li><a href="https://github.com/Samcooper01/Systole/tree/main/rtl/patches"><code>rtl/patches/</code></a><span>Every change to the generated design, with its proof or simulation.</span></li>
+    </ul>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Sam Cooper &middot; a physical design project.</span>
+    <span>
+      <a href="https://www.linkedin.com/in/sam-cooper12/" target="_blank" rel="noopener">linkedin.com/in/sam-cooper12</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Samcooper01" target="_blank" rel="noopener">github.com/Samcooper01</a>
+    </span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="systole.js"></script>
+</body>
+</html>

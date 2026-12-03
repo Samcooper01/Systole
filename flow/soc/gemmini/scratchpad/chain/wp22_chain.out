@@ -1,0 +1,53 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+09:18 AM WP22 START: shell from the 0025 partition on the budgeted fake macro (accsub_fake_abs_v8)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+09:18 AM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+09:42 AM placement, seed 2
+HRSTA wp22_placed SS (clock 900 ps): worst -216 ps, endpoints with negative slack 2631; hold worst -15 ps
+HRSTA_PATH -216 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -214 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/ce_in
+HRSTA_PATH -204 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_ALL wp22_placed SS hold worst -15 ps over 108 endpoints
+HRSTA_ALL wp22_placed SS setup worst -216 ps over 2631 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+HRSTA wp22_placed TT (clock 1000 ps): worst 126 ps, endpoints with negative slack 0; hold worst -32 ps
+HRSTA_PATH 126 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 126 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/ce_in
+HRSTA_PATH 130 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_ALL wp22_placed TT hold worst -32 ps over 1236 endpoints
+HRSTA_ALL wp22_placed TT setup worst 126 ps over 0 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+10:41 AM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1723 sram_right 1718 left_strip 1731 sram_gap01 1717 sram_bottom 1719 sram_gap23 1721 sram_gap12 1713 acc 1743
+[INFO RSZ-0032] Inserted 771 hold buffers.
+HRSTA wp22_cts SS (clock 900 ps): worst -237 ps, endpoints with negative slack 3479; hold worst -137 ps
+HRSTA_PATH -237 mvr_bits_laddr_data[2]$_DFFE_PN_/QN -> acc_subsystem/n69[2]
+HRSTA_PATH -234 mvr_bits_laddr_data[8]$_DFFE_PN_/QN -> acc_subsystem/n69[8]
+HRSTA_PATH -224 mvr_bits_laddr_data[6]$_DFFE_PN_/QN -> acc_subsystem/n69[6]
+HRSTA_ALL wp22_cts SS hold worst -137 ps over 3117 endpoints
+HRSTA_ALL wp22_cts SS setup worst -237 ps over 3479 endpoints (worst at acc_subsystem/n69[2])
+HRSTA wp22_cts TT (clock 1000 ps): worst 108 ps, endpoints with negative slack 0; hold worst -157 ps
+HRSTA_PATH 108 mvr_bits_laddr_data[2]$_DFFE_PN_/QN -> acc_subsystem/n69[2]
+HRSTA_PATH 117 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 117 mvr_bits_laddr_data[8]$_DFFE_PN_/QN -> acc_subsystem/n69[8]
+HRSTA_ALL wp22_cts TT hold worst -157 ps over 4081 endpoints
+HRSTA_ALL wp22_cts TT setup worst 108 ps over 0 endpoints (worst at acc_subsystem/n69[2])
+11:14 AM typical-corner hold repair
+HOLD_TT before: hold worst -157 ps over 4081 endpoints; setup worst 108 ps
+[INFO RSZ-0046] Found 4081 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 29803 hold buffers.
+HOLD_TT after: hold worst 0 ps over 17 endpoints; setup worst 108 ps
+11:17 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp22_final SS (clock 900 ps): worst -237 ps, endpoints with negative slack 3481; hold worst 17 ps
+HRSTA_PATH -237 mvr_bits_laddr_data[2]$_DFFE_PN_/QN -> acc_subsystem/n69[2]
+HRSTA_PATH -234 mvr_bits_laddr_data[8]$_DFFE_PN_/QN -> acc_subsystem/n69[8]
+HRSTA_PATH -224 mvr_bits_laddr_data[6]$_DFFE_PN_/QN -> acc_subsystem/n69[6]
+HRSTA_ALL wp22_final SS hold worst 17 ps over 0 endpoints
+HRSTA_ALL wp22_final SS setup worst -237 ps over 3481 endpoints (worst at acc_subsystem/n69[2])
+HRSTA wp22_final TT (clock 1000 ps): worst 108 ps, endpoints with negative slack 0; hold worst -0 ps
+HRSTA_PATH 108 mvr_bits_laddr_data[2]$_DFFE_PN_/QN -> acc_subsystem/n69[2]
+HRSTA_PATH 117 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 117 mvr_bits_laddr_data[8]$_DFFE_PN_/QN -> acc_subsystem/n69[8]
+HRSTA_ALL wp22_final TT hold worst -0 ps over 17 endpoints
+HRSTA_ALL wp22_final TT setup worst 108 ps over 0 endpoints (worst at acc_subsystem/n69[2])
+11:23 AM WP22 DONE

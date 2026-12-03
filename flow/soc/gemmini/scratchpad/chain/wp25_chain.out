@@ -1,0 +1,50 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+09:27 AM WP25 RESUME at global placement (the machine rebooted at 9:23 AM during it; synthesis, floorplan and pin placement kept)
+09:27 AM placement, seed 2 (resumed)
+HRSTA wp25_placed SS (clock 900 ps): worst -86 ps, endpoints with negative slack 34; hold worst -15 ps
+HRSTA_PATH -86 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_PATH -79 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -76 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_ALL wp25_placed SS hold worst -15 ps over 1536 endpoints
+HRSTA_ALL wp25_placed SS setup worst -86 ps over 34 endpoints (worst at spad_mems_0.mem.mem_ext/phys/we_in)
+HRSTA wp25_placed TT (clock 1000 ps): worst 215 ps, endpoints with negative slack 0; hold worst -32 ps
+HRSTA_PATH 215 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_PATH 218 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH 230 spad_mems_3.q/full$_SDFFE_PP0N_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_ALL wp25_placed TT hold worst -32 ps over 3466 endpoints
+HRSTA_ALL wp25_placed TT setup worst 215 ps over 0 endpoints (worst at spad_mems_0.mem.mem_ext/phys/we_in)
+10:16 AM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1699 left_strip 1689 sram_gap01 1702 sram_gap23 1692 sram_bottom 1707 sram_gap12 1702 acc 1721
+[INFO RSZ-0032] Inserted 2740 hold buffers.
+HRSTA wp25_cts SS (clock 900 ps): worst -239 ps, endpoints with negative slack 32; hold worst -91 ps
+HRSTA_PATH -239 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -97 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH -85 buffer_1/_3914_/QN -> writer/total_bytes_sent[18]$_SDFFCE_PP0P_/D
+HRSTA_ALL wp25_cts SS hold worst -91 ps over 3765 endpoints
+HRSTA_ALL wp25_cts SS setup worst -239 ps over 32 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp25_cts TT (clock 1000 ps): worst 120 ps, endpoints with negative slack 0; hold worst -105 ps
+HRSTA_PATH 120 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 191 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH 217 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp25_cts TT hold worst -105 ps over 4097 endpoints
+HRSTA_ALL wp25_cts TT setup worst 120 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+10:48 AM typical-corner hold repair
+HOLD_TT before: hold worst -105 ps over 4097 endpoints; setup worst 120 ps
+[INFO RSZ-0046] Found 4097 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 31252 hold buffers.
+HOLD_TT after: hold worst 0 ps over 3 endpoints; setup worst 120 ps
+10:52 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp25_final SS (clock 900 ps): worst -239 ps, endpoints with negative slack 32; hold worst 11 ps
+HRSTA_PATH -239 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -97 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH -85 buffer_1/_3914_/QN -> writer/total_bytes_sent[18]$_SDFFCE_PP0P_/D
+HRSTA_ALL wp25_final SS hold worst 11 ps over 0 endpoints
+HRSTA_ALL wp25_final SS setup worst -239 ps over 32 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp25_final TT (clock 1000 ps): worst 120 ps, endpoints with negative slack 0; hold worst -0 ps
+HRSTA_PATH 120 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 191 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_PATH 217 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_ALL wp25_final TT hold worst -0 ps over 3 endpoints
+HRSTA_ALL wp25_final TT setup worst 120 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+10:57 AM WP25 CLOCK-TREE STAGE DONE

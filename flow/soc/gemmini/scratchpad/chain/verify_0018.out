@@ -1,0 +1,8 @@
+10-21_18:49 0018 elab start
+10-21_18:49 0018 elab end rc=0
+10-21_18:49 0018 build start
+10-21_18:52 0018 build end rc=0
+10-21_18:52 0018 checks start (~85 min)
+10-21_19:41 VERIFY 0018 scale_check: IDENTICAL to stock (3116 words)
+10-21_19:41 VERIFY 0018 acc_accumulate_check: IDENTICAL to stock (1548 words)
+10-21_19:41 VERIFY 0018 PASSED

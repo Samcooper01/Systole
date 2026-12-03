@@ -1,0 +1,49 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+11:40 PM WP23 RESUME at detailed placement (2026-10-24 11:08 PM: two cells left inside the real macro's footprint were out of the default search window; -max_displacement is in micrometers: 80 um, three times the default 27)
+HRSTA wp23_placed SS (clock 900 ps): worst -604 ps, endpoints with negative slack 6180; hold worst -15 ps
+HRSTA_PATH -604 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[706]$_DFFE_PP_/D
+HRSTA_PATH -604 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[667]$_DFFE_PP_/D
+HRSTA_PATH -603 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[682]$_DFFE_PP_/D
+HRSTA_ALL wp23_placed SS hold worst -15 ps over 1609 endpoints
+HRSTA_ALL wp23_placed SS setup worst -604 ps over 6180 endpoints (worst at spad_mems_1.q/ram[706]$_DFFE_PP_/D)
+HRSTA wp23_placed TT (clock 1000 ps): worst -183 ps, endpoints with negative slack 2057; hold worst -31 ps
+HRSTA_PATH -183 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[667]$_DFFE_PP_/D
+HRSTA_PATH -182 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[706]$_DFFE_PP_/D
+HRSTA_PATH -182 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[682]$_DFFE_PP_/D
+HRSTA_ALL wp23_placed TT hold worst -31 ps over 2033 endpoints
+HRSTA_ALL wp23_placed TT setup worst -183 ps over 2057 endpoints (worst at spad_mems_1.q/ram[667]$_DFFE_PP_/D)
+11:54 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1685 sram_gap23 1663 left_strip 1672 sram_gap01 1673 sram_bottom 1661 sram_gap12 1666 acc 1691
+[INFO RSZ-0032] Inserted 2650 hold buffers.
+HRSTA wp23_cts SS (clock 900 ps): worst -335 ps, endpoints with negative slack 9070; hold worst -70 ps
+HRSTA_PATH -335 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -326 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[26]$_DFFE_PP_/D
+HRSTA_PATH -322 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[18]$_DFFE_PP_/D
+HRSTA_ALL wp23_cts SS hold worst -70 ps over 2725 endpoints
+HRSTA_ALL wp23_cts SS setup worst -335 ps over 9070 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp23_cts TT (clock 1000 ps): worst 37 ps, endpoints with negative slack 0; hold worst -85 ps
+HRSTA_PATH 37 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 50 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[26]$_DFFE_PP_/D
+HRSTA_PATH 52 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[18]$_DFFE_PP_/D
+HRSTA_ALL wp23_cts TT hold worst -85 ps over 3816 endpoints
+HRSTA_ALL wp23_cts TT setup worst 37 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+12:22 AM typical-corner hold repair
+HOLD_TT before: hold worst -85 ps over 3816 endpoints; setup worst 37 ps
+[INFO RSZ-0046] Found 3816 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 22990 hold buffers.
+HOLD_TT after: hold worst 0 ps over 11 endpoints; setup worst 37 ps
+12:26 AM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp23_final SS (clock 900 ps): worst -335 ps, endpoints with negative slack 9077; hold worst 8 ps
+HRSTA_PATH -335 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -326 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[26]$_DFFE_PP_/D
+HRSTA_PATH -322 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[18]$_DFFE_PP_/D
+HRSTA_ALL wp23_final SS hold worst 8 ps over 0 endpoints
+HRSTA_ALL wp23_final SS setup worst -335 ps over 9077 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp23_final TT (clock 1000 ps): worst 37 ps, endpoints with negative slack 0; hold worst -0 ps
+HRSTA_PATH 37 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 50 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[26]$_DFFE_PP_/D
+HRSTA_PATH 52 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> dma_read_pipe/ram[18]$_DFFE_PP_/D
+HRSTA_ALL wp23_final TT hold worst -0 ps over 11 endpoints
+HRSTA_ALL wp23_final TT setup worst 37 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+12:32 AM WP23 CLOCK-TREE STAGE DONE

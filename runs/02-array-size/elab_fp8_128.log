@@ -1,0 +1,351 @@
+verilator: /home/sam/chipyard/.conda-env/bin/verilator
+Running with RISCV=/home/sam/chipyard/.conda-env/riscv-tools
+mkdir -p /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig
+cp -f /home/sam/chipyard/generators/testchipip/src/main/resources/testchipip/bootrom/bootrom.rv64.img /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig/bootrom.rv64.img
+cp -f /home/sam/chipyard/generators/testchipip/src/main/resources/testchipip/bootrom/bootrom.rv32.img /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig/bootrom.rv32.img
+mkdir -p /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig
+(set -o pipefail && 	cd /home/sam/chipyard && java -cp /home/sam/chipyard/.classpath_cache/chipyard.jar chipyard.Generator  --target-dir /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig --name chipyard.harness.TestHarness.SystoleFP8FlagshipConfig --top-module chipyard.harness.TestHarness --legacy-configs chipyard:SystoleFP8FlagshipConfig   | tee /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig.chisel.log)
+Picked up JAVA_TOOL_OPTIONS: -Xmx40G -Xss8M -Djava.io.tmpdir=/home/sam/chipyard/.java_tmp
+(3,List(UInt<7>(123)))
+L2 InclusiveCache Client Map:
+	0 <= serial_tl_0
+	1 <= Core 0 DCache
+	2 <= stream-reader
+	3 <= stream-writer
+	4 <= Core 0 ICache
+
+Interrupt map (2 harts 1 interrupts):
+  [1, 1] => uart_0
+
+<stdin>:81.18-86.5: Warning (simple_bus_reg): /soc/cbus_clock: missing or empty reg/ranges property
+<stdin>:108.18-113.5: Warning (simple_bus_reg): /soc/fbus_clock: missing or empty reg/ranges property
+<stdin>:124.18-129.5: Warning (simple_bus_reg): /soc/mbus_clock: missing or empty reg/ranges property
+<stdin>:130.18-135.5: Warning (simple_bus_reg): /soc/pbus_clock: missing or empty reg/ranges property
+<stdin>:141.18-146.5: Warning (simple_bus_reg): /soc/sbus_clock: missing or empty reg/ranges property
+<stdin>:42.29-46.6: Warning (interrupt_provider): /cpus/cpu@0/interrupt-controller: Missing #address-cells in interrupt provider
+<stdin>:114.37-123.5: Warning (interrupt_provider): /soc/interrupt-controller@c000000: Missing #address-cells in interrupt provider
+Clock sbus_0: using diplomatically specified frequency of 500.0.
+Clock pbus_0: using diplomatically specified frequency of 500.0.
+Clock fbus_0: using diplomatically specified frequency of 500.0.
+Clock mbus_0: using diplomatically specified frequency of 500.0.
+Clock cbus_0: using diplomatically specified frequency of 500.0.
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "ucb-bar,chipyard-dev";
+	model = "ucb-bar,chipyard";
+	L28: aliases {
+		serial0 = &L22;
+	};
+	L14: chosen {
+		stdout-path = &L22;
+	};
+	L27: cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <1000000>;
+		L9: cpu@0 {
+			clock-frequency = <0>;
+			compatible = "sifive,rocket0", "riscv";
+			d-cache-block-size = <64>;
+			d-cache-sets = <64>;
+			d-cache-size = <16384>;
+			d-tlb-sets = <1>;
+			d-tlb-size = <32>;
+			device_type = "cpu";
+			hardware-exec-breakpoint-count = <1>;
+			i-cache-block-size = <64>;
+			i-cache-sets = <64>;
+			i-cache-size = <16384>;
+			i-tlb-sets = <1>;
+			i-tlb-size = <32>;
+			mmu-type = "riscv,sv39";
+			next-level-cache = <&L6>;
+			reg = <0x0>;
+			riscv,isa = "rv64imafdczicsr_zifencei_zihpm_xrocket";
+			riscv,pmpgranularity = <4>;
+			riscv,pmpregions = <8>;
+			status = "okay";
+			timebase-frequency = <1000000>;
+			tlb-split;
+			L7: interrupt-controller {
+				#interrupt-cells = <1>;
+				compatible = "riscv,cpu-intc";
+				interrupt-controller;
+			};
+		};
+	};
+	L29: htif {
+		compatible = "ucb,htif0";
+	};
+	L21: memory@8000000 {
+		device_type = "memory";
+		reg = <0x8000000 0x10000>;
+	};
+	L17: memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x10000000>;
+	};
+	L26: soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "ucb-bar,chipyard-soc", "simple-bus";
+		ranges;
+		L20: boot-address-reg@1000 {
+			reg = <0x1000 0x1000>;
+			reg-names = "control";
+		};
+		L6: cache-controller@2010000 {
+			cache-block-size = <64>;
+			cache-level = <2>;
+			cache-sets = <1024>;
+			cache-size = <524288>;
+			cache-unified;
+			compatible = "sifive,inclusivecache0", "cache";
+			next-level-cache = <&L17 &L21>;
+			reg = <0x2010000 0x1000>;
+			reg-names = "control";
+			sifive,mshr-count = <12>;
+		};
+		L3: cbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "cbus_clock";
+			compatible = "fixed-clock";
+		};
+		L10: clint@2000000 {
+			compatible = "riscv,clint0";
+			interrupts-extended = <&L7 3 &L7 7>;
+			reg = <0x2000000 0x10000>;
+			reg-names = "control";
+		};
+		L23: clock-gater@100000 {
+			reg = <0x100000 0x1000>;
+			reg-names = "control";
+		};
+		L12: debug-controller@0 {
+			compatible = "sifive,debug-013", "riscv,debug-013";
+			debug-attach = "jtag";
+			interrupts-extended = <&L7 65535>;
+			reg = <0x0 0x1000>;
+			reg-names = "control";
+		};
+		L4: error-device@3000 {
+			compatible = "sifive,error0";
+			reg = <0x3000 0x1000>;
+		};
+		L2: fbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "fbus_clock";
+			compatible = "fixed-clock";
+		};
+		L11: interrupt-controller@c000000 {
+			#interrupt-cells = <1>;
+			compatible = "riscv,plic0";
+			interrupt-controller;
+			interrupts-extended = <&L7 11 &L7 9>;
+			reg = <0xc000000 0x4000000>;
+			reg-names = "control";
+			riscv,max-priority = <1>;
+			riscv,ndev = <1>;
+		};
+		L5: mbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "mbus_clock";
+			compatible = "fixed-clock";
+		};
+		L1: pbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "pbus_clock";
+			compatible = "fixed-clock";
+		};
+		L19: rom@10000 {
+			compatible = "sifive,rom0";
+			reg = <0x10000 0x10000>;
+			reg-names = "mem";
+		};
+		L0: sbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "sbus_clock";
+			compatible = "fixed-clock";
+		};
+		L22: serial@10020000 {
+			clocks = <&L1>;
+			compatible = "sifive,uart0";
+			interrupt-parent = <&L11>;
+			interrupts = <1>;
+			reg = <0x10020000 0x1000>;
+			reg-names = "control";
+		};
+		L24: tile-reset-setter@110000 {
+			reg = <0x110000 0x1000>;
+			reg-names = "control";
+		};
+	};
+};
+
+Generated Address Map
+	       0 -     1000 ARWX  debug-controller@0
+	    1000 -     2000 ARW   boot-address-reg@1000
+	    3000 -     4000 ARWX  error-device@3000
+	   10000 -    20000  R X  rom@10000
+	  100000 -   101000 ARW   clock-gater@100000
+	  110000 -   111000 ARW   tile-reset-setter@110000
+	 2000000 -  2010000 ARW   clint@2000000
+	 2010000 -  2011000 ARW   cache-controller@2010000
+	 8000000 -  8010000 ARWXC memory@8000000
+	 c000000 - 10000000 ARW   interrupt-controller@c000000
+	10020000 - 10021000 ARW   serial@10020000
+	80000000 - 90000000 ARWXC memory@80000000
+
+IOCells generated by IOBinders:
+  IOBinder for interface sifive.blocks.devices.uart.HasPeripheryUARTModuleImp generated:
+    1 X GenericDigitalInIOCell
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface testchipip.boot.CanHavePeripheryCustomBootPin generated:
+    1 X GenericDigitalInIOCell
+  IOBinder for interface freechips.rocketchip.devices.debug.HasPeripheryDebug generated:
+    3 X GenericDigitalInIOCell
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface chipyard.clocking.CanHaveClockTap generated:
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface testchipip.serdes.CanHavePeripheryTLSerial generated:
+    35 X GenericDigitalInIOCell
+    34 X GenericDigitalOutIOCell
+
+  Total generated 77 IOCells:
+    40 X GenericDigitalInIOCell
+    37 X GenericDigitalOutIOCell
+Harness binder clock is 100.0
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:658:26: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       monAssert(!inflight(bundle.a.bits.source), "'A' channel re-used a source ID" + extra)
+[[33mwarn[0m]                          ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:682:25: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       assume(((inflight)(bundle.d.bits.source)) || same_cycle_resp, "'D' channel acknowledged for nothing inflight" + extra)
+[[33mwarn[0m]                         ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:766:26: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       monAssert(!inflight(bundle.c.bits.source), "'C' channel re-used a source ID" + extra)
+[[33mwarn[0m]                          ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:793:25: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]       assume(((inflight)(bundle.d.bits.source)) || same_cycle_resp, "'D' channel acknowledged for nothing inflight" + extra)
+[[33mwarn[0m]                         ^
+[[33mwarn[0m] generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkC.scala:160:43: Dynamic index with width 6 is too large for extractee of width 2
+[[33mwarn[0m]     io.rel_pop.ready := putbuffer.io.valid(io.rel_pop.bits.index)
+[[33mwarn[0m]                                           ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/ICache.scala:500:25: Dynamic index with width 7 is too small for extractee of width 256
+[[33mwarn[0m]     val s1_vb = vb_array(Cat(i.U, s1_idx)) && !s1_slaveValid
+[[33mwarn[0m]                         ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:953:100: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegate = usingSupervisor.B && reg_mstatus.prv <= PRV.S.U && Mux(cause(xLen-1), read_mideleg(cause_lsbs), read_medeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                                    ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:953:126: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegate = usingSupervisor.B && reg_mstatus.prv <= PRV.S.U && Mux(cause(xLen-1), read_mideleg(cause_lsbs), read_medeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                                                              ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:954:80: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegateVS = reg_mstatus.v && delegate && Mux(cause(xLen-1), read_hideleg(cause_lsbs), read_hedeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/rocket/CSR.scala:954:106: Dynamic index with width 8 is too large for extractee of width 64
+[[33mwarn[0m]   val delegateVS = reg_mstatus.v && delegate && Mux(cause(xLen-1), read_hideleg(cause_lsbs), read_hedeleg(cause_lsbs))
+[[33mwarn[0m]                                                                                                          ^
+[[33mwarn[0m] generators/rocket-chip/src/main/scala/devices/debug/Debug.scala:1729:37: Dynamic index with width 1 is too large for extractee of width 1
+[[33mwarn[0m]     val hartHalted   = haltedBitRegs(selectedHartReg)
+[[33mwarn[0m]                                     ^
+[[33mwarn[0m] There were [33m11 warning(s)[0m during hardware elaboration.
+Exception in thread "main" java.lang.OutOfMemoryError: Required array length 2147483639 + 1425 is too large
+	at java.base/jdk.internal.util.ArraysSupport.hugeLength(ArraysSupport.java:649)
+	at java.base/jdk.internal.util.ArraysSupport.newLength(ArraysSupport.java:642)
+	at java.base/java.lang.AbstractStringBuilder.newCapacity(AbstractStringBuilder.java:262)
+	at java.base/java.lang.AbstractStringBuilder.ensureCapacityInternal(AbstractStringBuilder.java:242)
+	at java.base/java.lang.AbstractStringBuilder.append(AbstractStringBuilder.java:586)
+	at java.base/java.lang.StringBuilder.append(StringBuilder.java:179)
+	at java.base/java.lang.StringBuilder.append(StringBuilder.java:173)
+	at scala.collection.IterableOnceOps.addString(IterableOnce.scala:1224)
+	at scala.collection.IterableOnceOps.addString$(IterableOnce.scala:1216)
+	at scala.collection.AbstractIterable.addString(Iterable.scala:933)
+	at scala.collection.IterableOnceOps.mkString(IterableOnce.scala:1166)
+	at scala.collection.IterableOnceOps.mkString$(IterableOnce.scala:1164)
+	at scala.collection.AbstractIterable.mkString(Iterable.scala:933)
+	at scala.collection.IterableOnceOps.mkString(IterableOnce.scala:1179)
+	at scala.collection.IterableOnceOps.mkString$(IterableOnce.scala:1190)
+	at scala.collection.AbstractIterable.mkString(Iterable.scala:933)
+	at firrtl.ir.Serializer$.serialize(Serializer.scala:45)
+	at firrtl.ir.Serializer$.serialize(Serializer.scala:26)
+	at chisel3.internal.firrtl.Emitter$.emit(Emitter.scala:11)
+	at chisel3.stage.phases.Emitter.$anonfun$transform$1(Emitter.scala:45)
+	at scala.collection.immutable.List.flatMap(List.scala:293)
+	at scala.collection.immutable.List.flatMap(List.scala:79)
+	at chisel3.stage.phases.Emitter.transform(Emitter.scala:42)
+	at chisel3.stage.phases.Emitter.transform(Emitter.scala:25)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:38)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:15)
+	at firrtl.options.Translator.transform(Phase.scala:248)
+	at firrtl.options.Translator.transform$(Phase.scala:248)
+	at firrtl.options.phases.DeletedWrapper.transform(DeletedWrapper.scala:15)
+	at firrtl.options.DependencyManager.$anonfun$transform$5(DependencyManager.scala:280)
+	at firrtl.Utils$.time(Utils.scala:181)
+	at firrtl.options.DependencyManager.$anonfun$transform$3(DependencyManager.scala:280)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at firrtl.options.DependencyManager.transform(DependencyManager.scala:269)
+	at firrtl.options.DependencyManager.transform$(DependencyManager.scala:255)
+	at firrtl.options.PhaseManager.transform(DependencyManager.scala:443)
+	at chisel3.stage.ChiselStage.run(ChiselStage.scala:46)
+	at firrtl.options.Stage$$anon$1.transform(Stage.scala:43)
+	at firrtl.options.Stage$$anon$1.transform(Stage.scala:43)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:38)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:15)
+	at firrtl.options.Translator.transform(Phase.scala:248)
+	at firrtl.options.Translator.transform$(Phase.scala:248)
+	at firrtl.options.phases.DeletedWrapper.transform(DeletedWrapper.scala:15)
+	at firrtl.options.Stage.$anonfun$transform$5(Stage.scala:47)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at firrtl.options.Stage.$anonfun$transform$3(Stage.scala:47)
+	at logger.Logger$.$anonfun$makeScope$2(Logger.scala:137)
+	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:59)
+	at logger.Logger$.makeScope(Logger.scala:135)
+	at firrtl.options.Stage.transform(Stage.scala:47)
+	at firrtl.options.Stage.transform(Stage.scala:17)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:38)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:15)
+	at firrtl.options.Translator.transform(Phase.scala:248)
+	at firrtl.options.Translator.transform$(Phase.scala:248)
+	at firrtl.options.phases.DeletedWrapper.transform(DeletedWrapper.scala:15)
+	at firrtl.options.DependencyManager.$anonfun$transform$5(DependencyManager.scala:280)
+	at firrtl.Utils$.time(Utils.scala:181)
+	at firrtl.options.DependencyManager.$anonfun$transform$3(DependencyManager.scala:280)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at firrtl.options.DependencyManager.transform(DependencyManager.scala:269)
+	at firrtl.options.DependencyManager.transform$(DependencyManager.scala:255)
+	at firrtl.options.PhaseManager.transform(DependencyManager.scala:443)
+	at chisel3.stage.ChiselStage.run(ChiselStage.scala:46)
+	at firrtl.options.Stage$$anon$1.transform(Stage.scala:43)
+	at firrtl.options.Stage$$anon$1.transform(Stage.scala:43)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:38)
+	at firrtl.options.phases.DeletedWrapper.internalTransform(DeletedWrapper.scala:15)
+	at firrtl.options.Translator.transform(Phase.scala:248)
+	at firrtl.options.Translator.transform$(Phase.scala:248)
+	at firrtl.options.phases.DeletedWrapper.transform(DeletedWrapper.scala:15)
+	at firrtl.options.Stage.$anonfun$transform$5(Stage.scala:47)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at firrtl.options.Stage.$anonfun$transform$3(Stage.scala:47)
+	at logger.Logger$.$anonfun$makeScope$2(Logger.scala:137)
+	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:59)
+	at logger.Logger$.makeScope(Logger.scala:135)
+	at firrtl.options.Stage.transform(Stage.scala:47)
+	at firrtl.options.Stage.execute(Stage.scala:58)
+	at firrtl.options.StageMain.main(Stage.scala:71)
+	at chipyard.Generator.main(Generator.scala)
+make: *** [/home/sam/chipyard/common.mk:140: /home/sam/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig/chipyard.harness.TestHarness.SystoleFP8FlagshipConfig.fir] Error 1

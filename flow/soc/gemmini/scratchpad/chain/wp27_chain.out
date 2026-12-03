@@ -1,0 +1,53 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+09:30 PM WP27 START: shell from the 0025 partition on the real macro (accsub_real_0025)
+hr_region: 12 instances, 20 module types in the region (16 gated, 21 clocked blocks), 17 files written to /home/sam/Geetus2.0/Systole/rtl/patches/0024-dma-half-rate/shell_rtl
+hr_macro_pins: 661 data-only input ports of 673 inputs; 0 ports that also reach a non-data pin keep one cycle
+09:30 PM synthesis + floorplan + io placement (full clean: the shell RTL changed)
+09:52 PM placement, seed 2
+HRSTA wp27_placed SS (clock 900 ps): worst -91 ps, endpoints with negative slack 115; hold worst -10 ps
+HRSTA_PATH -91 hr_ce_phase_reader$_SDFF_PP0_/QN -> reader/beatPacker/buffer[1446]$_DFFE_PP_/D
+HRSTA_PATH -91 hr_ce_phase_reader$_SDFF_PP0_/QN -> reader/beatPacker/buffer[1440]$_DFFE_PP_/D
+HRSTA_PATH -82 hr_ce_phase_reader$_SDFF_PP0_/QN -> reader/beatPacker/buffer[1442]$_DFFE_PP_/D
+HRSTA_ALL wp27_placed SS hold worst -10 ps over 1923 endpoints
+HRSTA_ALL wp27_placed SS setup worst -91 ps over 115 endpoints (worst at reader/beatPacker/buffer[1446]$_DFFE_PP_/D)
+HRSTA wp27_placed TT (clock 1000 ps): worst 204 ps, endpoints with negative slack 0; hold worst -27 ps
+HRSTA_PATH 204 hr_ce_phase_reader$_SDFF_PP0_/QN -> reader/beatPacker/buffer[1446]$_DFFE_PP_/D
+HRSTA_PATH 205 hr_ce_phase_reader$_SDFF_PP0_/QN -> reader/beatPacker/buffer[1440]$_DFFE_PP_/D
+HRSTA_PATH 214 hr_ce_phase_reader$_SDFF_PP0_/QN -> reader/beatPacker/buffer[1442]$_DFFE_PP_/D
+HRSTA_ALL wp27_placed TT hold worst -27 ps over 3467 endpoints
+HRSTA_ALL wp27_placed TT setup worst 204 ps over 0 endpoints (worst at reader/beatPacker/buffer[1446]$_DFFE_PP_/D)
+10:44 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1715 sram_gap23 1689 left_strip 1709 sram_gap01 1702 sram_bottom 1710 sram_gap12 1696 acc 1722
+[INFO RSZ-0032] Inserted 5002 hold buffers.
+HRSTA wp27_cts SS (clock 900 ps): worst -215 ps, endpoints with negative slack 800; hold worst -121 ps
+HRSTA_PATH -215 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -132 hr_mvin_last_r$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -123 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_ALL wp27_cts SS hold worst -121 ps over 3905 endpoints
+HRSTA_ALL wp27_cts SS setup worst -215 ps over 800 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp27_cts TT (clock 1000 ps): worst 134 ps, endpoints with negative slack 0; hold worst -130 ps
+HRSTA_PATH 134 acc_subsystem/_norm_unit_passthru_q_io_deq_valid -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 173 hr_mvin_last_r$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH 194 hr_mvin_last_r$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_ALL wp27_cts TT hold worst -130 ps over 4111 endpoints
+HRSTA_ALL wp27_cts TT setup worst 134 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+11:13 PM typical-corner hold repair
+HOLD_TT before: hold worst -130 ps over 4111 endpoints; setup worst 134 ps
+[INFO RSZ-0046] Found 4111 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 34529 hold buffers.
+HOLD_TT after: hold worst -1 ps over 4 endpoints; setup worst 134 ps
+11:17 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp27_final SS (clock 900 ps): worst -215 ps, endpoints with negative slack 807; hold worst 14 ps
+HRSTA_PATH -215 write_scale_q/deq_ptr_value[0]$_SDFFE_PP0P_/QN -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH -132 hr_mvin_last_r$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH -123 mvin_scale_acc_out_deq_ptr_0$_SDFF_PP0_/QN -> acc_subsystem/n78
+HRSTA_ALL wp27_final SS hold worst 14 ps over 0 endpoints
+HRSTA_ALL wp27_final SS setup worst -215 ps over 807 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+HRSTA wp27_final TT (clock 1000 ps): worst 134 ps, endpoints with negative slack 0; hold worst -1 ps
+HRSTA_PATH 134 acc_subsystem/_norm_unit_passthru_q_io_deq_valid -> acc_subsystem/acc_scale_unit_io_in_valid
+HRSTA_PATH 173 hr_mvin_last_r$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/we_in
+HRSTA_PATH 194 hr_mvin_last_r$_SDFF_PP0_/QN -> spad_mems_3.mem.mem_ext/phys/ce_in
+HRSTA_ALL wp27_final TT hold worst -1 ps over 4 endpoints
+HRSTA_ALL wp27_final TT setup worst 134 ps over 0 endpoints (worst at acc_subsystem/acc_scale_unit_io_in_valid)
+11:22 PM WP27 CLOCK-TREE STAGE DONE

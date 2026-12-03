@@ -1,0 +1,28 @@
+# Systole: attention inside a block. The only step that mixes information across tokens.
+# render:  d2 attention.d2 attention.svg
+direction: down
+
+x: "normalized token vectors" {shape: text}
+q: "project to Query"
+k: "project to Key"
+v: "project to Value"
+split: "split into heads"
+score: "scores = Query times Key-transpose"
+scale: "scale by one over the square-root of the head size"
+mask: "causal mask\n(block future positions)"
+sm: "softmax (each row)"
+ws: "weighted sum of Values"
+cat: "concatenate heads"
+op: "output projection"
+out: "attention output" {shape: text}
+cache: "Key/Value cache" {shape: cylinder}
+
+x -> q
+x -> k
+x -> v
+q -> split
+k -> split
+v -> split
+split -> score -> scale -> mask -> sm -> ws -> cat -> op -> out
+k -> cache: "store"
+v -> cache: "store"

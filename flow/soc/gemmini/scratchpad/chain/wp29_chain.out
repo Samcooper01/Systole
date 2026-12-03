@@ -1,0 +1,50 @@
+BOUNDARY SIGNATURE OK: 1596 ports
+02:05 PM WP29 START at global placement (v7: the reader fence grown to y 1500, beside its 2,394 macro pins)
+02:05 PM placement, seed 2 (v7)
+HRSTA wp29_placed SS (clock 900 ps): worst -984 ps, endpoints with negative slack 13260; hold worst -11 ps
+HRSTA_PATH -984 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -960 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/ce_in
+HRSTA_PATH -902 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[242]$_DFFE_PP_/D
+HRSTA_ALL wp29_placed SS hold worst -11 ps over 1536 endpoints
+HRSTA_ALL wp29_placed SS setup worst -984 ps over 13260 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+HRSTA wp29_placed TT (clock 1000 ps): worst -450 ps, endpoints with negative slack 3454; hold worst -28 ps
+HRSTA_PATH -450 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/we_in
+HRSTA_PATH -432 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.mem.mem_ext/phys/ce_in
+HRSTA_PATH -384 spad_mems_1.q/full$_SDFFE_PP0N_/QN -> spad_mems_1.q/ram[870]$_DFFE_PP_/D
+HRSTA_ALL wp29_placed TT hold worst -28 ps over 3152 endpoints
+HRSTA_ALL wp29_placed TT setup worst -450 ps over 3454 endpoints (worst at spad_mems_1.mem.mem_ext/phys/we_in)
+02:52 PM clock tree: clock on M7 / routed from M6, no trunk, measured balance, slow-corner repair
+CLOCK RC: clock wires modeled on M7
+CLOCK BALANCE final: main 1711 left_strip 1687 sram_gap01 1695 sram_gap23 1690 sram_bottom 1700 sram_gap12 1689 acc 1720
+[INFO RSZ-0032] Inserted 3802 hold buffers.
+HRSTA wp29_cts SS (clock 900 ps): worst -509 ps, endpoints with negative slack 17047; hold worst -142 ps
+HRSTA_PATH -509 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_PATH -491 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[147]$_DFFE_PP_/D
+HRSTA_PATH -488 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[48]$_DFFE_PP_/D
+HRSTA_ALL wp29_cts SS hold worst -142 ps over 4086 endpoints
+HRSTA_ALL wp29_cts SS setup worst -509 ps over 17047 endpoints (worst at spad_mems_0.mem.mem_ext/phys/we_in)
+HRSTA wp29_cts TT (clock 1000 ps): worst -184 ps, endpoints with negative slack 240; hold worst -139 ps
+HRSTA_PATH -184 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[147]$_DFFE_PP_/D
+HRSTA_PATH -181 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[162]$_DFFE_PP_/D
+HRSTA_PATH -181 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[145]$_DFFE_PP_/D
+HRSTA_ALL wp29_cts TT hold worst -139 ps over 4142 endpoints
+HRSTA_ALL wp29_cts TT setup worst -184 ps over 240 endpoints (worst at reader/core/tlb_q/ram[147]$_DFFE_PP_/D)
+03:20 PM typical-corner hold repair
+HOLD_TT before: hold worst -139 ps over 4142 endpoints; setup worst -184 ps
+[INFO RSZ-0046] Found 4142 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 36147 hold buffers.
+HOLD_TT after: hold worst -9 ps over 4 endpoints; setup worst -184 ps
+03:23 PM clock-tree stage recheck, both corners, every endpoint
+HRSTA wp29_final SS (clock 900 ps): worst -509 ps, endpoints with negative slack 17067; hold worst 16 ps
+HRSTA_PATH -509 spad_mems_0.q/full$_SDFFE_PP0N_/QN -> spad_mems_0.mem.mem_ext/phys/we_in
+HRSTA_PATH -491 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[147]$_DFFE_PP_/D
+HRSTA_PATH -488 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[48]$_DFFE_PP_/D
+HRSTA_ALL wp29_final SS hold worst 16 ps over 0 endpoints
+HRSTA_ALL wp29_final SS setup worst -509 ps over 17067 endpoints (worst at spad_mems_0.mem.mem_ext/phys/we_in)
+HRSTA wp29_final TT (clock 1000 ps): worst -184 ps, endpoints with negative slack 240; hold worst -9 ps
+HRSTA_PATH -184 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[147]$_DFFE_PP_/D
+HRSTA_PATH -181 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[162]$_DFFE_PP_/D
+HRSTA_PATH -181 reader_io_tlb_resp_r_miss$_DFFE_PN_/QN -> reader/core/tlb_q/ram[145]$_DFFE_PP_/D
+HRSTA_ALL wp29_final TT hold worst -9 ps over 4 endpoints
+HRSTA_ALL wp29_final TT setup worst -184 ps over 240 endpoints (worst at reader/core/tlb_q/ram[147]$_DFFE_PP_/D)
+03:29 PM WP29 CLOCK-TREE STAGE DONE

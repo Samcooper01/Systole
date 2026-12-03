@@ -1,0 +1,96 @@
+{
+  "run_id": "00-rocketconfig-baseline/rocketconfig",
+  "date": "2026-08-08",
+  "stage": "A",
+  "campaign": "rocketconfig-baseline",
+  "hypothesis": "The default RocketConfig builds and simulates correctly, establishing the reproducible origin of the config ladder (no accelerator yet).",
+  "baseline_ref": "self",
+
+  "config": {
+    "base": "AbstractConfig",
+    "core": "WithNBigCores(1)",
+    "accelerator": "none",
+    "delta_from_previous": "origin",
+    "params": {}
+  },
+
+  "provenance": {
+    "chipyard_version": "1.11.0",
+    "repo_commit": "TODO",
+    "seed": 0,
+    "tool_versions": {}
+  },
+
+  "durations_sec": {
+    "_comment": "wall-clock TOOL cost per stage (not chip performance)",
+    "config": null,
+    "build": null,
+    "sim": null,
+    "synth": null,
+    "pnr": null
+  },
+
+  "gates": {
+    "functional": "PASS",
+    "software_runs_on_isa": "PASS",
+    "no_hang": "PASS",
+    "cycles_not_worse": "n/a",
+    "utilization_held": "n/a",
+    "bandwidth_held": "n/a",
+    "fmax_closes_target": "TODO"
+  },
+
+  "workload": {
+    "kernel": "riscv-test",
+    "shape": "",
+    "regime": "n/a",
+    "precision": "n/a"
+  },
+
+  "functional": {
+    "suite": "riscv-tests",
+    "tests_passed": null,
+    "tests_total": null,
+    "reference": "none",
+    "match": "n/a",
+    "completed": true
+  },
+
+  "performance": {
+    "total_cycles": null,
+    "array_utilization_pct": null,
+    "mfu_pct": null,
+    "sustained_bandwidth_gbps": null
+  },
+
+  "area": {
+    "source": "TODO",
+    "total_mm2": null,
+    "core_mm2": null,
+    "core_share_pct": null
+  },
+
+  "timing": {
+    "target_mhz": null,
+    "fmax_mhz": null,
+    "closed": null
+  },
+
+  "power": {
+    "source": "TODO",
+    "total_mw": null,
+    "core_mw": null,
+    "core_share_pct": null
+  },
+
+  "figure_of_merit": {
+    "tops": null,
+    "tops_per_w": null,
+    "tokens_per_s": null,
+    "tokens_per_s_per_w": null,
+    "energy_per_token_nj": null
+  },
+
+  "decision": "keep",
+  "notes": "Sim bring-up verified (riscv-test PASS). No Gemmini yet; array/synth gates n/a or pending. Next: add Gemmini -> SystoleConfig (the full-characterization baseline for trimming)."
+}

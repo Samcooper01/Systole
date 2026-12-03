@@ -1,0 +1,64 @@
+diff --git a/src/main/scala/soc/Configs.scala b/src/main/scala/soc/Configs.scala
+index e65e902..e8b7c19 100644
+--- a/src/main/scala/soc/Configs.scala
++++ b/src/main/scala/soc/Configs.scala
+@@ -40,6 +40,11 @@ class WithMbusScratchpad(base: BigInt = 0x80000000L, size: BigInt = (4 << 20), b
+ class WithSbusScratchpad(base: BigInt = 0x80000000L, size: BigInt = (4 << 20), banks: Int = 1, partitions: Int = 1, subBanks: Int = 1) extends
+     WithScratchpad(base, size, banks, partitions, SBUS, subBanks)
+ 
++// Systole patch 0030: every scratchpad RAM written only in whole beats (sub-beat writes become read-modify-write)
++class WithScratchpadFullWordWrites extends Config((site, here, up) => {
++  case BankedScratchpadKey => up(BankedScratchpadKey).map(_.copy(fullWordWrites=true))
++})
++
+ // Remove TL monitors from the Scratchpads. This is used to enable deduplication for VLSI flows
+ class WithNoScratchpadMonitors extends Config((site, here, up) => {
+   case BankedScratchpadKey => up(BankedScratchpadKey).map(_.copy(disableMonitors=true))
+diff --git a/src/main/scala/soc/Scratchpad.scala b/src/main/scala/soc/Scratchpad.scala
+index 31e6060..8c09088 100644
+--- a/src/main/scala/soc/Scratchpad.scala
++++ b/src/main/scala/soc/Scratchpad.scala
+@@ -6,6 +6,7 @@ import freechips.rocketchip.subsystem._
+ import org.chipsalliance.cde.config.{Field, Config, Parameters}
+ import freechips.rocketchip.diplomacy._
+ import freechips.rocketchip.tilelink._
++import freechips.rocketchip.util.ECCParams
+ import freechips.rocketchip.resources.{DiplomacyUtils}
+ import freechips.rocketchip.prci.{ClockSinkDomain, ClockSinkParameters}
+ import scala.collection.immutable.{ListMap}
+@@ -21,18 +22,23 @@ case class BankedScratchpadParams(
+   disableMonitors: Boolean = false,
+   buffer: BufferParams = BufferParams.none,
+   outerBuffer: BufferParams = BufferParams.none,
+-  dtsEnabled: Boolean = false
++  dtsEnabled: Boolean = false,
++  // Systole patch 0030: the RAM (random-access memory) is written only in whole beats. Sub-beat writes use the
++  // TLRAM's own error-correcting-code granule read-modify-write with the identity code and a one-beat granule, so
++  // the memory has a single lane and needs no byte write mask (the FakeRAM macros have none)
++  fullWordWrites: Boolean = false
+ )
+ 
+ case object BankedScratchpadKey extends Field[Seq[BankedScratchpadParams]](Nil)
+ 
+-class ScratchpadBank(subBanks: Int, address: AddressSet, beatBytes: Int, devOverride: MemoryDevice, buffer: BufferParams)(implicit p: Parameters) extends ClockSinkDomain(ClockSinkParameters())(p) {
++class ScratchpadBank(subBanks: Int, address: AddressSet, beatBytes: Int, devOverride: MemoryDevice, buffer: BufferParams, fullWordWrites: Boolean = false)(implicit p: Parameters) extends ClockSinkDomain(ClockSinkParameters())(p) {
+   val mask = (subBanks - 1) * p(CacheBlockBytes)
+   val xbar = TLXbar()
+   (0 until subBanks).map { sb =>
+     val ram = LazyModule(new TLRAM(
+       address = AddressSet(address.base + sb * p(CacheBlockBytes), address.mask - mask),
+       beatBytes = beatBytes,
++      ecc = if (fullWordWrites) ECCParams(bytes = beatBytes) else ECCParams(),
+       devOverride = Some(devOverride)) {
+       override lazy val desiredName = s"TLRAM_ScratchpadBank"
+     })
+@@ -67,7 +73,8 @@ case object BankedScratchpadInjector extends SubsystemInjector((p, baseSubsystem
+         AddressSet(params.base + bankStripe * b, params.size - 1 - mask),
+         bus.beatBytes,
+         device,
+-        params.buffer))
++        params.buffer,
++        params.fullWordWrites))
+       bank.clockNode := bus.fixedClockNode
+       bus.coupleTo(s"$name-$si-$b") { bank.xbar := bus { TLBuffer(params.outerBuffer) } := _ }
+     }

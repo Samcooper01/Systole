@@ -1,0 +1,10 @@
+[2026-09-20 10:17:34] === C2 with REGISTERED block boundaries (entry 27 test) ===
+[2026-09-20 10:17:42] synth done
+[2026-09-20 10:18:01] floorplan done
+[2026-09-20 10:20:10] place done
+[2026-09-20 10:20:25] cts done
+[2026-09-20 10:26:10] route done
+[2026-09-20 10:26:45] finish done
+[2026-09-20 10:26:45] FMAX(SS): core_clock period_min = 979.52 fmax = 1020.91 ; DRC: 53
+[2026-09-20 10:26:53] corner models: PEClusterInt16 ss min period reg2reg: 979.5178002036664 ps;PEClusterInt16 tt min period reg2reg: 728.9920334052624 ps;PEClusterInt16 ff min period reg2reg: 596.9679195416688 ps;
+[2026-09-20 10:26:53] === DONE ===

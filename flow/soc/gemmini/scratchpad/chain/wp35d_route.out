@@ -1,0 +1,6 @@
+11:00 AM clock-tree stage clean (typical setup 19 ps, hold -0 ps); the hold-repaired database becomes the clock-tree result for the route
+11:00 AM global route
+[INFO GRT-0096] Final congestion report:
+[INFO GRT-0018] Total wirelength: 19441428 um
+CORNER CONGESTION 0 of 2
+11:46 AM detailed route (58 GB available)

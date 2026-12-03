@@ -1,0 +1,17 @@
+# Systole: byte-pair encoding runs independently inside each pre-tokenized chunk;
+# each chunk yields one or more tokens, and the per-chunk lists are concatenated in order.
+# render:  d2 tokenize-perchunk.d2 tokenize-perchunk.svg
+direction: right
+
+cap: "\" capital\" (common)" {shape: text}
+fra: "\" france\" (rarer)" {shape: text}
+bpe1: "byte-pair encoding"
+bpe2: "byte-pair encoding"
+t1: "\" capital\"\n1 token"
+t2: "\" fr\", \"ance\"\n2 tokens"
+cat: "concatenate in order"
+out: "full token sequence" {shape: text}
+
+cap -> bpe1 -> t1 -> cat
+fra -> bpe2 -> t2 -> cat
+cat -> out
